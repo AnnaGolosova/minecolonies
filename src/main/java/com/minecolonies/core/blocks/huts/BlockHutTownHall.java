@@ -191,7 +191,7 @@ public class BlockHutTownHall extends AbstractBlockHut<BlockHutTownHall>
        /*
         If the world is client, open the gui of the building
          */
-        if (worldIn.isClientSide)
+        if (worldIn.isClientSide())
         {
             @Nullable final IBuildingView building = IColonyManager.getInstance().getBuildingView(worldIn.dimension(), pos);
 
@@ -226,7 +226,7 @@ public class BlockHutTownHall extends AbstractBlockHut<BlockHutTownHall>
         {
             IBuilding townHall = colony.getServerBuildingManager().getTownHall();
             
-            if (colony.getWorld() != null && !colony.getWorld().isClientSide)
+            if (colony.getWorld() != null && !colony.getWorld().isClientSide())
             {
                 MessageUtils.format(WARNING_DUPLICATE_TOWN_HALL, townHall.getPosition().toShortString()).sendTo(player);
             }

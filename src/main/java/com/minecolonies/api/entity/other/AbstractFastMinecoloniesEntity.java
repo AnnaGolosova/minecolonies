@@ -257,7 +257,7 @@ public abstract class AbstractFastMinecoloniesEntity extends PathfinderMob imple
     public boolean isInWaterRainOrBubble()
     {
         // Used to extinguish fire, only check if on fire
-        if (getRemainingFireTicks() > 0 || level().isClientSide)
+        if (getRemainingFireTicks() > 0 || level().isClientSide())
         {
             return super.isInWaterRainOrBubble();
         }
@@ -269,7 +269,7 @@ public abstract class AbstractFastMinecoloniesEntity extends PathfinderMob imple
     public void updateFallFlying()
     {
         // Simplified updateFallflying to only set flags when they did change
-        if (!this.level().isClientSide && tickCount % 5 == randomVariance % 5)
+        if (!this.level().isClientSide() && tickCount % 5 == randomVariance % 5)
         {
             boolean flag = this.getSharedFlag(7);
             if (!flag || this.onGround() || this.isPassenger() || this.hasEffect(MobEffects.LEVITATION))

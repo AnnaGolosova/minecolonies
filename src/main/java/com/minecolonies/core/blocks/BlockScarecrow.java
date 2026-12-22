@@ -12,7 +12,7 @@ import com.minecolonies.core.colony.buildingextensions.FarmField;
 import com.minecolonies.core.tileentities.TileEntityScarecrow;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -66,9 +66,9 @@ public class BlockScarecrow extends AbstractBlockMinecoloniesDefault<BlockScarec
     }
 
     @Override
-    public ResourceLocation getRegistryName()
+    public Identifier getRegistryName()
     {
-        return new ResourceLocation(Constants.MOD_ID, REGISTRY_NAME);
+        return new Identifier(Constants.MOD_ID, REGISTRY_NAME);
     }
 
     @Override
@@ -107,7 +107,7 @@ public class BlockScarecrow extends AbstractBlockMinecoloniesDefault<BlockScarec
         }
 
         // If the world is client, open the inventory of the field.
-        if (worldIn.isClientSide)
+        if (worldIn.isClientSide())
         {
             // Get the entity of the bottom half
             DoubleBlockHalf half = state.getValue(HALF);
@@ -212,7 +212,7 @@ public class BlockScarecrow extends AbstractBlockMinecoloniesDefault<BlockScarec
     {
         @NotNull final Direction dir = (context.getPlayer() == null) ? Direction.NORTH : Direction.fromYRot(context.getPlayer().getYRot() + 180);
 
-        if (context.getClickedPos().getY() < context.getLevel().getMaxBuildHeight() && context.getLevel().getBlockState(context.getClickedPos().above()).canBeReplaced(context))
+        if (context.getClickedPos().getY() < context.getLevel().getMaxY() && context.getLevel().getBlockState(context.getClickedPos().above()).canBeReplaced(context))
         {
             return this.defaultBlockState().setValue(FACING, dir).setValue(HALF, DoubleBlockHalf.LOWER);
         }
@@ -228,7 +228,7 @@ public class BlockScarecrow extends AbstractBlockMinecoloniesDefault<BlockScarec
         super.setPlacedBy(worldIn, pos, state, placer, stack);
         worldIn.setBlock(pos.above(), state.setValue(HALF, DoubleBlockHalf.UPPER), 3);
 
-        if (worldIn.isClientSide)
+        if (worldIn.isClientSide())
         {
             return;
         }

@@ -261,7 +261,7 @@ public abstract class AbstractEntityMinecoloniesMonster extends AbstractFastMine
             collisionCounter--;
         }
 
-        if (level().isClientSide)
+        if (level().isClientSide())
         {
             super.aiStep();
             return;
@@ -330,9 +330,9 @@ public abstract class AbstractEntityMinecoloniesMonster extends AbstractFastMine
     {
         if (compound.contains(TAG_SPAWN_POS))
         {
-            this.spawnPos = BlockPos.of(compound.getLong(TAG_SPAWN_POS));
+            this.spawnPos = BlockPos.of(compound.getLongOr(TAG_SPAWN_POS, 0L));
         }
-        this.height = compound.getDouble(TAG_HEIGHT);
+        this.height = compound.getDoubleOr(TAG_HEIGHT, 0.0D);
         super.readAdditionalSaveData(compound);
     }
 

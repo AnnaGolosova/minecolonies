@@ -48,7 +48,7 @@ public class ItemScrollHighlight extends AbstractItemScroll
     public InteractionResult useOn(UseOnContext ctx)
     {
         // Right click on block
-        if (ctx.getLevel().isClientSide || ctx.getPlayer() == null || !ctx.getPlayer().isShiftKeyDown())
+        if (ctx.getLevel().isClientSide() || ctx.getPlayer() == null || !ctx.getPlayer().isShiftKeyDown())
         {
             return InteractionResult.PASS;
         }
@@ -61,9 +61,9 @@ public class ItemScrollHighlight extends AbstractItemScroll
             if (ctx.getLevel().random.nextInt(10) == 0)
             {
                 ctx.getPlayer()
-                  .displayClientMessage(Component.translatableEscape(
+                  .sendOverlayMessage(Component.translatableEscape(
                     "minecolonies.scroll.failed" + (ctx.getLevel().random.nextInt(FAIL_RESPONSES_TOTAL) + 1)).setStyle(Style.EMPTY.withColor(
-                    ChatFormatting.GOLD)), true);
+                    ChatFormatting.GOLD)));
                 ctx.getPlayer().addEffect(new MobEffectInstance(MobEffects.GLOWING, TICKS_SECOND * 300));
                 SoundUtils.playSoundForPlayer((ServerPlayer) ctx.getPlayer(), SoundEvents.ENDER_CHEST_OPEN, 0.3f, 1.0f);
                 return InteractionResult.SUCCESS;

@@ -135,7 +135,7 @@ public class EntityAIWorkShepherd extends AbstractEntityAIHerder<JobShepherd, Bu
             worker.swing(InteractionHand.MAIN_HAND);
 
             final List<ItemStack> items = new ArrayList<>();
-            if (!this.world.isClientSide)
+            if (!this.world.isClientSide())
             {
                 sheep.setSheared(true);
                 int qty = 1 + worker.getRandom().nextInt(enchantmentLevel + 1);

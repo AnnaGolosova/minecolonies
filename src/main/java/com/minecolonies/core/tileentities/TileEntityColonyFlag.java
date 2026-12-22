@@ -62,7 +62,7 @@ public class TileEntityColonyFlag extends BlockEntity
             this.patterns = Utils.deserializeCodecMess(BannerPatternLayers.CODEC, provider, compound.get(TAG_BANNER_PATTERNS));
         }
 
-        this.colonyId = compound.getInt(TAG_COLONY_ID);
+        this.colonyId = compound.getIntOr(TAG_COLONY_ID, 0);
 
         if(this.colonyId == -1 && this.hasLevel())
         {

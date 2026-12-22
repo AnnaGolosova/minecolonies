@@ -6,7 +6,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.EntityTypeTagsProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagEntry;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
@@ -32,12 +32,12 @@ public class DefaultEntityTypeTagsProvider extends EntityTypeTagsProvider
         tag(ModTags.hostile).add(EntityType.SLIME);
         tag(ModTags.raider_targets).add(EntityType.VILLAGER, EntityType.IRON_GOLEM, ModEntities.MERCENARY, ModEntities.CITIZEN);
         tag(ModTags.mobAttackBlacklist).add(EntityType.ENDERMAN, EntityType.LLAMA);
-        tag(ModTags.freeToInteractWith).addOptional(new ResourceLocation("corpse", "corpse"));
+        tag(ModTags.freeToInteractWith).addOptional(new Identifier("corpse", "corpse"));
 
         final TagAppender<EntityType<?>> raiderTagAppender = tag(ModTags.raiders);
         ModEntities.getRaiders().forEach(raiderType -> raiderTagAppender.add(TagEntry.element(EntityType.getKey(raiderType))));
 
-        tag(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("dynamictrees", "falling_tree_damage_immune")))
+        tag(TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("dynamictrees", "falling_tree_damage_immune")))
                 .add(ModEntities.CITIZEN)
                 .add(ModEntities.VISITOR);
     }

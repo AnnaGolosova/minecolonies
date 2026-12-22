@@ -92,7 +92,7 @@ public class BlockStash extends AbstractColonyBlock<BlockStash> implements IRSCo
       final InteractionHand hand,
       final BlockHitResult ray)
     {
-        if (worldIn.isClientSide)
+        if (worldIn.isClientSide())
         {
             @Nullable final IBuildingView building = IColonyManager.getInstance().getBuildingView(worldIn.dimension(), pos);
 

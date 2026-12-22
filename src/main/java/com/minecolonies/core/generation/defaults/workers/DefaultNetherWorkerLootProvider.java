@@ -12,7 +12,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -238,7 +238,7 @@ public class DefaultNetherWorkerLootProvider extends CustomRecipeAndLootTablePro
                     .maxBuildingLevel(buildingLevel)
                     .inputs(inputs)
                     .secondaryOutputs(loot.map(ItemStack::new).collect(Collectors.toList()))
-                    .lootTable(new ResourceLocation(MOD_ID, "recipes/" + NETHERWORKER + "/trip" + buildingLevel))
+                    .lootTable(new Identifier(MOD_ID, "recipes/" + NETHERWORKER + "/trip" + buildingLevel))
                     .build(consumer);
         }
 
@@ -258,7 +258,7 @@ public class DefaultNetherWorkerLootProvider extends CustomRecipeAndLootTablePro
             for (int i = 0; i < levels.size(); ++i)
             {
                 final int buildingLevel = i + 1;
-                builder.accept(table(new ResourceLocation(MOD_ID, "recipes/" + NETHERWORKER + "/trip" + buildingLevel)), levels.get(i));
+                builder.accept(table(new Identifier(MOD_ID, "recipes/" + NETHERWORKER + "/trip" + buildingLevel)), levels.get(i));
             }
         }, LootContextParamSets.ALL_PARAMS));
     }

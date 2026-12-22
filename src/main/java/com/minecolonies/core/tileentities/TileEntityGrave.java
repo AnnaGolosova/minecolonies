@@ -76,7 +76,7 @@ public class TileEntityGrave extends AbstractTileEntityGrave implements Clearabl
     @Override
     public void updateItemStorage()
     {
-        if (level != null && !level.isClientSide)
+        if (level != null && !level.isClientSide())
         {
             final boolean empty = content.isEmpty();
             updateContent();
@@ -145,13 +145,13 @@ public class TileEntityGrave extends AbstractTileEntityGrave implements Clearabl
     {
         super.loadAdditional(compound, provider);
 
-        decay_timer         = compound.contains(TAG_DECAY_TIMER) ? compound.getInt(TAG_DECAY_TIMER) : DEFAULT_DECAY_TIMER;
-        decayed             = compound.contains(TAG_DECAYED) ? compound.getBoolean(TAG_DECAYED) :false;
+        decay_timer         = compound.contains(TAG_DECAY_TIMER) ? compound.getIntOr(TAG_DECAY_TIMER, 0) : DEFAULT_DECAY_TIMER;
+        decayed             = compound.contains(TAG_DECAYED) ? compound.getBooleanOr(TAG_DECAYED, false) :false;
 
         if (compound.contains(TAG_GRAVE_DATA))
         {
             graveData = new GraveData();
-            graveData.read(compound.getCompound(TAG_GRAVE_DATA));
+            graveData.read(compound.getCompoundOrEmpty(TAG_GRAVE_DATA));
         }
         else graveData = null;
     }
@@ -230,7 +230,7 @@ public class TileEntityGrave extends AbstractTileEntityGrave implements Clearabl
      **/
     public boolean onColonyTick(final double delay)
     {
-        if (this.hasLevel() && !level.isClientSide && decay_timer != -1)
+        if (this.hasLevel() && !level.isClientSide() && decay_timer != -1)
         {
             decay_timer -= delay;
             if (decay_timer <= 0)

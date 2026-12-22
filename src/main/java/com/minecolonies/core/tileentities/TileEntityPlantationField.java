@@ -221,10 +221,10 @@ public class TileEntityPlantationField extends AbstractTileEntityPlantationField
     public void readSchematicDataFromNBT(final CompoundTag compound)
     {
         super.readSchematicDataFromNBT(compound);
-        final CompoundTag blueprintDataProvider = compound.getCompound(TAG_BLUEPRINTDATA);
+        final CompoundTag blueprintDataProvider = compound.getCompoundOrEmpty(TAG_BLUEPRINTDATA);
 
-        this.packName = blueprintDataProvider.getString(TAG_PACK);
-        this.schematicPath = blueprintDataProvider.getString(TAG_PATH);
+        this.packName = blueprintDataProvider.getStringOr(TAG_PACK, "");
+        this.schematicPath = blueprintDataProvider.getStringOr(TAG_PATH, "");
     }
 
     @Override
@@ -253,21 +253,21 @@ public class TileEntityPlantationField extends AbstractTileEntityPlantationField
         super.readSchematicDataFromNBT(compound);
         if (compound.contains(TAG_ROTATION_MIRROR, Tag.TAG_BYTE))
         {
-            this.rotationMirror = RotationMirror.values()[compound.getByte(TAG_ROTATION_MIRROR)];
+            this.rotationMirror = RotationMirror.values()[compound.getByteOr(TAG_ROTATION_MIRROR, (byte) 0)];
         }
         else
         {
             // TODO: remove this later (data break introduced in 1.20.4) because of blueprint data
-            this.rotationMirror = RotationMirror.of(Rotation.values()[compound.getInt(TAG_ROTATION)], compound.getBoolean(TAG_MIRROR) ? Mirror.FRONT_BACK : Mirror.NONE);
+            this.rotationMirror = RotationMirror.of(Rotation.values()[compound.getIntOr(TAG_ROTATION, 0)], compound.getBooleanOr(TAG_MIRROR, false) ? Mirror.FRONT_BACK : Mirror.NONE);
         }
         if (compound.contains(TAG_PATH))
         {
-            this.schematicPath = compound.getString(TAG_PATH);
+            this.schematicPath = compound.getStringOr(TAG_PATH, "");
         }
 
         if (compound.contains(TAG_NAME))
         {
-            this.schematicName = compound.getString(TAG_NAME);
+            this.schematicName = compound.getStringOr(TAG_NAME, "");
             if (this.schematicPath == null || this.schematicPath.isEmpty())
             {
                 //Setup for recovery
@@ -275,7 +275,7 @@ public class TileEntityPlantationField extends AbstractTileEntityPlantationField
                 this.schematicName = "";
             }
         }
-        this.packName = compound.getString(TAG_PACK);
+        this.packName = compound.getStringOr(TAG_PACK, "");
 
         if (!this.schematicPath.endsWith(".blueprint"))
         {

@@ -68,7 +68,7 @@ public class TileEntityBarrel extends AbstractTileEntityBarrel implements ITicka
     {
         final Level world = this.getLevel();
 
-        if (!world.isClientSide && (world.getGameTime() % (world.random.nextInt(AVERAGE_TICKS * 2) + 1) == 0))
+        if (!world.isClientSide() && (world.getGameTime() % (world.random.nextInt(AVERAGE_TICKS * 2) + 1) == 0))
         {
             this.updateTick(world, this.getBlockPos(), world.getBlockState(this.getBlockPos()), new Random());
         }
@@ -215,9 +215,9 @@ public class TileEntityBarrel extends AbstractTileEntityBarrel implements ITicka
     public void loadAdditional(final CompoundTag compound, @NotNull final HolderLookup.Provider provider)
     {
         super.loadAdditional(compound, provider);
-        this.items = compound.getInt("items");
-        this.timer = compound.getInt("timer");
-        this.done = compound.getBoolean("done");
+        this.items = compound.getIntOr("items", 0);
+        this.timer = compound.getIntOr("timer", 0);
+        this.done = compound.getBooleanOr("done", false);
     }
 
     @Override
@@ -253,9 +253,9 @@ public class TileEntityBarrel extends AbstractTileEntityBarrel implements ITicka
     @Override
     public final void handleUpdateTag(final CompoundTag tag, @NotNull final HolderLookup.Provider provider)
     {
-        this.items = tag.getInt("items");
-        this.timer = tag.getInt("timer");
-        this.done = tag.getBoolean("done");
+        this.items = tag.getIntOr("items", 0);
+        this.timer = tag.getIntOr("timer", 0);
+        this.done = tag.getBooleanOr("done", false);
     }
 
     /**

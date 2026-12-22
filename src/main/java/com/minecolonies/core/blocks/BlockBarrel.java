@@ -6,7 +6,7 @@ import com.minecolonies.api.blocks.types.BarrelType;
 import com.minecolonies.api.util.constant.Constants;
 import com.minecolonies.core.tileentities.TileEntityBarrel;
 import com.mojang.serialization.MapCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
@@ -67,9 +67,9 @@ public class BlockBarrel extends AbstractBlockBarrel<BlockBarrel> implements Ent
     }
 
     @Override
-    public ResourceLocation getRegistryName()
+    public Identifier getRegistryName()
     {
-        return new ResourceLocation(Constants.MOD_ID, BLOCK_NAME);
+        return new Identifier(Constants.MOD_ID, BLOCK_NAME);
     }
 
     @Override
@@ -96,9 +96,9 @@ public class BlockBarrel extends AbstractBlockBarrel<BlockBarrel> implements Ent
       final InteractionHand hand,
       final BlockHitResult ray)
     {
-        final ItemStack itemstack = player.getInventory().getSelected();
+        final ItemStack itemstack = player.getInventory().getSelectedItem();
         final BlockEntity te = worldIn.getBlockEntity(pos);
-        if (te instanceof TileEntityBarrel && !worldIn.isClientSide)
+        if (te instanceof TileEntityBarrel && !worldIn.isClientSide())
         {
             ((TileEntityBarrel) te).useBarrel(player, itemstack, ray.getDirection());
             ((TileEntityBarrel) te).updateBlock(worldIn);

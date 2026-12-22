@@ -7,7 +7,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -82,24 +82,24 @@ public class JobNetherWorker extends AbstractJobCrafter<EntityAIWorkNether, JobN
     {
         super.deserializeNBT(provider, compound);
 
-        final ListTag craftedList = compound.getList(TAG_CRAFTED, CompoundTag.TAG_COMPOUND);
+        final ListTag craftedList = compound.getListOrEmpty(TAG_CRAFTED);
         for (int i = 0; i < craftedList.size(); ++i)
         {
-            final CompoundTag itemCompound = craftedList.getCompound(i);
+            final CompoundTag itemCompound = craftedList.getCompoundOrEmpty(i);
             craftedResults.add(ItemStack.parseOptional(provider, itemCompound));
         }
 
-        final ListTag processedList = compound.getList(TAG_PROCESSED, CompoundTag.TAG_COMPOUND);
+        final ListTag processedList = compound.getListOrEmpty(TAG_PROCESSED);
         for (int i = 0; i < processedList.size(); ++i)
         {
-            final CompoundTag itemCompound = processedList.getCompound(i);
+            final CompoundTag itemCompound = processedList.getCompoundOrEmpty(i);
             processedResults.add(ItemStack.parseOptional(provider, itemCompound));
         }
 
 
         if (compound.contains(TAG_IN_NETHER))
         {
-            citizenInNether = compound.getBoolean(TAG_IN_NETHER);
+            citizenInNether = compound.getBooleanOr(TAG_IN_NETHER, false);
         }
     }
 
@@ -111,7 +111,7 @@ public class JobNetherWorker extends AbstractJobCrafter<EntityAIWorkNether, JobN
 
     @NotNull
     @Override
-    public ResourceLocation getModel()
+    public Identifier getModel()
     {
         return ModModelTypes.NETHERWORKER_ID;
     }

@@ -113,8 +113,8 @@ public class StandardProviderRequestResolverAssignmentDataStore implements IProv
         @Override
         public StandardProviderRequestResolverAssignmentDataStore deserialize(@NotNull final HolderLookup.Provider provider, @NotNull final IFactoryController controller, @NotNull final CompoundTag nbt) throws Throwable
         {
-            IToken<?> token = controller.deserializeTag(provider, nbt.getCompound(NbtTagConstants.TAG_TOKEN));
-            Map<IToken<?>, Collection<IToken<?>>> map = NBTUtils.streamCompound(nbt.getList(NbtTagConstants.TAG_LIST, Tag.TAG_COMPOUND))
+            IToken<?> token = controller.deserializeTag(provider, nbt.getCompoundOrEmpty(NbtTagConstants.TAG_TOKEN));
+            Map<IToken<?>, Collection<IToken<?>>> map = NBTUtils.streamCompound(nbt.getListOrEmpty(NbtTagConstants.TAG_LIST))
                                                           .map(CompoundTag -> {
                                                               final IToken<?> elementToken = controller.deserializeTag(provider, CompoundTag.getCompound(NbtTagConstants.TAG_TOKEN));
                                                               final Collection<IToken<?>> elements = NBTUtils.streamCompound(CompoundTag.getList(NbtTagConstants.TAG_LIST,

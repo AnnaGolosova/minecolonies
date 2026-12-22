@@ -182,6 +182,6 @@ public class CachingBlockLookup implements BlockGetter
     @Override
     public int getMinBuildHeight()
     {
-        return world.getMinBuildHeight();
+        return world.getMinY();
     }
 }

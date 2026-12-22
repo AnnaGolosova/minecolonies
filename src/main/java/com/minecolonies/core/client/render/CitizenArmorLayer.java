@@ -28,7 +28,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -102,7 +102,7 @@ public class CitizenArmorLayer<T extends AbstractEntityCitizen, M extends Humano
                 poseStack.scale(1.0F, -1.0F, -1.0F);
 
                 final CompoundTag compoundTag = new CompoundTag();
-                compoundTag.putUUID("Id", citizenDataView.getCustomTextureUUID());
+                compoundTag.store("Id", net.minecraft.core.UUIDUtil.CODEC, citizenDataView.getCustomTextureUUID());
 
                 SkullBlock.Type type = SkullBlock.Types.PLAYER;
                 SkullModelBase skullmodelbase = this.skullModels.get(type);

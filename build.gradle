@@ -1,5 +1,67 @@
+// Meadowmark port build (ModDevGradle) instead of ldtteam's OperaPublicaCreator script.
 plugins {
-  id "org.sonarqube" version "3.0"
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.151'
 }
 
-apply from: 'https://raw.githubusercontent.com/ldtteam/OperaPublicaCreator/ng7/gradle/mod.gradle'
+group = 'com.ldtteam'
+version = '26.1.2-meadowmark'
+base.archivesName = 'minecolonies'
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+repositories {
+    mavenLocal()
+    maven { url = 'https://maven.blamejared.com' }
+    maven { url = 'https://jm.gserv.me/repository/maven-public/' }
+}
+
+sourceSets {
+    main {
+        java {
+            // TODO(meadowmark 26.1): no Dynamic Trees build for 26.1; the compat class is left out for now
+            exclude 'com/minecolonies/api/compatibility/dynamictrees/DynamicTreeCompat.java'
+        }
+    }
+}
+
+neoForge {
+    version = '26.1.2.130'
+    // TODO(meadowmark 26.1): turn back on once the access transformer is ported (25 targets are gone in 26.1)
+    validateAccessTransformers = false
+    mods {
+        minecolonies { sourceSet sourceSets.main }
+    }
+    runs {
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+}
+
+dependencies {
+    implementation 'com.ldtteam:blockui:26.1.2-meadowmark'
+    implementation 'com.ldtteam:domum-ornamentum:26.1.2-meadowmark'
+    implementation 'com.ldtteam:structurize:26.1.2-meadowmark'
+    compileOnly "mezz.jei:jei-26.1-neoforge-api:29.2.0.21"
+    compileOnly 'info.journeymap:journeymap-api-neoforge:2.0.0-26.1-SNAPSHOT'
+}
+
+tasks.named('processResources', ProcessResources) {
+    def props = [version: project.version, fml_range: '[4,)', forgeMinVersion: '26.1.2', minecraft_range: '[26.1.2, 27)',
+                 blockUI_version: '26.1.2-meadowmark', domumOrnamentumVersion: '26.1.2-meadowmark', structurize_version: '26.1.2-meadowmark',
+                 jei_version: '29.2.0.21', jmapVersion: '26.1', dynamicTreesVersion: '0']
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+    exclude 'assets/minecolonies/lang/manual_en_us.json', 'assets/minecolonies/lang/default.json', 'assets/minecolonies/lang/quests.json'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.addAll(['-Xmaxerrs', '100000'])
+}
+
+publishing {
+    publications { mavenJava(MavenPublication) { from components.java } }
+}

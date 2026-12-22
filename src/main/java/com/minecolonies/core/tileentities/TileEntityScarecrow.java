@@ -86,7 +86,7 @@ public class TileEntityScarecrow extends AbstractTileEntityScarecrow
         super.loadAdditional(compoundTag, provider);
         if (compoundTag.contains(TAG_RADIUS))
         {
-            fieldSize = compoundTag.getIntArray(TAG_RADIUS);
+            fieldSize = compoundTag.getIntArray(TAG_RADIUS).orElseGet(() -> new int[0]);
         }
     }
 

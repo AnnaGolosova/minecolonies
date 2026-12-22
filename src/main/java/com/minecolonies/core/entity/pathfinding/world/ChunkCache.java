@@ -85,8 +85,8 @@ public class ChunkCache implements LevelReader
         }
         this.dimType = worldIn.dimensionType();
 
-        minBuildHeight = worldIn.getMinBuildHeight();
-        maxBuildHeight = worldIn.getMaxBuildHeight();
+        minBuildHeight = worldIn.getMinY();
+        maxBuildHeight = worldIn.getMaxY();
     }
 
     /**

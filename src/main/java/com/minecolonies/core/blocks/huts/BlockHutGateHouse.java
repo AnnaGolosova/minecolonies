@@ -66,7 +66,7 @@ public class BlockHutGateHouse extends AbstractBlockHut<BlockHutGateHouse>
        /*
         If the world is client, open the gui of the building
          */
-        if (worldIn.isClientSide)
+        if (worldIn.isClientSide())
         {
             if (hand == InteractionHand.OFF_HAND)
             {
