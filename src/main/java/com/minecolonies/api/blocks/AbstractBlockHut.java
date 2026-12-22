@@ -350,10 +350,9 @@ public abstract class AbstractBlockHut<B extends AbstractBlockHut<B>> extends Ab
     }
 
     @Override
-    public void appendHoverText(@NotNull final ItemStack stack, @NotNull final Item.TooltipContext context,
-        @NotNull final List<Component> tooltip, @NotNull final TooltipFlag flags)
+    public void appendHoverText(final ItemStack stack, final Item.TooltipContext context, final net.minecraft.world.item.component.TooltipDisplay display, final java.util.function.Consumer<Component> tooltip, final TooltipFlag flags)
     {
-        super.appendHoverText(stack, context, tooltip, flags);
+        super.appendHoverText(stack, context, display, tooltip, flags);
 
         stack.addToTooltip(ModDataComponents.HUT_COMPONENT, context, tooltip::add, flags);
         stack.addToTooltip(ModDataComponents.COLONY_ID_COMPONENT, context, tooltip::add, flags);

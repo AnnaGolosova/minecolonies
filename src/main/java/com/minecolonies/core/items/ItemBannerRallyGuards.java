@@ -1,5 +1,7 @@
 package com.minecolonies.core.items;
 
+import net.minecraft.world.item.Item;
+
 import com.google.common.collect.ImmutableList;
 import com.minecolonies.api.blocks.ModBlocks;
 import com.minecolonies.api.colony.IColony;
@@ -434,15 +436,15 @@ public class ItemBannerRallyGuards extends AbstractItemMinecolonies
     }
 
     @Override
-    public void appendHoverText(@NotNull final ItemStack stack, @Nullable final TooltipContext ctx, @NotNull final List<Component> tooltip, @NotNull final TooltipFlag flagIn)
+    public void appendHoverText(final ItemStack stack, final Item.TooltipContext ctx, final net.minecraft.world.item.component.TooltipDisplay display, final java.util.function.Consumer<Component> tooltip, final TooltipFlag flagIn)
     {
         final MutableComponent guiHint = Component.translatableEscape(TranslationConstants.COM_MINECOLONIES_BANNER_RALLY_GUARDS_TOOLTIP_GUI);
         guiHint.setStyle(Style.EMPTY.withColor(ChatFormatting.GRAY));
-        tooltip.add(guiHint);
+        tooltip.accept(guiHint);
 
         final MutableComponent rallyHint = Component.translatableEscape(TranslationConstants.COM_MINECOLONIES_BANNER_RALLY_GUARDS_TOOLTIP_RALLY);
         rallyHint.setStyle(Style.EMPTY.withColor(ChatFormatting.GRAY));
-        tooltip.add(rallyHint);
+        tooltip.accept(rallyHint);
 
         final List<BlockPos> guardTowerPositions = getGuardTowerLocations(stack);
 
@@ -450,16 +452,16 @@ public class ItemBannerRallyGuards extends AbstractItemMinecolonies
         {
             final MutableComponent emptyTooltip = Component.translatableEscape(TranslationConstants.COM_MINECOLONIES_BANNER_RALLY_GUARDS_TOOLTIP_EMPTY);
             emptyTooltip.setStyle(Style.EMPTY.withColor(ChatFormatting.GRAY));
-            tooltip.add(emptyTooltip);
+            tooltip.accept(emptyTooltip);
         }
         else
         {
             final MutableComponent numGuardTowers = Component.translatableEscape(TranslationConstants.COM_MINECOLONIES_BANNER_RALLY_GUARDS_TOOLTIP, guardTowerPositions.size());
             numGuardTowers.setStyle(Style.EMPTY.withColor(ChatFormatting.DARK_AQUA));
-            tooltip.add(numGuardTowers);
+            tooltip.accept(numGuardTowers);
         }
 
 
-        super.appendHoverText(stack, ctx, tooltip, flagIn);
+        super.appendHoverText(stack, ctx, display, tooltip, flagIn);
     }
 }

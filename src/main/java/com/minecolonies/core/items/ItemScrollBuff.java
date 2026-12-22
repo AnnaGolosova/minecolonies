@@ -1,5 +1,7 @@
 package com.minecolonies.core.items;
 
+import net.minecraft.world.item.Item;
+
 import com.minecolonies.api.util.SoundUtils;
 import com.minecolonies.core.entity.citizen.EntityCitizen;
 import com.minecolonies.core.network.messages.client.VanillaParticleMessage;
@@ -80,11 +82,11 @@ public class ItemScrollBuff extends AbstractItemScroll
     }
 
     @Override
-    public void appendHoverText(@NotNull final ItemStack stack, @Nullable final TooltipContext ctx, @NotNull final List<Component> tooltip, @NotNull final TooltipFlag flagIn)
+    public void appendHoverText(final ItemStack stack, final Item.TooltipContext ctx, final net.minecraft.world.item.component.TooltipDisplay display, final java.util.function.Consumer<Component> tooltip, final TooltipFlag flagIn)
     {
         final MutableComponent guiHint = Component.translatableEscape(TOOL_GENERIC_SCROLL_BUFF_DESCRIPTION);
         guiHint.setStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GREEN));
-        tooltip.add(guiHint);
+        tooltip.accept(guiHint);
     }
 
     @Override

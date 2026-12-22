@@ -1,5 +1,7 @@
 package com.minecolonies.core.items;
 
+import net.minecraft.world.item.Item;
+
 import com.minecolonies.api.blocks.ModBlocks;
 import com.minecolonies.api.colony.IColony;
 import com.minecolonies.api.colony.IColonyManager;
@@ -196,20 +198,20 @@ public class ItemColonySign extends BlockItem
     }
 
     @Override
-    public void appendHoverText(@NotNull final ItemStack stack, @Nullable final TooltipContext tooltipContext, @NotNull final List<Component> tooltip, @NotNull final TooltipFlag flagIn)
+    public void appendHoverText(final ItemStack stack, final Item.TooltipContext tooltipContext, final net.minecraft.world.item.component.TooltipDisplay display, final java.util.function.Consumer<Component> tooltip, final TooltipFlag flagIn)
     {
         final ColonyId colonyComponent = ColonyId.readFromItemStack(stack);
         if (colonyComponent.hasColonyId())
         {
             final MutableComponent colonyHint = Component.translatable(TranslationConstants.COM_MINECOLONIES_CORE_COLONY_SIGN_TOOLTIP_COLONY, colonyComponent.id());
             colonyHint.setStyle(Style.EMPTY.withColor(ChatFormatting.DARK_BLUE));
-            tooltip.add(colonyHint);
+            tooltip.accept(colonyHint);
         }
 
         final MutableComponent guiHint = Component.translatable(TranslationConstants.COM_MINECOLONIES_CORE_COLONY_SIGN_TOOLTIP);
         guiHint.setStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GREEN));
-        tooltip.add(guiHint);
+        tooltip.accept(guiHint);
 
-        super.appendHoverText(stack, tooltipContext, tooltip, flagIn);
+        super.appendHoverText(stack, tooltipContext, display, tooltip, flagIn);
     }
 }

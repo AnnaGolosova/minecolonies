@@ -274,15 +274,15 @@ public class ItemResourceScroll extends AbstractItemMinecolonies
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public void appendHoverText(ItemStack stack, @Nullable TooltipContext ctx, List<Component> tooltip, TooltipFlag flagIn)
+    public void appendHoverText(final ItemStack stack, final Item.TooltipContext ctx, final net.minecraft.world.item.component.TooltipDisplay display, final java.util.function.Consumer<Component> tooltip, final TooltipFlag flagIn)
     {
-        super.appendHoverText(stack, ctx, tooltip, flagIn);
+        super.appendHoverText(stack, ctx, display, tooltip, flagIn);
 
         final IBuildingView buildingView = BuildingId.readBuildingViewFromItemStack(stack);
         if (buildingView instanceof BuildingBuilder.View builderBuildingView)
         {
             String name = builderBuildingView.getWorkerName();
-            tooltip.add(name != null && !name.trim().isEmpty()
+            tooltip.accept(name != null && !name.trim().isEmpty()
                           ? Component.literal(ChatFormatting.DARK_PURPLE + name)
                           : Component.translatableEscape(COM_MINECOLONIES_SCROLL_BUILDING_NO_WORKER));
         }

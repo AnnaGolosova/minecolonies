@@ -1,5 +1,7 @@
 package com.minecolonies.core.items;
 
+import net.minecraft.world.item.Item;
+
 import com.minecolonies.core.client.render.worldevent.ColonyBlueprintRenderer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -26,19 +28,16 @@ public class ItemBuildGoggles extends Item
     }
 
     @Override
-    public void appendHoverText(@NotNull final ItemStack stack,
-                                @Nullable final TooltipContext ctx,
-                                @NotNull final List<Component> components,
-                                @NotNull final TooltipFlag flags)
+    public void appendHoverText(final ItemStack stack, final Item.TooltipContext ctx, final net.minecraft.world.item.component.TooltipDisplay display, final java.util.function.Consumer<Component> components, final TooltipFlag flags)
     {
-        super.appendHoverText(stack, ctx, components, flags);
+        super.appendHoverText(stack, ctx, display, components, flags);
 
-        components.add(Component.translatableEscape("\"%s\"",
+        components.accept(Component.translatableEscape("\"%s\"",
                         Component.translatableEscape("item.minecolonies.build_goggles.lore")
                                 .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC))
                 .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
 
-        components.add(Component.translatableEscape(ColonyBlueprintRenderer.willRenderBlueprints()
+        components.accept(Component.translatableEscape(ColonyBlueprintRenderer.willRenderBlueprints()
                 ? "item.minecolonies.build_goggles.enabled" : "item.minecolonies.build_goggles.disabled")
                 .withStyle(ChatFormatting.GRAY));
     }
