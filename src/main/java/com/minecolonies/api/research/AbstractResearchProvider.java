@@ -1,7 +1,5 @@
 package com.minecolonies.api.research;
 
-import net.minecraft.world.item.ToolMaterial;
-
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -648,7 +646,7 @@ public abstract class AbstractResearchProvider implements DataProvider
          * Multiple Effects are supported.
          * @param buildingBlock    the building block to lock behind this research.
          * @param level            the strength of the research effect to apply on completion.
-         *                    Automatically generated effects will unlock up to Building ToolMaterial 10 at Level 1.
+         *                    Automatically generated effects will unlock up to Building Tier 10 at Level 1.
          *                    Manually generated effects can limited to individual tiers based on strength.
          * @return this
          */
