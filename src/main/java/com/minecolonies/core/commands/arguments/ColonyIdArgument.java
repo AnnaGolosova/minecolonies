@@ -239,7 +239,7 @@ public class ColonyIdArgument extends MultipleOptionsArgument<Integer>
         @Override
         public Integer resolveValue(final CommandSourceStack source, final String value) throws CommandSyntaxException
         {
-            final Optional<GameProfile> profile = Optional.ofNullable(source.getServer().getProfileCache()).flatMap(m -> m.get(value));
+            final Optional<GameProfile> profile = source.getServer().services().nameToIdCache().get(value).map(nameAndId -> new com.mojang.authlib.GameProfile(nameAndId.id(), nameAndId.name()));
             if (profile.isPresent())
             {
                 return resolveByOwner(source, profile.get().getId());

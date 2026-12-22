@@ -404,7 +404,7 @@ public class Permissions implements IPermissions
                 rank = ranks.get(oldRank.ordinal());
             }
 
-            final GameProfile player = ServerLifecycleHooks.getCurrentServer().getProfileCache().get(id).orElse(null);
+            final GameProfile player = ServerLifecycleHooks.getCurrentServer().services().nameToIdCache().get(id).map(nameAndId -> new com.mojang.authlib.GameProfile(nameAndId.id(), nameAndId.name())).orElse(null);
 
             if (player != null && rank != null)
             {
@@ -454,7 +454,7 @@ public class Permissions implements IPermissions
         final Map.Entry<UUID, ColonyPlayer> owner = getOwnerEntry();
         if (owner == null && ownerUUID != null)
         {
-            final GameProfile player = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer().getProfileCache().get(ownerUUID).orElse(null);
+            final GameProfile player = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer().services().nameToIdCache().get(ownerUUID).map(nameAndId -> new com.mojang.authlib.GameProfile(nameAndId.id(), nameAndId.name())).orElse(null);
 
             if (player != null)
             {
@@ -744,7 +744,7 @@ public class Permissions implements IPermissions
         else
         {
 
-            final GameProfile gameprofile = world.getServer().getProfileCache().get(id).orElse(null);
+            final GameProfile gameprofile = world.getServer().services().nameToIdCache().get(id).map(nameAndId -> new com.mojang.authlib.GameProfile(nameAndId.id(), nameAndId.name())).orElse(null);
 
             return gameprofile != null && addPlayer(gameprofile, rank);
         }
@@ -806,7 +806,7 @@ public class Permissions implements IPermissions
         {
             return false;
         }
-        final GameProfile gameprofile = world.getServer().getProfileCache().get(player).orElse(null);
+        final GameProfile gameprofile = world.getServer().services().nameToIdCache().get(player).map(nameAndId -> new com.mojang.authlib.GameProfile(nameAndId.id(), nameAndId.name())).orElse(null);
         //Check if the player already exists so that their rank isn't overridden
 
         // Adds new subscribers

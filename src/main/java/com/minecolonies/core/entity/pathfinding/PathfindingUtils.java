@@ -94,7 +94,7 @@ public class PathfindingUtils
 
         // Check if the entity is standing ontop of another block with part of its bb
         final BlockPos.MutableBlockPos below = new BlockPos.MutableBlockPos(pos.getX(), pos.getY() - 1, pos.getZ());
-        if (b instanceof CarpetBlock || b instanceof FloatingCarpetBlock || b instanceof WaterlilyBlock)
+        if (b instanceof CarpetBlock || b instanceof FloatingCarpetBlock || b instanceof LilyPadBlock)
         {
             return pos.above().immutable();
         }
@@ -209,7 +209,7 @@ public class PathfindingUtils
             || !state.getBlock().hasCollision
             || state.getBlock() instanceof CarpetBlock
             || state.getBlock() instanceof FloatingCarpetBlock
-            || state.getBlock() instanceof WaterlilyBlock;
+            || state.getBlock() instanceof LilyPadBlock;
     }
 
     /**

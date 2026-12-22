@@ -121,7 +121,7 @@ public class DOCraftingWindow extends AbstractModuleWindow<DOCraftingModuleView>
         final MaterialTextureData textureData = MaterialTextureData.readFromItemStack(stack);
         if (textureData.isEmpty()) return false;
 
-        for (final Block block : textureData.getTexturedComponents().values())
+        for (final Block block : textureData.components().values())
         {
             if (validator.test(new ItemStack(block)).orElse(false))
             {
@@ -144,7 +144,7 @@ public class DOCraftingWindow extends AbstractModuleWindow<DOCraftingModuleView>
                 int slot = 0;
                 for (final IMateriallyTexturedBlockComponent component : block.getComponents())
                 {
-                    final ItemStack componentBlock = new ItemStack(textureData.getTexturedComponents().getOrDefault(component.getId(), Blocks.AIR));
+                    final ItemStack componentBlock = new ItemStack(textureData.components().getOrDefault(component.getId(), Blocks.AIR));
                     inputInventory.setItem(slot, componentBlock);
                     inputIcons.get(slot).setItem(componentBlock);
                     ++slot;

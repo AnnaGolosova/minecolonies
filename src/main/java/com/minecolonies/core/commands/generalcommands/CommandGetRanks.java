@@ -60,7 +60,7 @@ public class CommandGetRanks implements IMCOPCommand
         GameProfile profile;
         try
         {
-            profile = GameProfileArgument.getGameProfiles(context, PLAYERNAME_ARG).stream().findFirst().orElse(null);
+            profile = GameProfileArgument.getGameProfiles(context, PLAYERNAME_ARG).stream().findFirst().map(nameAndId -> new com.mojang.authlib.GameProfile(nameAndId.id(), nameAndId.name())).orElse(null);
         }
         catch (CommandSyntaxException e)
         {

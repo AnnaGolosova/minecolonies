@@ -63,4 +63,15 @@ public final class ValueIOBridge
         }
         throw new IllegalStateException("No registry access available to save MineColonies data");
     }
+
+    /**
+     * The 1.21.1 BlockEntity#saveWithId(Provider): the block entity data with its type id, without the position.
+     */
+    public static CompoundTag saveWithId(final net.minecraft.world.level.block.entity.BlockEntity blockEntity, final HolderLookup.Provider provider)
+    {
+        final net.minecraft.world.level.storage.TagValueOutput output =
+          net.minecraft.world.level.storage.TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING, provider);
+        blockEntity.saveWithId(output);
+        return output.buildResult();
+    }
 }

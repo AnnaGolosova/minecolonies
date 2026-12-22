@@ -240,7 +240,7 @@ public class TileEntityDecorationController extends BlockEntity implements IBlue
     @Override
     public CompoundTag getUpdateTag(@NotNull final HolderLookup.Provider provider)
     {
-        return this.saveWithId(provider);
+        return com.minecolonies.api.util.ValueIOBridge.saveWithId(this, provider);
     }
 
     @Override
