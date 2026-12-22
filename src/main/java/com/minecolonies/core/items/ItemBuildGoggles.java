@@ -9,9 +9,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-import static com.minecolonies.apiimp.initializer.ModItemsInitializer.GOGGLES;
 
-public class ItemBuildGoggles extends ArmorItem
+public class ItemBuildGoggles extends Item
 {
     /**
      * Constructor
@@ -23,7 +22,7 @@ public class ItemBuildGoggles extends ArmorItem
             @NotNull final String name,
             final Item.Properties properties)
     {
-        super(GOGGLES, Type.HELMET, properties.setNoRepair().rarity(Rarity.UNCOMMON));
+        super(com.minecolonies.apiimp.initializer.ModItemsInitializer.cosmeticHead(properties.rarity(Rarity.UNCOMMON), "build_goggles"));
     }
 
     @Override

@@ -21,7 +21,13 @@ sourceSets {
         java {
             // TODO(meadowmark 26.1): no Dynamic Trees build for 26.1; the compat class is left out for now
             exclude 'com/minecolonies/api/compatibility/dynamictrees/DynamicTreeCompat.java'
+            // TODO(meadowmark 26.1): data generators are left out until they are ported (recipe, loot and tag
+            // providers changed in 1.21.2-26.1); the committed output in src/datagen/generated is used meanwhile and
+            // must be regenerated on 26.1 because recipe and loot table formats changed
+            exclude 'com/minecolonies/core/generation/**'
+            exclude 'com/minecolonies/core/event/GatherDataHandler.java'
         }
+        resources { srcDir 'src/datagen/generated/minecolonies' }
     }
 }
 

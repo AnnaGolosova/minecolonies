@@ -9,8 +9,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.Tiers;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
@@ -20,7 +19,7 @@ import static com.minecolonies.api.util.constant.Constants.GLOW_EFFECT_DURATION;
 /**
  * Class handling the Chief Sword item.
  */
-public class ItemChiefSword extends SwordItem implements IChiefSwordItem
+public class ItemChiefSword extends Item implements IChiefSwordItem
 {
     private static final int LEVITATION_EFFECT_DURATION   = 20 * 10;
     private static final int LEVITATION_EFFECT_MULTIPLIER = 2;
@@ -32,7 +31,8 @@ public class ItemChiefSword extends SwordItem implements IChiefSwordItem
      */
     public ItemChiefSword(final Properties properties)
     {
-        super(Tiers.DIAMOND, properties.attributes(SwordItem.createAttributes(Tiers.WOOD, 3, -2.4F)));
+        // 26.1: sword stats come from Item.Properties#sword, set in ModItemsInitializer
+        super(properties);
     }
 
     @Override

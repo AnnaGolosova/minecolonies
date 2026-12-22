@@ -26,12 +26,11 @@ import java.util.function.Predicate;
 
 import static com.minecolonies.api.util.constant.Constants.MOD_ID;
 import static com.minecolonies.core.generation.DataGeneratorConstants.COLONY_STORIES_DIR;
-import static net.neoforged.fml.common.EventBusSubscriber.Bus.MOD;
 
 /**
  * Loads and listens to colony story changes.
  */
-@EventBusSubscriber(value = Dist.CLIENT, modid = Constants.MOD_ID, bus = MOD)
+@EventBusSubscriber(value = Dist.CLIENT, modid = Constants.MOD_ID)
 public class ColonyStoryListener extends SimpleJsonResourceReloadListener
 {
     /**

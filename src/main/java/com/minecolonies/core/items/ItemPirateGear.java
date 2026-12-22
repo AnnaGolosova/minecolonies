@@ -1,13 +1,13 @@
 package com.minecolonies.core.items;
 
-import net.minecraft.core.Holder;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.*;
 import org.jetbrains.annotations.NotNull;
 
 /**
  * Class handling the Pirate Gear.
  */
-public class ItemPirateGear extends ArmorItem
+public class ItemPirateGear extends Item
 {
     /**
      * Constructor method for the Pirate Gear
@@ -19,10 +19,8 @@ public class ItemPirateGear extends ArmorItem
      */
     public ItemPirateGear(
       @NotNull final String name,
-      @NotNull final Holder<ArmorMaterial> materialIn,
-      @NotNull final Type equipmentSlotIn,
       final Item.Properties properties)
     {
-        super(materialIn, equipmentSlotIn, properties);
+        super(properties);
     }
 }

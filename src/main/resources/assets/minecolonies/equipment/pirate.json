@@ -1,0 +1,20 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "minecolonies:pirate",
+        "dyeable": {
+          "color_when_undyed": -6265536
+        }
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "minecolonies:pirate",
+        "dyeable": {
+          "color_when_undyed": -6265536
+        }
+      }
+    ]
+  }
+}

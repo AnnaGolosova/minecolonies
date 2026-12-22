@@ -1,15 +1,13 @@
 package com.minecolonies.core.items;
 
-import net.minecraft.core.Holder;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Item;
 import org.jetbrains.annotations.NotNull;
 
 /**
  * Class handling the Santa hat.
  */
-public class ItemSantaHead extends ArmorItem
+public class ItemSantaHead extends Item
 {
     /**
      * Constructor method for the Chief Sword Item
@@ -21,10 +19,8 @@ public class ItemSantaHead extends ArmorItem
      */
     public ItemSantaHead(
       @NotNull final String name,
-      @NotNull final Holder<ArmorMaterial> materialIn,
-      @NotNull final Type equipmentSlotIn,
       final Item.Properties properties)
     {
-        super(materialIn, equipmentSlotIn, properties);
+        super(properties);
     }
 }
