@@ -38,4 +38,13 @@ public final class ItemStackNbt
     {
         return tag.isEmpty() ? ItemStack.EMPTY : parse(provider, tag).orElse(ItemStack.EMPTY);
     }
+
+    /**
+     * The 1.21.1 ItemStack#getCraftingRemainingItem: what stays in the grid after crafting with this stack.
+     */
+    public static ItemStack craftingRemainder(final ItemStack stack)
+    {
+        final net.minecraft.world.item.ItemStackTemplate template = stack.getItem().getCraftingRemainder(stack);
+        return template == null ? ItemStack.EMPTY : template.create();
+    }
 }

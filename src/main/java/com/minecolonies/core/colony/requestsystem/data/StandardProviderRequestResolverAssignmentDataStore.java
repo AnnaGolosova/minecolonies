@@ -116,7 +116,7 @@ public class StandardProviderRequestResolverAssignmentDataStore implements IProv
             IToken<?> token = controller.deserializeTag(provider, nbt.getCompoundOrEmpty(NbtTagConstants.TAG_TOKEN));
             Map<IToken<?>, Collection<IToken<?>>> map = NBTUtils.streamCompound(nbt.getListOrEmpty(NbtTagConstants.TAG_LIST))
                                                           .map(CompoundTag -> {
-                                                              final IToken<?> elementToken = controller.deserializeTag(provider, CompoundTag.getCompound(NbtTagConstants.TAG_TOKEN));
+                                                              final IToken<?> elementToken = controller.deserializeTag(provider, CompoundTag.getCompoundOrEmpty(NbtTagConstants.TAG_TOKEN));
                                                               final Collection<IToken<?>> elements = NBTUtils.streamCompound(CompoundTag.getList(NbtTagConstants.TAG_LIST,
                                                                 Tag.TAG_COMPOUND)).map(elementCompound -> (IToken<?>) controller.deserializeTag(provider, elementCompound))
                                                                                                        .collect(Collectors.toList());

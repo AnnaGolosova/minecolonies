@@ -159,7 +159,7 @@ public class TileEntityDecorationController extends BlockEntity implements IBlue
         final HolderLookup.Provider provider = input.lookup();
         super.loadAdditional(input);
         IBlueprintDataProviderBE.super.readSchematicDataFromNBT(compound);
-        if (compound.contains(TAG_ROTATION_MIRROR, Tag.TAG_BYTE))
+        if (compound.contains(TAG_ROTATION_MIRROR))
         {
             this.rotationMirror = RotationMirror.values()[compound.getByteOr(TAG_ROTATION_MIRROR, (byte) 0)];
         }

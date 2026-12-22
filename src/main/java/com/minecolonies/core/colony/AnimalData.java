@@ -182,8 +182,8 @@ public class AnimalData implements IAnimalData
 
         maxHealth = nbtTagCompound.contains(NbtTagConstants.TAG_MAX_HEALTH) ? nbtTagCompound.getFloatOr(NbtTagConstants.TAG_MAX_HEALTH, 0.0F) : 0.0f;
         setCombatCooldown(nbtTagCompound.contains(NbtTagConstants.TAG_COMBAT_COOLDOWN) ? nbtTagCompound.getFloatOr(NbtTagConstants.TAG_COMBAT_COOLDOWN, 0.0F) : 0.0f);
-        uuid = nbtTagCompound.contains(NbtTagConstants.TAG_UUID) ? nbtTagCompound.getUUID(NbtTagConstants.TAG_UUID) : UUID.randomUUID();
-        owner = nbtTagCompound.contains(NbtTagConstants.TAG_OWNER) ? nbtTagCompound.getUUID(NbtTagConstants.TAG_OWNER) : null;
+        uuid = nbtTagCompound.contains(NbtTagConstants.TAG_UUID) ? nbtTagCompound.read(NbtTagConstants.TAG_UUID, net.minecraft.core.UUIDUtil.CODEC).orElse(null) : UUID.randomUUID();
+        owner = nbtTagCompound.contains(NbtTagConstants.TAG_OWNER) ? nbtTagCompound.read(NbtTagConstants.TAG_OWNER, net.minecraft.core.UUIDUtil.CODEC).orElse(null) : null;
     }
 
     /**

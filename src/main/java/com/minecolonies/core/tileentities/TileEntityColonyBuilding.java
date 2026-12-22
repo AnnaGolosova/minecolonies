@@ -371,7 +371,7 @@ public class TileEntityColonyBuilding extends AbstractTileEntityColonyBuilding i
             colonyId = compound.getIntOr(TAG_COLONY, 0);
         }
 
-        if (compound.contains(TAG_ROTATION_MIRROR, Tag.TAG_BYTE))
+        if (compound.contains(TAG_ROTATION_MIRROR))
         {
             rotationMirror = RotationMirror.values()[compound.getByteOr(TAG_ROTATION_MIRROR, (byte) 0)];
         }

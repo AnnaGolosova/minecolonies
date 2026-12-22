@@ -105,7 +105,7 @@ public class GraveyardManagementModule extends AbstractBuildingModule implements
         else lastGraveData = null;
 
         gravePositions.clear();
-        if (compound.contains(TAG_VISUAL_GRAVES, Tag.TAG_LIST))
+        if (compound.contains(TAG_VISUAL_GRAVES))
         {
             readGravePositions(compound);
         }
@@ -176,7 +176,7 @@ public class GraveyardManagementModule extends AbstractBuildingModule implements
      */
     public void migrateLegacyGravePositions(final CompoundTag compound)
     {
-        if (compound.contains(TAG_VISUAL_GRAVES, Tag.TAG_LIST))
+        if (compound.contains(TAG_VISUAL_GRAVES))
         {
             readGravePositions(compound);
             markDirty();

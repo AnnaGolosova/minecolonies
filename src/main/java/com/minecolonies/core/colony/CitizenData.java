@@ -1619,7 +1619,7 @@ public class CitizenData implements ICitizenData
 
         if (nbtTagCompound.contains(TAG_TEXTURE_UUID))
         {
-            this.textureUUID = nbtTagCompound.getUUID(TAG_TEXTURE_UUID);
+            this.textureUUID = nbtTagCompound.read(TAG_TEXTURE_UUID, net.minecraft.core.UUIDUtil.CODEC).orElse(null);
         }
 
         if (nbtTagCompound.contains(TAG_HEIGHT))

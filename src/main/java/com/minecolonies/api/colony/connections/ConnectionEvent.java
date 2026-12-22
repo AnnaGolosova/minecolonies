@@ -33,7 +33,7 @@ public record ConnectionEvent(int id, String name, ConnectionEventType connectio
     public static ConnectionEvent deserializeNBT(final CompoundTag compoundTag)
     {
         return new ConnectionEvent(compoundTag.getIntOr(TAG_ID, 0),
-            compoundTag.getString(TAG_NAME),
+            compoundTag.getStringOr(TAG_NAME, ""),
             ConnectionEventType.values()[compoundTag.getIntOr(TAG_STATUS, 0)]);
     }
 

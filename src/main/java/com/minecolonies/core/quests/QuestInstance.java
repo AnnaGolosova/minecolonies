@@ -311,7 +311,7 @@ public class QuestInstance implements IQuestInstance
 
         if (nbt.contains(TAG_PLAYER))
         {
-            assignedPlayer = nbt.getUUID(TAG_PLAYER);
+            assignedPlayer = nbt.read(TAG_PLAYER, net.minecraft.core.UUIDUtil.CODEC).orElse(null);
         }
     }
 
