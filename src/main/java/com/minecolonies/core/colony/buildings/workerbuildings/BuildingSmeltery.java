@@ -1,5 +1,7 @@
 package com.minecolonies.core.colony.buildings.workerbuildings;
 
+import com.minecolonies.api.util.ArmorUtil;
+
 import com.minecolonies.api.IMinecoloniesAPI;
 import com.minecolonies.api.colony.IColony;
 import com.minecolonies.api.colony.IColonyManager;
@@ -76,7 +78,7 @@ public class BuildingSmeltery extends AbstractBuilding
         super(c, l);
         keepX.put(IColonyManager.getInstance().getCompatibilityManager()::isOre, new Tuple<>(Integer.MAX_VALUE, true));
         keepX.put(stack -> !ItemStackUtils.isEmpty(stack)
-                             && (stack.getItem() instanceof SwordItem || stack.getItem() instanceof DiggerItem || stack.getItem() instanceof ArmorItem)
+                             && (stack.is(net.minecraft.tags.ItemTags.SWORDS) || stack.getItem() instanceof DiggerItem || ArmorUtil.isArmor(stack))
           , new Tuple<>(STUFF_TO_KEEP, true));
     }
 

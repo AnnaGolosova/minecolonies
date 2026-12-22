@@ -329,9 +329,9 @@ public final class ItemStackUtils
 
         for (final Item item : armorItems)
         {
-            if (item instanceof ArmorItem armorItem)
+            if (ArmorUtil.isArmor(item))
             {
-                final double armorValue = getArmorValue(armorItem.getDefaultInstance(), armorItem.getEquipmentSlot());
+                final double armorValue = getArmorValue(armorItem.getDefaultInstance(), ArmorUtil.slot(item));
                 if (targetArmorLevel <= armorValue)
                 {
                     return VANILLA_ARMOR_DISTRIBUTION.get(armorItem);
@@ -406,7 +406,7 @@ public final class ItemStackUtils
      */
     public static boolean doesItemServeAsWeapon(@NotNull final ItemStack stack)
     {
-        return stack.getItem() instanceof SwordItem || stack.getItem() instanceof DiggerItem || Compatibility.isTinkersWeapon(stack) || stack.getItem() instanceof ItemSpear;
+        return stack.is(net.minecraft.tags.ItemTags.SWORDS) || stack.getItem() instanceof DiggerItem || Compatibility.isTinkersWeapon(stack) || stack.getItem() instanceof ItemSpear;
     }
 
     /**

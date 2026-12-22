@@ -1,5 +1,7 @@
 package com.minecolonies.api.items;
 
+import net.minecraft.world.item.ToolMaterial;
+
 import com.minecolonies.core.items.ItemFood;
 import net.minecraft.world.item.Item;
 import org.jetbrains.annotations.NotNull;
@@ -188,7 +190,7 @@ public final class ModItems
     public static Item[] getAllFoods()
     {
         return new Item[] {
-          // Tier 1 Food
+          // ToolMaterial 1 Food
           cheddar_cheese,
           feta_cheese,
           cooked_rice,
@@ -209,7 +211,7 @@ public final class ModItems
           tortillas,
           spicy_grilled_chicken,
 
-          // Tier 2 Food
+          // ToolMaterial 2 Food
           manchet_bread,
           lembas_scone,
           muffin,
@@ -234,7 +236,7 @@ public final class ModItems
           congee,
           kimchi,
 
-          // Tier 3 Food
+          // ToolMaterial 3 Food
           hand_pie,
           mintchoco_cheesecake,
           borscht,

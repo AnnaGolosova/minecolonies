@@ -1,5 +1,7 @@
 package com.minecolonies.core.client.render;
 
+import com.minecolonies.api.util.ArmorUtil;
+
 import com.minecolonies.api.colony.ICitizenDataView;
 import com.minecolonies.api.entity.citizen.AbstractEntityCitizen;
 import com.minecolonies.api.util.Log;
@@ -32,7 +34,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -142,7 +143,7 @@ public class CitizenArmorLayer<T extends AbstractEntityCitizen, M extends Humano
         final ItemStack itemstack = displayArmor.isEmpty() ? citizen.getItemBySlot(equipmentSlot) : displayArmor;
         final Item armorItem = itemstack.getItem();
 
-        if (armorItem instanceof ArmorItem && !disabledFromRendering.contains(armorItem))
+        if (ArmorUtil.isArmor(armorItem) && !disabledFromRendering.contains(armorItem))
         {
             try
             {

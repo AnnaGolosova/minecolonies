@@ -1,5 +1,7 @@
 package com.minecolonies.core.util;
 
+import net.minecraft.world.item.ToolMaterial;
+
 import com.ldtteam.domumornamentum.block.IMateriallyTexturedBlock;
 import com.ldtteam.structurize.blueprints.v1.Blueprint;
 import com.ldtteam.structurize.util.BlockInfo;
@@ -175,7 +177,7 @@ public final class WorkerUtil
     public static int getCorrectHarvestLevelForBlock(final BlockState target)
     {
         int required = 0;
-        for (final Tiers tier : Tiers.values())
+        for (final ToolMaterial tier : ToolMaterial.values())
         {
             TagKey<Block> tag = tier.getTag();
             if (target.is(tag))

@@ -1,5 +1,7 @@
 package com.minecolonies.core.generation;
 
+import com.minecolonies.api.util.ArmorUtil;
+
 import com.google.common.collect.ImmutableList;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -135,7 +137,7 @@ public class ItemNbtCalculator implements DataProvider
                 final Identifier resourceLocation = stack.getItemHolder().unwrapKey().get().location();
                 final Set<DataComponentType<?>> keys = new ReferenceArraySet<>(stack.getComponents().keySet());
 
-                if (stack.getItem() instanceof ArmorItem)
+                if (ArmorUtil.isArmor(stack))
                 {
                     keys.add(DataComponents.DYED_COLOR);
                 }
