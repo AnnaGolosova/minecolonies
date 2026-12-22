@@ -10,7 +10,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -23,15 +24,15 @@ import static com.minecolonies.api.util.constant.Constants.MOD_ID;
 /** Container class for registering custom loot conditions */
 public final class ModLootConditions
 {
-    public final static DeferredRegister<LootItemConditionType> DEFERRED_REGISTER = DeferredRegister.create(Registries.LOOT_CONDITION_TYPE, Constants.MOD_ID);
+    public final static DeferredRegister<MapCodec<? extends LootItemCondition>> DEFERRED_REGISTER = DeferredRegister.create(Registries.LOOT_CONDITION_TYPE, Constants.MOD_ID);
 
     public static final Identifier ENTITY_IN_BIOME_TAG_ID = new Identifier(MOD_ID, "entity_in_biome_tag");
     public static final Identifier RESEARCH_UNLOCKED_ID = new Identifier(MOD_ID, "research_unlocked");
     public static final Identifier GENERATE_SUPPLY_LOOT_ID = new Identifier(MOD_ID, "generate_supply_loot");
 
-    public static final DeferredHolder<LootItemConditionType, LootItemConditionType> entityInBiomeTag;
-    public static final DeferredHolder<LootItemConditionType, LootItemConditionType> researchUnlocked;
-    public static final DeferredHolder<LootItemConditionType, LootItemConditionType> generateSupplyLoot;
+    public static final DeferredHolder<MapCodec<? extends LootItemCondition>, MapCodec<? extends LootItemCondition>> entityInBiomeTag;
+    public static final DeferredHolder<MapCodec<? extends LootItemCondition>, MapCodec<? extends LootItemCondition>> researchUnlocked;
+    public static final DeferredHolder<MapCodec<? extends LootItemCondition>, MapCodec<? extends LootItemCondition>> generateSupplyLoot;
 
 
     // also some convenience definitions for existing conditions; some stolen from BlockLootSubProvider
@@ -83,13 +84,13 @@ public final class ModLootConditions
     static
     {
         entityInBiomeTag = DEFERRED_REGISTER.register(ModLootConditions.ENTITY_IN_BIOME_TAG_ID.getPath(),
-          () -> new LootItemConditionType(EntityInBiomeTag.CODEC));
+          () -> EntityInBiomeTag.CODEC);
 
         researchUnlocked = DEFERRED_REGISTER.register(ModLootConditions.RESEARCH_UNLOCKED_ID.getPath(),
-          () -> new LootItemConditionType(ResearchUnlocked.CODEC));
+          () -> ResearchUnlocked.CODEC);
 
         generateSupplyLoot = DEFERRED_REGISTER.register(ModLootConditions.GENERATE_SUPPLY_LOOT_ID.getPath(),
-                () -> new LootItemConditionType(GenerateSupplyLoot.CODEC));
+                () -> GenerateSupplyLoot.CODEC);
     }
 
 
