@@ -485,7 +485,7 @@ public class MinecoloniesAdvancedPathNavigate extends AbstractAdvancedPathNaviga
                 lastWantedPathIndex = path.getNextNodeIndex();
                 Vec3 vector3d2 = path.getNextEntityPos(mob);
                 tempPos.set(Mth.floor(vector3d2.x), Mth.floor(vector3d2.y), Mth.floor(vector3d2.z));
-                if (wantedPosition.empty() || ChunkPos.asLong(tempPos) == mob.chunkPosition().toLong() || WorldUtil.isEntityBlockLoaded(level, tempPos))
+                if (wantedPosition.empty() || ChunkPos.asLong(tempPos) == mob.chunkPosition().pack() || WorldUtil.isEntityBlockLoaded(level, tempPos))
                 {
                     wantedPosition.set(vector3d2.x,
                         getSmartGroundY(this.level, tempPos, vector3d2.y),

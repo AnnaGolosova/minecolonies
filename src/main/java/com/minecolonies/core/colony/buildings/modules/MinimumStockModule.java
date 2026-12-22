@@ -1,5 +1,7 @@
 package com.minecolonies.core.colony.buildings.modules;
 
+import com.minecolonies.api.util.ItemStackNbt;
+
 import com.google.common.reflect.TypeToken;
 import com.minecolonies.api.colony.IColony;
 import com.minecolonies.api.colony.buildings.modules.*;
@@ -173,7 +175,7 @@ public class MinimumStockModule extends AbstractBuildingModule implements IMinim
         for (int i = 0; i < minimumStockTagList.size(); i++)
         {
             final CompoundTag compoundNBT = minimumStockTagList.getCompoundOrEmpty(i);
-            minimumStock.put(new ItemStorage(ItemStack.parseOptional(provider, compoundNBT.getCompoundOrEmpty(NbtTagConstants.STACK))), compoundNBT.getIntOr(TAG_QUANTITY, 0));
+            minimumStock.put(new ItemStorage(ItemStackNbt.parseOptional(provider, compoundNBT.getCompoundOrEmpty(NbtTagConstants.STACK))), compoundNBT.getIntOr(TAG_QUANTITY, 0));
         }
     }
 
@@ -184,7 +186,7 @@ public class MinimumStockModule extends AbstractBuildingModule implements IMinim
         for (@NotNull final Map.Entry<ItemStorage, Integer> entry : minimumStock.entrySet())
         {
             final CompoundTag compoundNBT = new CompoundTag();
-            compoundNBT.put(NbtTagConstants.STACK, entry.getKey().getItemStack().saveOptional(provider));
+            compoundNBT.put(NbtTagConstants.STACK, ItemStackNbt.saveOptional(entry.getKey().getItemStack(), provider));
             compoundNBT.putInt(TAG_QUANTITY, entry.getValue());
             minimumStockTagList.add(compoundNBT);
         }

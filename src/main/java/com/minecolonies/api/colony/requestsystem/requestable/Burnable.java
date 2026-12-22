@@ -1,5 +1,7 @@
 package com.minecolonies.api.colony.requestsystem.requestable;
 
+import com.minecolonies.api.util.ItemStackNbt;
+
 import com.google.common.reflect.TypeToken;
 import com.minecolonies.api.colony.requestsystem.factory.IFactoryController;
 import com.minecolonies.api.util.ItemStackUtils;
@@ -58,7 +60,7 @@ public class Burnable implements IDeliverable
 
         if (!ItemStackUtils.isEmpty(burnable.result))
         {
-            compound.put(NBT_RESULT, burnable.result.saveOptional(provider));
+            compound.put(NBT_RESULT, ItemStackNbt.saveOptional(burnable.result, provider));
         }
 
         return compound;

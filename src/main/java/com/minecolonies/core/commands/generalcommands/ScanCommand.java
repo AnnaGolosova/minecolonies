@@ -283,10 +283,10 @@ public class ScanCommand extends AbstractCommand
         final Player player;
         if (profile != null && world.getServer() != null)
         {
-            player = world.getServer().getPlayerList().getPlayer(profile.getId());
+            player = world.getServer().getPlayerList().getPlayer(profile.id());
             if (player == null)
             {
-                source.sendFailure(Component.translatableEscape(PLAYER_NOT_FOUND, profile.getName()));
+                source.sendFailure(Component.translatableEscape(PLAYER_NOT_FOUND, profile.name()));
                 return 0;
             }
         } 

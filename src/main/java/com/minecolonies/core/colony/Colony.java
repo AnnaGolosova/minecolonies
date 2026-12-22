@@ -2017,7 +2017,7 @@ public class Colony implements IColony
     public IChunkClaimData claimNewChunk(final ChunkPos pos)
     {
         final ChunkClaimData chunkClaimData = new ChunkClaimData();
-        claimData.put(pos.toLong(), chunkClaimData);
+        claimData.put(pos.pack(), chunkClaimData);
         IColonyManager.getInstance().addNewChunk(this, pos, chunkClaimData);
         this.markDirty();
         return chunkClaimData;

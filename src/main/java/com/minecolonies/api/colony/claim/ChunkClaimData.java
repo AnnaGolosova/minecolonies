@@ -65,7 +65,7 @@ public class ChunkClaimData implements IChunkClaimData, INBTSerializable<Compoun
         colonies.add(id);
         if (owningColony == NO_COLONY_ID || IColonyManager.getInstance().getColonyByDimension(owningColony, chunk.getLevel().dimension()) == null)
         {
-            colony.addLoadedChunk(ChunkPos.asLong(chunk.getPos().x(), chunk.getPos().z()), chunk);
+            colony.addLoadedChunk(ChunkPos.pack(chunk.getPos().x(), chunk.getPos().z()), chunk);
             owningColony = id;
         }
         chunk.setUnsaved(true);
@@ -141,7 +141,7 @@ public class ChunkClaimData implements IChunkClaimData, INBTSerializable<Compoun
         final IColony colony = IColonyManager.getInstance().getColonyByDimension(colonyId, chunk.getLevel().dimension());
         if (colony != null)
         {
-            colony.addLoadedChunk(ChunkPos.asLong(chunk.getPos().x(), chunk.getPos().z()), chunk);
+            colony.addLoadedChunk(ChunkPos.pack(chunk.getPos().x(), chunk.getPos().z()), chunk);
         }
 
         chunk.setUnsaved(true);
@@ -192,7 +192,7 @@ public class ChunkClaimData implements IChunkClaimData, INBTSerializable<Compoun
                             final BlockPos buildingPos = buildingIt.next();
                             if (colony.getCommonBuildingManager().getBuilding(buildingPos) != null)
                             {
-                                colony.addLoadedChunk(ChunkPos.asLong(chunk.getPos().x(), chunk.getPos().z()), chunk);
+                                colony.addLoadedChunk(ChunkPos.pack(chunk.getPos().x(), chunk.getPos().z()), chunk);
                                 setOwningColony(colonyEntry.getKey(), chunk);
                                 return;
                             }

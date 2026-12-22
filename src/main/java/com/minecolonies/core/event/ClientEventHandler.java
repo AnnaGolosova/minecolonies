@@ -147,7 +147,7 @@ public class ClientEventHandler
             return;
         }
 
-        final Identifier soundLocation = event.getSound().getLocation();
+        final Identifier soundLocation = event.getSound().location();
         if (!MinecoloniesAPIProxy.getInstance().getConfig().getClient().citizenVoices.get()
             && soundLocation.getNamespace().equals(Constants.MOD_ID)
             && soundLocation.getPath().startsWith(CITIZEN_SOUND_EVENT_PREFIX)

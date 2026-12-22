@@ -65,7 +65,7 @@ public class WorldUtil
     {
         if (world.getChunkSource() instanceof ServerChunkCache)
         {
-            final ChunkHolder holder = ((ServerChunkCache) world.getChunkSource()).chunkMap.getVisibleChunkIfPresent(ChunkPos.asLong(x, z));
+            final ChunkHolder holder = ((ServerChunkCache) world.getChunkSource()).chunkMap.getVisibleChunkIfPresent(ChunkPos.pack(x, z));
             if (holder != null)
             {
                 return holder.getFullStatus().isOrAfter(FullChunkStatus.FULL) && holder.getChunkIfPresent(ChunkStatus.FULL) != null;
@@ -165,7 +165,7 @@ public class WorldUtil
      */
     public static boolean isDayTime(final Level world)
     {
-        return world.getDayTime() % 24000 <= NIGHT;
+        return world.getDefaultClockTime() % 24000 <= NIGHT;
     }
 
     /**
@@ -176,7 +176,7 @@ public class WorldUtil
      */
     public static boolean isPastTime(final Level world, final int pastTime)
     {
-        return world.getDayTime() % 24000 <= pastTime;
+        return world.getDefaultClockTime() % 24000 <= pastTime;
     }
 
     /**

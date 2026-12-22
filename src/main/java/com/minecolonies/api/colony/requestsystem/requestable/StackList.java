@@ -1,5 +1,7 @@
 package com.minecolonies.api.colony.requestsystem.requestable;
 
+import com.minecolonies.api.util.ItemStackNbt;
+
 import com.google.common.reflect.TypeToken;
 import com.minecolonies.api.colony.requestsystem.factory.IFactoryController;
 import com.minecolonies.api.util.ItemStackUtils;
@@ -195,7 +197,7 @@ public class StackList implements IConcreteDeliverable, INonExhaustiveDeliverabl
         @NotNull final ListTag neededResTagList = new ListTag();
         for (@NotNull final ItemStack resource : input.theStacks)
         {
-            neededResTagList.add(resource.saveOptional(provider));
+            neededResTagList.add(ItemStackNbt.saveOptional(resource, provider));
         }
         compound.put(NBT_STACK_LIST, neededResTagList);
 
@@ -205,7 +207,7 @@ public class StackList implements IConcreteDeliverable, INonExhaustiveDeliverabl
 
         if (!ItemStackUtils.isEmpty(input.result))
         {
-            compound.put(NBT_RESULT, input.result.saveOptional(provider));
+            compound.put(NBT_RESULT, ItemStackNbt.saveOptional(input.result, provider));
         }
         compound.putString(TAG_DESCRIPTION, input.description);
         compound.putInt(NBT_COUNT, input.getCount());
@@ -230,7 +232,7 @@ public class StackList implements IConcreteDeliverable, INonExhaustiveDeliverabl
         for (int i = 0; i < neededResTagList.size(); ++i)
         {
             final CompoundTag neededRes = neededResTagList.getCompoundOrEmpty(i);
-            stacks.add(ItemStack.parseOptional(provider, neededRes));
+            stacks.add(ItemStackNbt.parseOptional(provider, neededRes));
         }
 
         final boolean matchMeta = compound.getBooleanOr(NBT_MATCHMETA, false);

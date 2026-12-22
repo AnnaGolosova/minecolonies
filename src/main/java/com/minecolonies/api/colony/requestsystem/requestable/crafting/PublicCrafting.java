@@ -1,5 +1,7 @@
 package com.minecolonies.api.colony.requestsystem.requestable.crafting;
 
+import com.minecolonies.api.util.ItemStackNbt;
+
 import com.google.common.reflect.TypeToken;
 import com.minecolonies.api.colony.requestsystem.StandardFactoryController;
 import com.minecolonies.api.colony.requestsystem.factory.IFactoryController;
@@ -57,7 +59,7 @@ public class PublicCrafting extends AbstractCrafting
     public static CompoundTag serialize(@NotNull final HolderLookup.Provider provider, final IFactoryController controller, final PublicCrafting input)
     {
         final CompoundTag compound = new CompoundTag();
-        compound.put(NBT_STACK, input.getStack().saveOptional(provider));
+        compound.put(NBT_STACK, ItemStackNbt.saveOptional(input.getStack(), provider));
         compound.putInt(NBT_COUNT, input.getCount());
         final CompoundTag tokenCompound = StandardFactoryController.getInstance().serializeTag(provider, input.getRecipeID());
         compound.put(NBT_TOKEN, tokenCompound);

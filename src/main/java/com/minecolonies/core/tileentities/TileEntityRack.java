@@ -1,5 +1,7 @@
 package com.minecolonies.core.tileentities;
 
+import com.minecolonies.api.util.ItemStackNbt;
+
 import com.google.common.collect.ImmutableList;
 import com.ldtteam.domumornamentum.client.model.data.MaterialTextureData;
 import com.ldtteam.domumornamentum.client.model.properties.ModProperties;
@@ -417,11 +419,11 @@ public class TileEntityRack extends AbstractTileEntityRack implements IMateriall
                 if (compoundTag.contains("Count"))
                 {
                     CompoundTag fixedTag = DataFixerUtils.runDataFixer(compoundTag, References.ITEM_STACK, DataVersion.v1_20_1);
-                    inventory.setStackInSlot(i, ItemStack.parseOptional(provider, fixedTag));
+                    inventory.setStackInSlot(i, ItemStackNbt.parseOptional(provider, fixedTag));
                 }
                 else
                 {
-                    inventory.setStackInSlot(i, ItemStack.parseOptional(provider, compoundTag));
+                    inventory.setStackInSlot(i, ItemStackNbt.parseOptional(provider, compoundTag));
                 }
             }
         }
@@ -451,7 +453,7 @@ public class TileEntityRack extends AbstractTileEntityRack implements IMateriall
         @NotNull final ListTag inventoryTagList = new ListTag();
         for (int slot = 0; slot < inventory.getSlots(); slot++)
         {
-            inventoryTagList.add(inventory.getStackInSlot(slot).saveOptional(provider));
+            inventoryTagList.add(ItemStackNbt.saveOptional(inventory.getStackInSlot(slot), provider));
         }
         compound.put(TAG_INVENTORY, inventoryTagList);
         compound.putBoolean(TAG_IN_WAREHOUSE, inWarehouse);

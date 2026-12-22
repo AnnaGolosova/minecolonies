@@ -1,5 +1,7 @@
 package com.minecolonies.api.colony.requestsystem.requestable.deliveryman;
 
+import com.minecolonies.api.util.ItemStackNbt;
+
 import com.google.common.reflect.TypeToken;
 import com.minecolonies.api.colony.requestsystem.factory.IFactoryController;
 import com.minecolonies.api.colony.requestsystem.location.ILocation;
@@ -63,7 +65,7 @@ public class Delivery extends AbstractDeliverymanRequestable
 
         compound.put(NBT_START, controller.serializeTag(provider, delivery.getStart()));
         compound.put(NBT_TARGET, controller.serializeTag(provider, delivery.getTarget()));
-        compound.put(NBT_STACK, delivery.getStack().saveOptional(provider));
+        compound.put(NBT_STACK, ItemStackNbt.saveOptional(delivery.getStack(), provider));
         compound.put(NBT_PRIORITY, controller.serializeTag(provider, delivery.getPriority()));
 
         return compound;

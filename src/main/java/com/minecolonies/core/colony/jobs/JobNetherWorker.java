@@ -1,5 +1,7 @@
 package com.minecolonies.core.colony.jobs;
 
+import com.minecolonies.api.util.ItemStackNbt;
+
 import com.minecolonies.api.client.render.modeltype.ModModelTypes;
 import com.minecolonies.api.colony.ICitizenData;
 import com.minecolonies.core.entity.ai.workers.production.EntityAIWorkNether;
@@ -63,13 +65,13 @@ public class JobNetherWorker extends AbstractJobCrafter<EntityAIWorkNether, JobN
 
         @NotNull final ListTag craftedList = new ListTag();
         craftedResults.forEach(item -> {
-            craftedList.add(item.saveOptional(provider));
+            craftedList.add(ItemStackNbt.saveOptional(item, provider));
         });
         compound.put(TAG_CRAFTED, craftedList);
 
         @NotNull final ListTag processedList = new ListTag();
         processedResults.forEach(item -> {
-            processedList.add(item.saveOptional(provider));
+            processedList.add(ItemStackNbt.saveOptional(item, provider));
         });
         compound.put(TAG_PROCESSED, processedList);
 
@@ -86,14 +88,14 @@ public class JobNetherWorker extends AbstractJobCrafter<EntityAIWorkNether, JobN
         for (int i = 0; i < craftedList.size(); ++i)
         {
             final CompoundTag itemCompound = craftedList.getCompoundOrEmpty(i);
-            craftedResults.add(ItemStack.parseOptional(provider, itemCompound));
+            craftedResults.add(ItemStackNbt.parseOptional(provider, itemCompound));
         }
 
         final ListTag processedList = compound.getListOrEmpty(TAG_PROCESSED);
         for (int i = 0; i < processedList.size(); ++i)
         {
             final CompoundTag itemCompound = processedList.getCompoundOrEmpty(i);
-            processedResults.add(ItemStack.parseOptional(provider, itemCompound));
+            processedResults.add(ItemStackNbt.parseOptional(provider, itemCompound));
         }
 
 

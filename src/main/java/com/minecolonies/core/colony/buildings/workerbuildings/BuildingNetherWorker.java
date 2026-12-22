@@ -138,7 +138,7 @@ public class BuildingNetherWorker extends AbstractBuilding
     public void onWakeUp()
     {
         super.onWakeUp();
-        snapTime = colony.getWorld().getDayTime();
+        snapTime = colony.getWorld().getDefaultClockTime();
         if (this.currentPeriodDay < getPeriodDays())
         {
             this.currentPeriodDay++;
@@ -219,9 +219,9 @@ public class BuildingNetherWorker extends AbstractBuilding
     {
         if (snapTime == 0)
         {
-            snapTime = colony.getWorld().getDayTime();
+            snapTime = colony.getWorld().getDefaultClockTime();
         }
-        if (Math.abs(colony.getWorld().getDayTime() - snapTime) >= 24000)
+        if (Math.abs(colony.getWorld().getDefaultClockTime() - snapTime) >= 24000)
         {
             //Make sure we're incrementing if day/night cycle isn't running. 
             this.currentPeriodDay++;

@@ -28,7 +28,7 @@ public class CommandColonyRaidsInfo implements IMCOPCommand
     {
         final IColony colony = ColonyIdArgument.getColony(context, COLONYID_ARG);
 
-        if (!context.getSource().hasPermission(OP_PERM_LEVEL) && !MineColonies.getConfig().getServer().canPlayerUseShowColonyInfoCommand.get())
+        if (!context.getSource().permissions().hasPermission(new net.minecraft.server.permissions.Permission.HasCommandLevel(net.minecraft.server.permissions.PermissionLevel.byId(OP_PERM_LEVEL))) && !MineColonies.getConfig().getServer().canPlayerUseShowColonyInfoCommand.get())
         {
             context.getSource().sendSuccess(() -> Component.translatableEscape(COMMAND_DISABLED_IN_CONFIG), true);
             return 0;

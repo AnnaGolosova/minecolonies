@@ -142,7 +142,7 @@ public class ColonyDeathpoints
 
             for (final Map.Entry<BlockPos, Waypoint> waypointEntry : colonyEntry.getValue().entrySet())
             {
-                if (waypointEntry.getValue() == null && chunk.getPos().equals(new ChunkPos(waypointEntry.getKey())))
+                if (waypointEntry.getValue() == null && chunk.getPos().equals(ChunkPos.containing(waypointEntry.getKey())))
                 {
                     waypointEntry.setValue(tryCreatingWaypoint(jmap, colony, chunk, waypointEntry.getKey()));
                 }
@@ -155,7 +155,7 @@ public class ColonyDeathpoints
                                                 @NotNull final IColonyView colony,
                                                 @NotNull final BlockPos pos)
     {
-        final ChunkPos chunkPos = new ChunkPos(pos);
+        final ChunkPos chunkPos = ChunkPos.containing(pos);
         final ChunkAccess chunk = colony.getWorld().getChunk(chunkPos.x(), chunkPos.z(), ChunkStatus.FULL, false);
 
         return (chunk == null) ? null : tryCreatingWaypoint(jmap, colony, chunk, pos);

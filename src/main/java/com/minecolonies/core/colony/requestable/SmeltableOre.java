@@ -1,5 +1,7 @@
 package com.minecolonies.core.colony.requestable;
 
+import com.minecolonies.api.util.ItemStackNbt;
+
 import com.google.common.reflect.TypeToken;
 import com.minecolonies.api.colony.IColonyManager;
 import com.minecolonies.api.colony.requestsystem.factory.IFactoryController;
@@ -64,7 +66,7 @@ public class SmeltableOre implements INonExhaustiveDeliverable
 
         if (!ItemStackUtils.isEmpty(ore.result))
         {
-            compound.put(NBT_RESULT, ore.result.saveOptional(provider));
+            compound.put(NBT_RESULT, ItemStackNbt.saveOptional(ore.result, provider));
         }
 
         return compound;

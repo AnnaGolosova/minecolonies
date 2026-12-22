@@ -1,5 +1,7 @@
 package com.minecolonies.core.entity.ai.workers.util;
 
+import com.minecolonies.api.util.ItemStackNbt;
+
 import com.ldtteam.structurize.util.BlockUtils;
 import com.minecolonies.api.colony.IColony;
 import com.minecolonies.api.colony.IColonyManager;
@@ -549,7 +551,7 @@ public class Tree
 
         if (compound.contains(TAG_SAPLING))
         {
-            tree.sapling = ItemStack.parseOptional(provider, compound.getCompoundOrEmpty(TAG_SAPLING));
+            tree.sapling = ItemStackNbt.parseOptional(provider, compound.getCompoundOrEmpty(TAG_SAPLING));
         }
         else
         {
@@ -1005,7 +1007,7 @@ public class Tree
         compound.putBoolean(TAG_IS_SLIME_TREE, slimeTree);
         compound.putBoolean(TAG_DYNAMIC_TREE, dynamicTree);
 
-        compound.put(TAG_SAPLING, sapling.saveOptional(provider));
+        compound.put(TAG_SAPLING, ItemStackNbt.saveOptional(sapling, provider));
         compound.putBoolean(TAG_NETHER_TREE, netherTree);
 
         @NotNull final ListTag leavesBin = new ListTag();

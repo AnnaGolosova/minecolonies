@@ -1,5 +1,7 @@
 package com.minecolonies.api.inventory;
 
+import com.minecolonies.api.util.ItemStackNbt;
+
 import com.google.common.collect.Iterables;
 import com.minecolonies.api.colony.ICitizenData;
 import com.minecolonies.api.util.InventoryUtils;
@@ -576,7 +578,7 @@ public class InventoryCitizen implements IItemHandlerModifiable, Nameable
             {
                 final CompoundTag compoundNBT = new CompoundTag();
                 compoundNBT.putByte(NbtTagConstants.SLOT, (byte) i);
-                compoundNBT.put(NbtTagConstants.STACK, this.mainInventory.get(i).saveOptional(provider));
+                compoundNBT.put(NbtTagConstants.STACK, ItemStackNbt.saveOptional(this.mainInventory.get(i), provider));
                 invTagList.add(compoundNBT);
                 freeSlots--;
             }
@@ -590,7 +592,7 @@ public class InventoryCitizen implements IItemHandlerModifiable, Nameable
             {
                 final CompoundTag compoundNBT = new CompoundTag();
                 compoundNBT.putByte(NbtTagConstants.SLOT, (byte) i);
-                compoundNBT.put(NbtTagConstants.STACK, this.armorInventory.get(i).saveOptional(provider));
+                compoundNBT.put(NbtTagConstants.STACK, ItemStackNbt.saveOptional(this.armorInventory.get(i), provider));
                 armorTagList.add(compoundNBT);
             }
         }
@@ -618,7 +620,7 @@ public class InventoryCitizen implements IItemHandlerModifiable, Nameable
         {
             final CompoundTag compoundNBT = nbtTagList.getCompoundOrEmpty(i);
             final int j = compoundNBT.getByteOr(NbtTagConstants.SLOT, (byte) 0) & 255;
-            final ItemStack itemstack = ItemStack.parseOptional(provider, compoundNBT.getCompoundOrEmpty(NbtTagConstants.STACK));
+            final ItemStack itemstack = ItemStackNbt.parseOptional(provider, compoundNBT.getCompoundOrEmpty(NbtTagConstants.STACK));
 
             if (!itemstack.isEmpty())
             {
@@ -635,7 +637,7 @@ public class InventoryCitizen implements IItemHandlerModifiable, Nameable
         {
             final CompoundTag compoundNBT = armorTagList.getCompoundOrEmpty(i);
             final int j = compoundNBT.getByteOr(SLOT, (byte) 0) & 255;
-            final ItemStack itemstack = ItemStack.parseOptional(provider, compoundNBT.getCompoundOrEmpty(NbtTagConstants.STACK));
+            final ItemStack itemstack = ItemStackNbt.parseOptional(provider, compoundNBT.getCompoundOrEmpty(NbtTagConstants.STACK));
 
             if (!itemstack.isEmpty())
             {
