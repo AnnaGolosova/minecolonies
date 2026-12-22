@@ -12,7 +12,7 @@ import com.minecolonies.core.colony.jobs.JobArcherTraining;
 import com.minecolonies.core.util.citizenutils.CitizenItemUtils;
 import com.minecolonies.core.util.WorkerUtil;
 import net.minecraft.world.entity.MoverType;
-import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;

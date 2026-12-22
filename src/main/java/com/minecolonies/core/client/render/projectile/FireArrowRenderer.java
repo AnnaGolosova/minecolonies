@@ -3,7 +3,7 @@ package com.minecolonies.core.client.render.projectile;
 import com.minecolonies.api.util.constant.Constants;
 import net.minecraft.client.renderer.entity.ArrowRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
 

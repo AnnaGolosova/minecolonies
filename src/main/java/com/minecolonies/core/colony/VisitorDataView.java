@@ -5,7 +5,7 @@ import com.minecolonies.api.colony.IVisitorViewData;
 import com.minecolonies.api.util.Utils;
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.yggdrasil.ProfileResult;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.network.RegistryFriendlyByteBuf;
