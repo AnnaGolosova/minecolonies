@@ -1,5 +1,9 @@
 package com.minecolonies.core.entity.visitor;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import com.minecolonies.api.util.ValueIOBridge;
 import com.minecolonies.api.colony.*;
 import com.minecolonies.api.colony.buildings.IBuilding;
 import com.minecolonies.api.colony.permissions.Action;
@@ -547,21 +551,24 @@ public class VisitorCitizen extends AbstractEntityCitizen
     }
 
     @Override
-    public void addAdditionalSaveData(final CompoundTag compound)
+    protected void addAdditionalSaveData(final ValueOutput output)
     {
-        super.addAdditionalSaveData(compound);
+        ValueIOBridge.write(output, compound -> {
+        super.addAdditionalSaveData(output);
 
         compound.putInt(TAG_COLONY_ID, citizenColonyHandler.getColonyId());
         if (citizenData != null)
         {
             compound.putInt(TAG_CITIZEN, citizenData.getId());
         }
+    });
     }
 
     @Override
-    public void readAdditionalSaveData(final CompoundTag compound)
+    protected void readAdditionalSaveData(final ValueInput input)
     {
-        super.readAdditionalSaveData(compound);
+        final CompoundTag compound = ValueIOBridge.toCompound(input);
+        super.readAdditionalSaveData(input);
 
         if (compound.contains(TAG_COLONY_ID))
         {

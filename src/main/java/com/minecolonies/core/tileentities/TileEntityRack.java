@@ -1,5 +1,8 @@
 package com.minecolonies.core.tileentities;
 
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import com.minecolonies.api.util.ValueIOBridge;
 import com.minecolonies.api.util.ItemStackNbt;
 
 import com.google.common.collect.ImmutableList;
@@ -401,9 +404,11 @@ public class TileEntityRack extends AbstractTileEntityRack implements IMateriall
     }
 
     @Override
-    public void loadAdditional(final CompoundTag compound, @NotNull final HolderLookup.Provider provider)
+    protected void loadAdditional(final ValueInput input)
     {
-        super.loadAdditional(compound, provider);
+        final CompoundTag compound = ValueIOBridge.toCompound(input);
+        final HolderLookup.Provider provider = input.lookup();
+        super.loadAdditional(input);
         if (compound.contains(TAG_SIZE))
         {
             size = compound.getIntOr(TAG_SIZE, 0);
@@ -446,9 +451,11 @@ public class TileEntityRack extends AbstractTileEntityRack implements IMateriall
     }
 
     @Override
-    public void saveAdditional(final CompoundTag compound, @NotNull final HolderLookup.Provider provider)
+    protected void saveAdditional(final ValueOutput output)
     {
-        super.saveAdditional(compound, provider);
+        final HolderLookup.Provider provider = ValueIOBridge.provider(this.level);
+        ValueIOBridge.write(output, compound -> {
+        super.saveAdditional(output);
         compound.putInt(TAG_SIZE, size);
         @NotNull final ListTag inventoryTagList = new ListTag();
         for (int slot = 0; slot < inventory.getSlots(); slot++)
@@ -459,6 +466,7 @@ public class TileEntityRack extends AbstractTileEntityRack implements IMateriall
         compound.putBoolean(TAG_IN_WAREHOUSE, inWarehouse);
         BlockPosUtil.write(compound, TAG_POS, buildingPos);
         compound.putByte(TAG_VERSION, version);
+    });
     }
 
     @Override
@@ -475,14 +483,18 @@ public class TileEntityRack extends AbstractTileEntityRack implements IMateriall
     }
 
     @Override
-    public void onDataPacket(final Connection net, final ClientboundBlockEntityDataPacket packet, @NotNull final HolderLookup.Provider provider)
+    public void onDataPacket(final Connection net, final ValueInput input)
     {
-        this.loadAdditional(packet.getTag(), provider);
+        final CompoundTag packetTag = ValueIOBridge.toCompound(input);
+        final HolderLookup.Provider provider = input.lookup();
+        this.loadAdditional(packetTag, provider);
     }
 
     @Override
-    public void handleUpdateTag(final CompoundTag tag, @NotNull final HolderLookup.Provider provider)
+    public void handleUpdateTag(final ValueInput input)
     {
+        final CompoundTag tag = ValueIOBridge.toCompound(input);
+        final HolderLookup.Provider provider = input.lookup();
         this.loadAdditional(tag, provider);
     }
 

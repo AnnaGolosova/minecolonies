@@ -1,5 +1,8 @@
 package com.minecolonies.core.tileentities;
 
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import com.minecolonies.api.util.ValueIOBridge;
 import com.ldtteam.structurize.api.RotationMirror;
 import com.minecolonies.api.colony.IColony;
 import com.minecolonies.api.colony.IColonyManager;
@@ -240,16 +243,20 @@ public class TileEntityPlantationField extends AbstractTileEntityPlantationField
     }
 
     @Override
-    public void onDataPacket(final Connection net, final ClientboundBlockEntityDataPacket packet, @NotNull final HolderLookup.Provider provider)
+    public void onDataPacket(final Connection net, final ValueInput input)
     {
-        final CompoundTag compound = packet.getTag();
+        final CompoundTag packetTag = ValueIOBridge.toCompound(input);
+        final HolderLookup.Provider provider = input.lookup();
+        final CompoundTag compound = packetTag;
         this.loadAdditional(compound, provider);
     }
 
     @Override
-    public void loadAdditional(final CompoundTag compound, @NotNull final HolderLookup.Provider provider)
+    protected void loadAdditional(final ValueInput input)
     {
-        super.loadAdditional(compound, provider);
+        final CompoundTag compound = ValueIOBridge.toCompound(input);
+        final HolderLookup.Provider provider = input.lookup();
+        super.loadAdditional(input);
         super.readSchematicDataFromNBT(compound);
         if (compound.contains(TAG_ROTATION_MIRROR, Tag.TAG_BYTE))
         {
@@ -284,14 +291,17 @@ public class TileEntityPlantationField extends AbstractTileEntityPlantationField
     }
 
     @Override
-    public void saveAdditional(final CompoundTag compound, @NotNull final HolderLookup.Provider provider)
+    protected void saveAdditional(final ValueOutput output)
     {
-        super.saveAdditional(compound, provider);
+        final HolderLookup.Provider provider = ValueIOBridge.provider(this.level);
+        ValueIOBridge.write(output, compound -> {
+        super.saveAdditional(output);
         writeSchematicDataToNBT(compound);
         compound.putByte(TAG_ROTATION_MIRROR, (byte) this.rotationMirror.ordinal());
         compound.putString(TAG_NAME, schematicName == null ? "" : schematicName);
         compound.putString(TAG_PATH, schematicPath == null ? "" : schematicPath);
         compound.putString(TAG_PACK, (packName == null || packName.isEmpty()) ? "" : packName);
+    });
     }
 
     @Override

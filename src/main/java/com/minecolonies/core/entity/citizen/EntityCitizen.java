@@ -1,5 +1,9 @@
 package com.minecolonies.core.entity.citizen;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import com.minecolonies.api.util.ValueIOBridge;
 import com.minecolonies.api.IMinecoloniesAPI;
 import com.minecolonies.api.blocks.AbstractBlockHut;
 import com.minecolonies.api.colony.*;
@@ -675,9 +679,10 @@ public class EntityCitizen extends AbstractEntityCitizen implements IThreatTable
     }
 
     @Override
-    public void addAdditionalSaveData(final CompoundTag compound)
+    protected void addAdditionalSaveData(final ValueOutput output)
     {
-        super.addAdditionalSaveData(compound);
+        ValueIOBridge.write(output, compound -> {
+        super.addAdditionalSaveData(output);
 
         // Avoid accessing chunks in here, may cause loads during unload
         compound.putInt(TAG_COLONY_ID, citizenColonyHandler.getColonyId());
@@ -685,12 +690,14 @@ public class EntityCitizen extends AbstractEntityCitizen implements IThreatTable
         {
             compound.putInt(TAG_CITIZEN, citizenData.getId());
         }
+    });
     }
 
     @Override
-    public void readAdditionalSaveData(final CompoundTag compound)
+    protected void readAdditionalSaveData(final ValueInput input)
     {
-        super.readAdditionalSaveData(compound);
+        final CompoundTag compound = ValueIOBridge.toCompound(input);
+        super.readAdditionalSaveData(input);
 
         if (compound.contains(TAG_COLONY_ID))
         {

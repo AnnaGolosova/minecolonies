@@ -1,5 +1,8 @@
 package com.minecolonies.core.tileentities;
 
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import com.minecolonies.api.util.ValueIOBridge;
 import com.minecolonies.api.colony.connections.ColonyConnectionNode;
 import com.minecolonies.api.colony.IColony;
 import com.minecolonies.api.colony.IColonyManager;
@@ -100,9 +103,11 @@ public class TileEntityColonySign extends BlockEntity implements ITickable
     }
 
     @Override
-    public void loadAdditional(@NotNull final CompoundTag compound, final HolderLookup.Provider provider)
+    protected void loadAdditional(final ValueInput input)
     {
-        super.loadAdditional(compound, provider);
+        final CompoundTag compound = ValueIOBridge.toCompound(input);
+        final HolderLookup.Provider provider = input.lookup();
+        super.loadAdditional(input);
         this.colonyId = compound.getIntOr(TAG_COLONY_ID, 0);
         this.colonyNameCache = compound.getStringOr(TAG_NAME, "");
         if (compound.contains(TAG_POS))
@@ -129,9 +134,11 @@ public class TileEntityColonySign extends BlockEntity implements ITickable
     }
 
     @Override
-    public void saveAdditional(@NotNull final CompoundTag compound, final HolderLookup.Provider provider)
+    protected void saveAdditional(final ValueOutput output)
     {
-        super.saveAdditional(compound, provider);
+        final HolderLookup.Provider provider = ValueIOBridge.provider(this.level);
+        ValueIOBridge.write(output, compound -> {
+        super.saveAdditional(output);
         compound.putInt(TAG_COLONY_ID, this.colonyId);
         compound.putString(TAG_NAME, this.colonyNameCache);
         if (anchor != null)
@@ -146,6 +153,7 @@ public class TileEntityColonySign extends BlockEntity implements ITickable
         compound.putInt(TAG_CACHED_ABOVE, this.cachedSignAboveColony);
         BlockPosUtil.write(compound, TAG_NEXT_POS, nextPosition);
         BlockPosUtil.write(compound, TAG_PREV_POS, previousPosition);
+    });
     }
 
     @Nullable
@@ -163,9 +171,11 @@ public class TileEntityColonySign extends BlockEntity implements ITickable
     }
 
     @Override
-    public void onDataPacket(final Connection net, final ClientboundBlockEntityDataPacket packet, final HolderLookup.Provider provider)
+    public void onDataPacket(final Connection net, final ValueInput input)
     {
-        final CompoundTag compound = packet.getTag();
+        final CompoundTag packetTag = ValueIOBridge.toCompound(input);
+        final HolderLookup.Provider provider = input.lookup();
+        final CompoundTag compound = packetTag;
         this.loadAdditional(compound, provider);
     }
 

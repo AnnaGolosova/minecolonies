@@ -1,5 +1,9 @@
 package com.minecolonies.core.entity.other;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import com.minecolonies.api.util.ValueIOBridge;
 import com.minecolonies.api.entity.citizen.AbstractEntityCitizen;
 import com.minecolonies.api.loot.ModLootTables;
 import net.minecraft.core.BlockPos;
@@ -482,14 +486,17 @@ public class NewBobberEntity extends Projectile implements IEntityWithComplexSpa
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag)
+    protected void addAdditionalSaveData(final ValueOutput output)
     {
+        ValueIOBridge.write(output, tag -> {
 
+    });
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag)
+    protected void readAdditionalSaveData(final ValueInput input)
     {
+        final CompoundTag tag = ValueIOBridge.toCompound(input);
 
     }
 

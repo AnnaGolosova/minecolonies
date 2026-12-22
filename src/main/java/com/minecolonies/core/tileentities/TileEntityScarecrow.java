@@ -1,5 +1,8 @@
 package com.minecolonies.core.tileentities;
 
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import com.minecolonies.api.util.ValueIOBridge;
 import com.minecolonies.api.colony.IColony;
 import com.minecolonies.api.colony.IColonyManager;
 import com.minecolonies.api.tileentities.AbstractTileEntityScarecrow;
@@ -74,16 +77,21 @@ public class TileEntityScarecrow extends AbstractTileEntityScarecrow
     }
 
     @Override
-    public void saveAdditional(final CompoundTag compoundTag, final HolderLookup.Provider provider)
+    protected void saveAdditional(final ValueOutput output)
     {
-        super.saveAdditional(compoundTag, provider);
+        final HolderLookup.Provider provider = ValueIOBridge.provider(this.level);
+        ValueIOBridge.write(output, compoundTag -> {
+        super.saveAdditional(output);
         compoundTag.putIntArray(TAG_RADIUS, fieldSize);
+    });
     }
 
     @Override
-    public void loadAdditional(final CompoundTag compoundTag, final HolderLookup.Provider provider)
+    protected void loadAdditional(final ValueInput input)
     {
-        super.loadAdditional(compoundTag, provider);
+        final CompoundTag compoundTag = ValueIOBridge.toCompound(input);
+        final HolderLookup.Provider provider = input.lookup();
+        super.loadAdditional(input);
         if (compoundTag.contains(TAG_RADIUS))
         {
             fieldSize = compoundTag.getIntArray(TAG_RADIUS).orElseGet(() -> new int[0]);

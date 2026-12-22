@@ -1,5 +1,9 @@
 package com.minecolonies.core.entity.other.cavalry;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import com.minecolonies.api.util.ValueIOBridge;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 
@@ -903,15 +907,17 @@ public class CavalryHorseEntity extends Horse implements IManagedAnimal<CavalryH
      * stableDim: The dimension of the stable block, or null if not set.
      */
     @Override
-    public void addAdditionalSaveData(@Nonnull CompoundTag tag)
+    protected void addAdditionalSaveData(final ValueOutput output)
     {
-        super.addAdditionalSaveData(tag);
+        ValueIOBridge.write(output, tag -> {
+        super.addAdditionalSaveData(output);
 
         tag.putInt(NbtTagConstants.TAG_COLONY_ID, animalColonyHandler.getColonyId());
         if (animalData != null)
         {
             tag.putInt(NbtTagConstants.TAG_MANAGED_ANIMALID, getManagedAnimalId());
         }
+    });
     }
 
     /**
@@ -927,9 +933,10 @@ public class CavalryHorseEntity extends Horse implements IManagedAnimal<CavalryH
      * Other persisted data is managed through the associated IAnimalData.
      */
     @Override
-    public void readAdditionalSaveData(@Nonnull CompoundTag tag)
+    protected void readAdditionalSaveData(final ValueInput input)
     {
-        super.readAdditionalSaveData(tag);
+        final CompoundTag tag = ValueIOBridge.toCompound(input);
+        super.readAdditionalSaveData(input);
 
         if (tag.contains(NbtTagConstants.TAG_COLONY_ID))
         {

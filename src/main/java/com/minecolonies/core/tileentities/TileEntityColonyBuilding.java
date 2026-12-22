@@ -1,5 +1,8 @@
 package com.minecolonies.core.tileentities;
 
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import com.minecolonies.api.util.ValueIOBridge;
 import com.ldtteam.structurize.api.RotationMirror;
 import com.ldtteam.structurize.blueprints.v1.Blueprint;
 import com.ldtteam.structurize.storage.StructurePackMeta;
@@ -286,17 +289,21 @@ public class TileEntityColonyBuilding extends AbstractTileEntityColonyBuilding i
     }
 
     @Override
-    public void handleUpdateTag(final CompoundTag tag, @NotNull final HolderLookup.Provider provider)
+    public void handleUpdateTag(final ValueInput input)
     {
+        final CompoundTag tag = ValueIOBridge.toCompound(input);
+        final HolderLookup.Provider provider = input.lookup();
         this.loadAdditional(tag, provider);
     }
 
     @Override
-    public void onDataPacket(final Connection net, final ClientboundBlockEntityDataPacket packet, @NotNull final HolderLookup.Provider provider)
+    public void onDataPacket(final Connection net, final ValueInput input)
     {
-        final CompoundTag compound = packet.getTag();
+        final CompoundTag packetTag = ValueIOBridge.toCompound(input);
+        final HolderLookup.Provider provider = input.lookup();
+        final CompoundTag compound = packetTag;
         colonyId = compound.getIntOr(TAG_COLONY, 0);
-        super.onDataPacket(net, packet, provider);
+        super.onDataPacket(net, input);
     }
 
     @Override
@@ -354,9 +361,11 @@ public class TileEntityColonyBuilding extends AbstractTileEntityColonyBuilding i
     }
 
     @Override
-    public void loadAdditional(@NotNull final CompoundTag compound, @NotNull final HolderLookup.Provider provider)
+    protected void loadAdditional(final ValueInput input)
     {
-        super.loadAdditional(compound, provider);
+        final CompoundTag compound = ValueIOBridge.toCompound(input);
+        final HolderLookup.Provider provider = input.lookup();
+        super.loadAdditional(input);
         if (compound.contains(TAG_COLONY))
         {
             colonyId = compound.getIntOr(TAG_COLONY, 0);
@@ -432,9 +441,11 @@ public class TileEntityColonyBuilding extends AbstractTileEntityColonyBuilding i
     }
 
     @Override
-    public void saveAdditional(@NotNull final CompoundTag compound, @NotNull final HolderLookup.Provider provider)
+    protected void saveAdditional(final ValueOutput output)
     {
-        super.saveAdditional(compound, provider);
+        final HolderLookup.Provider provider = ValueIOBridge.provider(this.level);
+        ValueIOBridge.write(output, compound -> {
+        super.saveAdditional(output);
         compound.putInt(TAG_COLONY, colonyId);
         if (rotationMirror != null)
         {
@@ -446,6 +457,7 @@ public class TileEntityColonyBuilding extends AbstractTileEntityColonyBuilding i
         {
             compound.putString(TAG_BUILDING_TYPE, registryName.toString());
         }
+    });
     }
 
     @Override

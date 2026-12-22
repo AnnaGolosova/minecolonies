@@ -1,5 +1,9 @@
 package com.minecolonies.core.entity.other;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import com.minecolonies.api.util.ValueIOBridge;
 import com.minecolonies.api.entity.ModEntities;
 import com.minecolonies.api.entity.other.AbstractFastMinecoloniesEntity;
 import com.minecolonies.api.util.EntityUtils;
@@ -77,15 +81,18 @@ public class SittingEntity extends Entity
     }
 
     @Override
-    protected void readAdditionalSaveData(final CompoundTag compound)
+    protected void readAdditionalSaveData(final ValueInput input)
     {
+        final CompoundTag compound = ValueIOBridge.toCompound(input);
 
     }
 
     @Override
-    protected void addAdditionalSaveData(final CompoundTag compound)
+    protected void addAdditionalSaveData(final ValueOutput output)
     {
+        ValueIOBridge.write(output, compound -> {
 
+    });
     }
 
     @Override

@@ -1,5 +1,8 @@
 package com.minecolonies.core.tileentities;
 
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import com.minecolonies.api.util.ValueIOBridge;
 import com.minecolonies.api.blocks.AbstractBlockMinecoloniesGrave;
 import com.minecolonies.api.blocks.types.GraveType;
 import com.minecolonies.api.colony.GraveData;
@@ -141,9 +144,11 @@ public class TileEntityGrave extends AbstractTileEntityGrave implements Clearabl
     }
 
     @Override
-    public void loadAdditional(final CompoundTag compound, @NotNull final HolderLookup.Provider provider)
+    protected void loadAdditional(final ValueInput input)
     {
-        super.loadAdditional(compound, provider);
+        final CompoundTag compound = ValueIOBridge.toCompound(input);
+        final HolderLookup.Provider provider = input.lookup();
+        super.loadAdditional(input);
 
         decay_timer         = compound.contains(TAG_DECAY_TIMER) ? compound.getIntOr(TAG_DECAY_TIMER, 0) : DEFAULT_DECAY_TIMER;
         decayed             = compound.contains(TAG_DECAYED) ? compound.getBooleanOr(TAG_DECAYED, false) :false;
@@ -157,9 +162,11 @@ public class TileEntityGrave extends AbstractTileEntityGrave implements Clearabl
     }
 
     @Override
-    public void saveAdditional(final CompoundTag compound, @NotNull final HolderLookup.Provider provider)
+    protected void saveAdditional(final ValueOutput output)
     {
-        super.saveAdditional(compound, provider);
+        final HolderLookup.Provider provider = ValueIOBridge.provider(this.level);
+        ValueIOBridge.write(output, compound -> {
+        super.saveAdditional(output);
 
         compound.putInt(TAG_DECAY_TIMER, decay_timer);
         compound.putBoolean(TAG_DECAYED, decayed);
@@ -168,6 +175,7 @@ public class TileEntityGrave extends AbstractTileEntityGrave implements Clearabl
         {
             compound.put(TAG_GRAVE_DATA, graveData.write());
         }
+    });
     }
 
     @Override
@@ -184,14 +192,18 @@ public class TileEntityGrave extends AbstractTileEntityGrave implements Clearabl
     }
 
     @Override
-    public void onDataPacket(final Connection net, final ClientboundBlockEntityDataPacket packet, @NotNull final HolderLookup.Provider provider)
+    public void onDataPacket(final Connection net, final ValueInput input)
     {
-        this.loadAdditional(packet.getTag(), provider);
+        final CompoundTag packetTag = ValueIOBridge.toCompound(input);
+        final HolderLookup.Provider provider = input.lookup();
+        this.loadAdditional(packetTag, provider);
     }
 
     @Override
-    public void handleUpdateTag(final CompoundTag tag, @NotNull final HolderLookup.Provider provider)
+    public void handleUpdateTag(final ValueInput input)
     {
+        final CompoundTag tag = ValueIOBridge.toCompound(input);
+        final HolderLookup.Provider provider = input.lookup();
         this.loadAdditional(tag, provider);
     }
 

@@ -1,5 +1,9 @@
 package com.minecolonies.api.entity.mobs;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import com.minecolonies.api.util.ValueIOBridge;
 import com.minecolonies.api.IMinecoloniesAPI;
 import com.minecolonies.api.MinecoloniesAPIProxy;
 import com.minecolonies.api.entity.ai.combat.CombatAIStates;
@@ -314,26 +318,29 @@ public abstract class AbstractEntityMinecoloniesMonster extends AbstractFastMine
     }
 
     @Override
-    public void addAdditionalSaveData(final CompoundTag compound)
+    protected void addAdditionalSaveData(final ValueOutput output)
     {
+        ValueIOBridge.write(output, compound -> {
         if (spawnPos != null)
         {
             compound.putLong(TAG_SPAWN_POS, spawnPos.asLong());
         }
         compound.putDouble(TAG_HEIGHT, height);
 
-        super.addAdditionalSaveData(compound);
+        super.addAdditionalSaveData(output);
+    });
     }
 
     @Override
-    public void readAdditionalSaveData(final CompoundTag compound)
+    protected void readAdditionalSaveData(final ValueInput input)
     {
+        final CompoundTag compound = ValueIOBridge.toCompound(input);
         if (compound.contains(TAG_SPAWN_POS))
         {
             this.spawnPos = BlockPos.of(compound.getLongOr(TAG_SPAWN_POS, 0L));
         }
         this.height = compound.getDoubleOr(TAG_HEIGHT, 0.0D);
-        super.readAdditionalSaveData(compound);
+        super.readAdditionalSaveData(input);
     }
 
     /**

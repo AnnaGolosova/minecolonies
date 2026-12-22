@@ -1,5 +1,9 @@
 package com.minecolonies.core.entity.mobs;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import com.minecolonies.api.util.ValueIOBridge;
 import com.minecolonies.api.colony.IColony;
 import com.minecolonies.api.colony.IColonyManager;
 import com.minecolonies.api.colony.IColonyRelated;
@@ -324,16 +328,19 @@ public class EntityMercenary extends AbstractFastMinecoloniesEntity implements N
     }
 
     @Override
-    public void addAdditionalSaveData(final CompoundTag compound)
+    protected void addAdditionalSaveData(final ValueOutput output)
     {
+        ValueIOBridge.write(output, compound -> {
         compound.putLong(TAG_TIME, worldTimeAtSpawn);
         compound.putInt(TAG_COLONY_ID, this.colony == null ? 0 : colony.getID());
-        super.addAdditionalSaveData(compound);
+        super.addAdditionalSaveData(output);
+    });
     }
 
     @Override
-    public void readAdditionalSaveData(final CompoundTag compound)
+    protected void readAdditionalSaveData(final ValueInput input)
     {
+        final CompoundTag compound = ValueIOBridge.toCompound(input);
         worldTimeAtSpawn = compound.getLongOr(TAG_TIME, 0L);
         if (compound.contains(TAG_COLONY_ID))
         {
@@ -343,7 +350,7 @@ public class EntityMercenary extends AbstractFastMinecoloniesEntity implements N
                 setColony(IColonyManager.getInstance().getColonyByWorld(colonyId, level()));
             }
         }
-        super.readAdditionalSaveData(compound);
+        super.readAdditionalSaveData(input);
     }
 
     @Override

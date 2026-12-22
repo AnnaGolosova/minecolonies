@@ -1,5 +1,9 @@
 package com.minecolonies.api.entity.mobs;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import com.minecolonies.api.util.ValueIOBridge;
 import com.minecolonies.api.MinecoloniesAPIProxy;
 import com.minecolonies.api.colony.IColony;
 import com.minecolonies.api.colony.IColonyManager;
@@ -218,12 +222,14 @@ public abstract class AbstractEntityMinecoloniesRaider extends AbstractEntityMin
     }
 
     @Override
-    public void addAdditionalSaveData(final CompoundTag compound)
+    protected void addAdditionalSaveData(final ValueOutput output)
     {
+        ValueIOBridge.write(output, compound -> {
         compound.putLong(TAG_TIME, worldTimeAtSpawn);
         compound.putInt(TAG_COLONY_ID, this.colony == null ? 0 : colony.getID());
         compound.putInt(TAG_EVENT_ID, eventID);
-        super.addAdditionalSaveData(compound);
+        super.addAdditionalSaveData(output);
+    });
     }
 
     /**
@@ -237,8 +243,9 @@ public abstract class AbstractEntityMinecoloniesRaider extends AbstractEntityMin
     }
 
     @Override
-    public void readAdditionalSaveData(final CompoundTag compound)
+    protected void readAdditionalSaveData(final ValueInput input)
     {
+        final CompoundTag compound = ValueIOBridge.toCompound(input);
         worldTimeAtSpawn = compound.getLongOr(TAG_TIME, 0L);
         eventID = compound.getIntOr(TAG_EVENT_ID, 0);
         if (compound.contains(TAG_COLONY_ID))
@@ -255,7 +262,7 @@ public abstract class AbstractEntityMinecoloniesRaider extends AbstractEntityMin
             this.remove(RemovalReason.DISCARDED);
         }
 
-        super.readAdditionalSaveData(compound);
+        super.readAdditionalSaveData(input);
     }
 
     @Override

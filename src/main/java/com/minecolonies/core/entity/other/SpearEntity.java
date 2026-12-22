@@ -1,5 +1,9 @@
 package com.minecolonies.core.entity.other;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import com.minecolonies.api.util.ValueIOBridge;
 import com.minecolonies.api.entity.ModEntities;
 import com.minecolonies.api.entity.mobs.ICustomAttackSound;
 import com.minecolonies.api.items.ModItems;
@@ -140,17 +144,20 @@ public class SpearEntity extends ThrownTrident implements ICustomAttackSound
     }
 
     @Override
-    public void readAdditionalSaveData(@NotNull CompoundTag nbt)
+    protected void readAdditionalSaveData(final ValueInput input)
     {
-        super.readAdditionalSaveData(nbt);
+        final CompoundTag nbt = ValueIOBridge.toCompound(input);
+        super.readAdditionalSaveData(input);
         this.dealtDamage = nbt.getBooleanOr(NBT_DEALT_DAMAGE, false);
     }
 
     @Override
-    public void addAdditionalSaveData(@NotNull CompoundTag nbt)
+    protected void addAdditionalSaveData(final ValueOutput output)
     {
-        super.addAdditionalSaveData(nbt);
+        ValueIOBridge.write(output, nbt -> {
+        super.addAdditionalSaveData(output);
         nbt.putBoolean(NBT_DEALT_DAMAGE, this.dealtDamage);
+    });
     }
 
     /**
