@@ -536,7 +536,7 @@ public class WindowPermissionsPage extends AbstractWindowTownHall
 
         try
         {
-            final Block block = BuiltInRegistries.BLOCK.get(Identifier.parse(inputText));
+            final Block block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(inputText));
 
             if (block != null && !block.defaultBlockState().isAir())
             {

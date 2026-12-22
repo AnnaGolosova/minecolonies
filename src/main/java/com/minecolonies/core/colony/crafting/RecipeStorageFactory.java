@@ -291,7 +291,7 @@ public class RecipeStorageFactory implements IRecipeStorageFactory
         }
 
         final Identifier resLoc = EquipmentTypeEntry.parseResourceLocation(buffer.readIdentifier());
-        final EquipmentTypeEntry requiredTool = ModEquipmentTypes.getRegistry().get(resLoc);
+        final EquipmentTypeEntry requiredTool = ModEquipmentTypes.getRegistry().getValue(resLoc);
 
         ResourceKey<LootTable> lootTable = null;
         if(buffer.readBoolean())

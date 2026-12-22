@@ -157,7 +157,7 @@ public class PlaySoundForCitizenMessage extends AbstractClientPlayMessage
     public PlaySoundForCitizenMessage(final RegistryFriendlyByteBuf buf, final PlayMessageType<?> type)
     {
         super(buf, type);
-        this.soundEvent = BuiltInRegistries.SOUND_EVENT.get(buf.readIdentifier());
+        this.soundEvent = BuiltInRegistries.SOUND_EVENT.getValue(buf.readIdentifier());
         this.soundSource = SoundSource.values()[buf.readInt()];
         this.pos = buf.readBlockPos();
         this.dimensionID = ResourceKey.create(Registries.DIMENSION, Identifier.parse(buf.readUtf(32767)));

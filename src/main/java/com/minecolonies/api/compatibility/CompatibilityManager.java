@@ -536,7 +536,7 @@ public class CompatibilityManager implements ICompatibilityManager
             final Block block = Block.byItem(stack.getItem());
             if (!block.defaultBlockState().isAir())
             {
-                final List<LootTableAnalyzer.LootDrop> drops = CustomRecipeManager.getInstance().getLootDrops(block.getLootTable());
+                final List<LootTableAnalyzer.LootDrop> drops = CustomRecipeManager.getInstance().getLootDrops(block.getLootTable().orElse(com.minecolonies.api.util.LootTableKeys.EMPTY));
                 for (final LootTableAnalyzer.LootDrop drop : drops)
                 {
                     for (final ItemStack dropStack : drop.getItemStacks())

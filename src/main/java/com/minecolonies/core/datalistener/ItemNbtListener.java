@@ -64,11 +64,11 @@ public class ItemNbtListener extends SimpleJsonResourceReloadListener
                         set.add(BuiltInRegistries.DATA_COMPONENT_TYPE.get(Identifier.parse(subElement.getAsString())));
                     }
 
-                    ItemStackUtils.CHECKED_NBT_KEYS.put(BuiltInRegistries.ITEM.get(itemLoc), set);
+                    ItemStackUtils.CHECKED_NBT_KEYS.put(BuiltInRegistries.ITEM.getValue(itemLoc), set);
                 }
                 else
                 {
-                    ItemStackUtils.CHECKED_NBT_KEYS.put(BuiltInRegistries.ITEM.get(itemLoc), new HashSet<>());
+                    ItemStackUtils.CHECKED_NBT_KEYS.put(BuiltInRegistries.ITEM.getValue(itemLoc), new HashSet<>());
                 }
             }
             catch (Exception e)

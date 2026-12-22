@@ -784,7 +784,7 @@ public final class ItemStackUtils
         final Item item;
         try
         {
-            item = BuiltInRegistries.ITEM.get(Identifier.parse(itemId));
+            item = BuiltInRegistries.ITEM.getValue(Identifier.parse(itemId));
         }
         catch (Throwable t)
         {

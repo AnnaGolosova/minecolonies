@@ -230,7 +230,7 @@ public class EventManager implements IEventManager
                 final CompoundTag tagCompound = (CompoundTag) base;
                 final Identifier eventTypeID = new Identifier(MOD_ID, tagCompound.getStringOr(TAG_NAME, ""));
 
-                final ColonyEventTypeRegistryEntry registryEntry = MinecoloniesAPIProxy.getInstance().getColonyEventRegistry().get(eventTypeID);
+                final ColonyEventTypeRegistryEntry registryEntry = MinecoloniesAPIProxy.getInstance().getColonyEventRegistry().getValue(eventTypeID);
                 if (registryEntry == null)
                 {
                     Log.getLogger().warn("Event is missing registryEntry!:" + eventTypeID.getPath());
