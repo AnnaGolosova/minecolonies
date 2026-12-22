@@ -385,7 +385,7 @@ public abstract class JobBasedRecipeCategory<T> extends AbstractRecipeCategory<T
             final boolean showAdvanced = Minecraft.getInstance().options.advancedItemTooltips || net.minecraft.client.Minecraft.getInstance().hasShiftDown();
             if (showAdvanced)
             {
-                final MutableComponent recipeId = Component.translatableEscape("com.minecolonies.coremod.jei.loottableid", id.location().toString());
+                final MutableComponent recipeId = Component.translatableEscape("com.minecolonies.coremod.jei.loottableid", id.identifier().toString());
                 tooltip.add(recipeId.withStyle(ChatFormatting.DARK_GRAY));
             }
         }

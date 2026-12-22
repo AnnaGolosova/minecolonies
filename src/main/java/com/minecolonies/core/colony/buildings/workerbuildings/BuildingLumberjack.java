@@ -300,9 +300,9 @@ public class BuildingLumberjack extends AbstractBuilding
                         {
                             if (!world.isClientSide())
                             {
-                                if (growable.isBonemealSuccess(world, world.random, pos, blockState))
+                                if (growable.isBonemealSuccess(world, world.getRandom(), pos, blockState))
                                 {
-                                    growable.performBonemeal((ServerLevel) world, world.random, pos, blockState);
+                                    growable.performBonemeal((ServerLevel) world, world.getRandom(), pos, blockState);
                                     return;
                                 }
                             }

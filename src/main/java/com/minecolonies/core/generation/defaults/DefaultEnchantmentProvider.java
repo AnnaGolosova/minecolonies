@@ -40,7 +40,7 @@ public class DefaultEnchantmentProvider
                 LootContext.EntityTarget.THIS,
                 EntityPredicate.Builder.entity().entityType(EntityTypePredicate.of(ModTags.raiders))
               )
-            ).build(ModEnchants.raiderDamage.location())
+            ).build(ModEnchants.raiderDamage.identifier())
         );
     }
 }

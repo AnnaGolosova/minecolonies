@@ -175,9 +175,9 @@ public class EmptyColonyStructure extends Structure
         for (int i = 0; i < 10; i++)
         {
             currentY += context.random().nextInt(0, 30);
-            for (int curChunkX = chunkPos.x - 1; curChunkX <= chunkPos.x + 1; curChunkX++)
+            for (int curChunkX = chunkPos.x() - 1; curChunkX <= chunkPos.x() + 1; curChunkX++)
             {
-                for (int curChunkZ = chunkPos.z - 1; curChunkZ <= chunkPos.z + 1; curChunkZ++)
+                for (int curChunkZ = chunkPos.z() - 1; curChunkZ <= chunkPos.z() + 1; curChunkZ++)
                 {
                     NoiseColumn blockView = context.chunkGenerator().getBaseColumn(mutable.getX(), mutable.getZ(), context.heightAccessor(), context.randomState());
                     mutable.set(curChunkX << 4, currentY, curChunkZ << 4);

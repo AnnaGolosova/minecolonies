@@ -401,7 +401,7 @@ public class EntityAIWorkNether extends AbstractEntityAICrafting<JobNetherWorker
 
                             //Set up the mob to do battle with
                             EntityType<?> mobType = component.entityType();
-                            LivingEntity mob = (LivingEntity) mobType.create(world);
+                            LivingEntity mob = (LivingEntity) mobType.create(world, net.minecraft.world.entity.EntitySpawnReason.LOAD);
                             float mobHealth = mob.getHealth();
 
                             // Calculate how much damage the mob will do if it lands a hit (Before armor)

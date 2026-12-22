@@ -10,7 +10,7 @@ import com.minecolonies.api.colony.permissions.Action;
 import com.minecolonies.core.client.gui.modules.building.ConnectionModuleWindow;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -54,7 +54,7 @@ public class BlockHutGateHouse extends AbstractBlockHut<BlockHutGateHouse>
 
     @NotNull
     @Override
-    public ItemInteractionResult useItemOn(
+    public InteractionResult useItemOn(
         final ItemStack stack,
         final BlockState state,
         final Level worldIn,
@@ -70,14 +70,14 @@ public class BlockHutGateHouse extends AbstractBlockHut<BlockHutGateHouse>
         {
             if (hand == InteractionHand.OFF_HAND)
             {
-                return ItemInteractionResult.FAIL;
+                return InteractionResult.FAIL;
             }
 
             @Nullable final IBuildingView building = IColonyManager.getInstance().getBuildingView(worldIn.dimension(), pos);
             if (building != null && !building.getColony().getPermissions().hasPermission(player, Action.ACCESS_HUTS))
             {
                 new ConnectionModuleWindow(building, true).open();
-                return ItemInteractionResult.FAIL;
+                return InteractionResult.FAIL;
             }
 
             return super.useItemOn(stack, state, worldIn, pos, player, hand, ray);
@@ -89,11 +89,11 @@ public class BlockHutGateHouse extends AbstractBlockHut<BlockHutGateHouse>
             {
                 if (!colony.getPermissions().hasPermission(player, Action.ACCESS_HUTS))
                 {
-                    return ItemInteractionResult.FAIL;
+                    return InteractionResult.FAIL;
                 }
             }
         }
-        return ItemInteractionResult.FAIL;
+        return InteractionResult.FAIL;
     }
 
 }

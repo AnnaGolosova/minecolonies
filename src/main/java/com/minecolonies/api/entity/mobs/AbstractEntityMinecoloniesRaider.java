@@ -351,7 +351,7 @@ public abstract class AbstractEntityMinecoloniesRaider extends AbstractEntityMin
      */
     private void onEnterChunk(final ChunkPos newChunkPos)
     {
-        final LevelChunk chunk = colony.getWorld().getChunk(newChunkPos.x, newChunkPos.z);
+        final LevelChunk chunk = colony.getWorld().getChunk(newChunkPos.x(), newChunkPos.z());
         final int owningColonyId = ColonyUtils.getOwningColony(chunk);
         if (owningColonyId != NO_COLONY_ID && colony.getID() != owningColonyId)
         {
@@ -366,7 +366,7 @@ public abstract class AbstractEntityMinecoloniesRaider extends AbstractEntityMin
     public SpawnGroupData finalizeSpawn(
       final ServerLevelAccessor worldIn,
       final DifficultyInstance difficultyIn,
-      final MobSpawnType reason,
+      final EntitySpawnReason reason,
       @Nullable final SpawnGroupData spawnDataIn)
     {
         RaiderMobUtils.setEquipment(this);

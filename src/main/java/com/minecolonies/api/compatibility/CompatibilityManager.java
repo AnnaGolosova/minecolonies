@@ -623,11 +623,11 @@ public class CompatibilityManager implements ICompatibilityManager
         {
             if (entry.getValue().getCategory() == MobCategory.MONSTER)
             {
-                monsterSet.add(entry.getKey().location());
+                monsterSet.add(entry.getKey().identifier());
             }
             else if (entry.getValue().is(ModTags.hostile))
             {
-                monsterSet.add(entry.getKey().location());
+                monsterSet.add(entry.getKey().identifier());
             }
         }
 

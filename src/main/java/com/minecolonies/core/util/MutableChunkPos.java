@@ -57,7 +57,7 @@ public class MutableChunkPos extends ChunkPos
         }
         else if (obj instanceof ChunkPos cp)
         {
-            return this.mutableX == cp.x && this.mutableZ == cp.z;
+            return this.mutableX == cp.x() && this.mutableZ == cp.z();
         }
         else
         {
@@ -121,7 +121,7 @@ public class MutableChunkPos extends ChunkPos
     @Override
     public int getChessboardDistance(final ChunkPos chunkPosIn)
     {
-        return Math.max(Math.abs(this.mutableX - chunkPosIn.x), Math.abs(this.mutableZ - chunkPosIn.z));
+        return Math.max(Math.abs(this.mutableX - chunkPosIn.x()), Math.abs(this.mutableZ - chunkPosIn.z()));
     }
 
     public int getChessboardDistance(final MutableChunkPos chunkPosIn)
@@ -151,8 +151,8 @@ public class MutableChunkPos extends ChunkPos
 
     public void from(final ChunkPos chunkPos)
     {
-        this.mutableX = chunkPos.x;
-        this.mutableZ = chunkPos.z;
+        this.mutableX = chunkPos.x();
+        this.mutableZ = chunkPos.z();
     }
 
     public ChunkPos toImmutable()

@@ -156,7 +156,7 @@ public class ColonyDeathpoints
                                                 @NotNull final BlockPos pos)
     {
         final ChunkPos chunkPos = new ChunkPos(pos);
-        final ChunkAccess chunk = colony.getWorld().getChunk(chunkPos.x, chunkPos.z, ChunkStatus.FULL, false);
+        final ChunkAccess chunk = colony.getWorld().getChunk(chunkPos.x(), chunkPos.z(), ChunkStatus.FULL, false);
 
         return (chunk == null) ? null : tryCreatingWaypoint(jmap, colony, chunk, pos);
     }

@@ -98,7 +98,7 @@ public class DatagenLootTableManager implements HolderLookup.Provider
         {
             try
             {
-                final Resource resource = existingFileHelper.getResource(id.location(), PackType.SERVER_DATA, ".json", Registries.elementsDirPath(key()));
+                final Resource resource = existingFileHelper.getResource(id.identifier(), PackType.SERVER_DATA, ".json", Registries.elementsDirPath(key()));
                 final DynamicOps<JsonElement> ops = createSerializationContext(JsonOps.INSTANCE);
                 try (final var reader = resource.openAsReader())
                 {

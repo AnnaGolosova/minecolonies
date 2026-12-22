@@ -52,14 +52,14 @@ public class DefaultCropsLootProvider implements LootTableSubProvider
         {
             for (final Block source : crop.getDroppedFrom())
             {
-                cropDrops.computeIfAbsent(source.getLootTable().location(), t -> new ArrayList<>()).add(crop);
+                cropDrops.computeIfAbsent(source.getLootTable().identifier(), t -> new ArrayList<>()).add(crop);
             }
         }
 
         for (final Map.Entry<Identifier, List<MinecoloniesCropBlock>> entry : cropDrops.entrySet())
         {
             // grass blocks have a lot of crops (both MineColonies and vanilla) so the base drop chance is reduced
-            final float chance = entry.getKey().equals(Blocks.SHORT_GRASS.getLootTable().location()) ? 0.001f : 0.01f;
+            final float chance = entry.getKey().equals(Blocks.SHORT_GRASS.getLootTable().identifier()) ? 0.001f : 0.01f;
 
             final LootTable.Builder table = LootTable.lootTable();
             for (final MinecoloniesCropBlock crop : entry.getValue())

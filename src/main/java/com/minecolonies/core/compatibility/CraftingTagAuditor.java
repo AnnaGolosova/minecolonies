@@ -158,9 +158,9 @@ public class CraftingTagAuditor
         writer.newLine();
 
         for (final Map.Entry<ResourceKey<Block>, Block> entry : BuiltInRegistries.BLOCK.entrySet()
-                .stream().sorted(Comparator.comparing(e -> e.getKey().location().toString())).toList())
+                .stream().sorted(Comparator.comparing(e -> e.getKey().identifier().toString())).toList())
         {
-            writer.write(entry.getKey().location().toString());
+            writer.write(entry.getKey().identifier().toString());
             writer.write(',');
             writer.write('"');
             writer.write(Component.translatableEscape(entry.getValue().getDescriptionId()).getString().replace("\"", "\"\""));
@@ -187,9 +187,9 @@ public class CraftingTagAuditor
         writer.newLine();
 
         for (final Map.Entry<ResourceKey<Block>, Block> entry : server.registryAccess().lookupOrThrow(Registries.BLOCK).entrySet()
-                .stream().sorted(Comparator.comparing(e -> e.getKey().location().toString())).toList())
+                .stream().sorted(Comparator.comparing(e -> e.getKey().identifier().toString())).toList())
         {
-            writer.write(entry.getKey().location().toString());
+            writer.write(entry.getKey().identifier().toString());
             writer.write(',');
             writer.write('"');
             writer.write(Component.translatable(entry.getValue().getDescriptionId()).getString().replace("\"", "\"\""));
@@ -220,9 +220,9 @@ public class CraftingTagAuditor
         writer.newLine();
 
         for (final Map.Entry<ResourceKey<Block>, Block> entry : server.registryAccess().lookupOrThrow(Registries.BLOCK).entrySet()
-            .stream().sorted(Comparator.comparing(e -> e.getKey().location().toString())).toList())
+            .stream().sorted(Comparator.comparing(e -> e.getKey().identifier().toString())).toList())
         {
-            writer.write(entry.getKey().location().toString());
+            writer.write(entry.getKey().identifier().toString());
             writer.write(',');
             writer.write('"');
             writer.write(Component.translatable(entry.getValue().getDescriptionId()).getString().replace("\"", "\"\""));

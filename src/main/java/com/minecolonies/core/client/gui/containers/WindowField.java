@@ -111,7 +111,7 @@ public class WindowField extends AbstractWindowSkeleton
         }
 
         final Holder<Biome> biomeHolder = Minecraft.getInstance().level.getBiome(tileEntityScarecrow.getBlockPos());
-        final Identifier biomeID = biomeHolder.unwrapKey().get().location();
+        final Identifier biomeID = biomeHolder.unwrapKey().get().identifier();
         final String biomeLangKey = "biome." + biomeID.getNamespace() + "." + biomeID.getPath();
         this.findPaneOfTypeByID("biome", Text.class)
             .setText(Component.translatable("com.minecolonies.core.biome")

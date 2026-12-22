@@ -72,14 +72,14 @@ public class ItemScrollGuardHelp extends AbstractItemScroll
         final IColony colony = building.getColony();
         final List<ICitizenData> guards = new ArrayList<>(building.getAllAssignedCitizen());
 
-        if (world.random.nextInt(10) == 0 || colony.getWorld() != world)
+        if (world.getRandom().nextInt(10) == 0 || colony.getWorld() != world)
         {
             // Fail
-            final Llama entity = EntityType.LLAMA.create(world);
+            final Llama entity = EntityType.LLAMA.create(world, net.minecraft.world.entity.EntitySpawnReason.LOAD);
             entity.setPos(player.getX(), player.getY(), player.getZ());
             world.addFreshEntity(entity);
 
-            player.sendOverlayMessage(Component.translatableEscape("minecolonies.scroll.failed" + (world.random.nextInt(FAIL_RESPONSES_TOTAL) + 1)).setStyle(Style.EMPTY.withColor(
+            player.sendOverlayMessage(Component.translatableEscape("minecolonies.scroll.failed" + (world.getRandom().nextInt(FAIL_RESPONSES_TOTAL) + 1)).setStyle(Style.EMPTY.withColor(
               ChatFormatting.GOLD)));
 
             SoundUtils.playSoundForPlayer(player, SoundEvents.EVOKER_CAST_SPELL, 0.5f, 1.0f);

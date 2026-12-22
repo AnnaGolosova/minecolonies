@@ -432,7 +432,7 @@ public abstract class AbstractBuildingGuards extends AbstractBuilding implements
                     this.pathResult = null;
                 }
             }
-            else if (colony.getWorld().random.nextBoolean())
+            else if (colony.getWorld().getRandom().nextBoolean())
             {
                 final PathJobRandomPos job = new PathJobRandomPos(colony.getWorld(), lastPatrolPoint, 20, 40, null);
                 this.pathResult = job.getResult();

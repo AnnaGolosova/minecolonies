@@ -143,7 +143,7 @@ public class RecipeStorageFactory implements IRecipeStorageFactory
 
         if(recipeStorage.getLootTable() != null)
         {
-            compound.putString(LOOT_TAG, recipeStorage.getLootTable().location().toString());
+            compound.putString(LOOT_TAG, recipeStorage.getLootTable().identifier().toString());
         }
 
         compound.putString(TOOL_TAG, recipeStorage.getRequiredTool().getRegistryName().toString());

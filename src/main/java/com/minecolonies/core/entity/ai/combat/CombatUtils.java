@@ -45,7 +45,7 @@ public class CombatUtils
      */
     public static AbstractArrow createArrowForShooter(final LivingEntity shooter)
     {
-        AbstractArrow arrowEntity = ModEntities.MC_NORMAL_ARROW.create(shooter.level());
+        AbstractArrow arrowEntity = ModEntities.MC_NORMAL_ARROW.create(shooter.level(), net.minecraft.world.entity.EntitySpawnReason.LOAD);
 
         final ItemStack rangedWeapon = shooter.getItemInHand(InteractionHand.MAIN_HAND);
         final Item rangedWeaponItem = rangedWeapon.getItem();
@@ -59,11 +59,11 @@ public class CombatUtils
         }
         else if (rangedWeaponItem instanceof ItemSpear)
         {
-            arrowEntity = ModEntities.SPEAR.create(shooter.level());
+            arrowEntity = ModEntities.SPEAR.create(shooter.level(), net.minecraft.world.entity.EntitySpawnReason.LOAD);
         }
         else if (rangedWeaponItem instanceof TridentItem)
         {
-            arrowEntity = EntityType.TRIDENT.create(shooter.level());
+            arrowEntity = EntityType.TRIDENT.create(shooter.level(), net.minecraft.world.entity.EntitySpawnReason.LOAD);
         }
 
         arrowEntity.setOwner(shooter);

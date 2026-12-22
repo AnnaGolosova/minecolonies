@@ -828,7 +828,7 @@ public class Permissions implements IPermissions
                 else
                 {
                     // Check claim
-                    final LevelChunk chunk = world.getChunk(playerEntity.chunkPosition().x, playerEntity.chunkPosition().z);
+                    final LevelChunk chunk = world.getChunk(playerEntity.chunkPosition().x(), playerEntity.chunkPosition().z());
                     final int owningColonyId = ColonyUtils.getOwningColony(chunk);
                     if (owningColonyId == colony.getID() && world.dimension() == colony.getDimension())
                     {

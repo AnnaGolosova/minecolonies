@@ -188,6 +188,6 @@ public final class ColonyUtils
     public static ChunkCapData getChunkCapData(final ChunkAccess chunk)
     {
         final IChunkClaimData cap = IColonyManager.getInstance().getClaimData(chunk.getLevel().dimension(), chunk.getPos());
-        return cap == null ? new ChunkCapData(chunk.getPos().x, chunk.getPos().z) : new ChunkCapData(chunk.getPos().x, chunk.getPos().z, cap.getOwningColony(), cap.getStaticClaimColonies(), cap.getAllClaimingBuildings());
+        return cap == null ? new ChunkCapData(chunk.getPos().x(), chunk.getPos().z()) : new ChunkCapData(chunk.getPos().x(), chunk.getPos().z(), cap.getOwningColony(), cap.getStaticClaimColonies(), cap.getAllClaimingBuildings());
     }
 }

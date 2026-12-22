@@ -101,7 +101,7 @@ public class WorldUtil
      */
     public static boolean isChunkLoaded(final LevelAccessor world, final ChunkPos pos)
     {
-        return isChunkLoaded(world, pos.x, pos.z);
+        return isChunkLoaded(world, pos.x(), pos.z());
     }
 
     /**
@@ -227,7 +227,7 @@ public class WorldUtil
         {
             if (world.isClientSide())
             {
-                return world.dimensionType().effectsLocation().equals(type.location());
+                return world.dimensionType().effectsLocation().equals(type.identifier());
             }
             return false;
         }

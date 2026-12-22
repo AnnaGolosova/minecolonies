@@ -183,7 +183,7 @@ public class TavernBuildingModule extends AbstractBuildingModule implements IDef
         if (visitorData != null && !CustomVisitorListener.chanceCustomVisitors(visitorData))
         {
             visitorData.triggerInteraction(new RecruitmentInteraction(Component.translatable(
-                "com.minecolonies.coremod.gui.chat.recruitstory" + (building.getColony().getWorld().random.nextInt(MAX_STORY) + 1), visitorData.getName().split(" ")[0]),
+                "com.minecolonies.coremod.gui.chat.recruitstory" + (building.getColony().getWorld().getRandom().nextInt(MAX_STORY) + 1), visitorData.getName().split(" ")[0]),
                 ChatPriority.IMPORTANT));
         }
     }
@@ -298,7 +298,7 @@ public class TavernBuildingModule extends AbstractBuildingModule implements IDef
 
         if (!positions.isEmpty())
         {
-            return positions.get(building.getColony().getWorld().random.nextInt(positions.size()));
+            return positions.get(building.getColony().getWorld().getRandom().nextInt(positions.size()));
         }
 
         return null;
@@ -332,7 +332,7 @@ public class TavernBuildingModule extends AbstractBuildingModule implements IDef
     {
         if (!getWorkPositions().isEmpty())
         {
-            return workPositions.get(building.getColony().getWorld().random.nextInt(workPositions.size()));
+            return workPositions.get(building.getColony().getWorld().getRandom().nextInt(workPositions.size()));
         }
         return null;
     }

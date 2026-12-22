@@ -271,7 +271,7 @@ public class BuildingStable extends AbstractBuildingGuards
         }
 
         final List<BlockPos> patrolPoints = targetBuilding.getLocationsFromTag(TAG_PATROL_POINT);
-        final RandomSource rand = getColony().getWorld().random;
+        final RandomSource rand = getColony().getWorld().getRandom();
 
         if (patrolPoints != null && !patrolPoints.isEmpty())
         {

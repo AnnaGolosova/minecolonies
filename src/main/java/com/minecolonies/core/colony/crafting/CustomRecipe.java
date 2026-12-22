@@ -418,7 +418,7 @@ public class CustomRecipe
 
         for (final Holder<Item> item : BuiltInRegistries.ITEM.getTagOrEmpty(ItemTags.create(tagId)))
         {
-            final Identifier itemId = item.unwrapKey().orElseThrow().location();
+            final Identifier itemId = item.unwrapKey().orElseThrow().identifier();
             if (!filter.test(itemId)) { continue; }
 
             final Identifier recipeId = new Identifier(baseId.getNamespace(), baseId.getPath() + '/' + itemId.getNamespace() + '/' + itemId.getPath());
@@ -885,7 +885,7 @@ public class CustomRecipe
         packetBuffer.writeBoolean(getLootTable() != null);
         if(getLootTable() != null)
         {
-            packetBuffer.writeIdentifier(getLootTable().location());
+            packetBuffer.writeIdentifier(getLootTable().identifier());
         }
         packetBuffer.writeIdentifier(getRequiredTool().getRegistryName());
         packetBuffer.writeVarInt(getMinBuildingLevel());

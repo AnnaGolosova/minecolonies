@@ -146,7 +146,7 @@ public class EventHandler
     @SubscribeEvent
     public static void onLootTableLoad(@NotNull final LootTableLoadEvent event)
     {
-        if (event.getName().equals(BuiltInLootTables.SIMPLE_DUNGEON.location()))
+        if (event.getName().equals(BuiltInLootTables.SIMPLE_DUNGEON.identifier()))
         {
             final LootPool.Builder pool = LootPool.lootPool();
             for (final MinecoloniesCropBlock crop : ModBlocks.getCrops())
@@ -197,7 +197,7 @@ public class EventHandler
         if (event.getEntity() instanceof ServerPlayer && !event.isCanceled())
         {
             final ServerPlayer player = (ServerPlayer) event.getEntity();
-            final LevelChunk oldChunk = player.level().getChunk(player.chunkPosition().x, player.chunkPosition().z);
+            final LevelChunk oldChunk = player.level().getChunk(player.chunkPosition().x(), player.chunkPosition().z());
             final int owningColony = ColonyUtils.getOwningColony(oldChunk);
 
             // Remove visiting/subscriber from old colony
@@ -225,7 +225,7 @@ public class EventHandler
         {
             final ServerPlayer player = (ServerPlayer) event.getEntity();
 
-            final LevelChunk newChunk = player.level().getChunk(player.chunkPosition().x, player.chunkPosition().z);
+            final LevelChunk newChunk = player.level().getChunk(player.chunkPosition().x(), player.chunkPosition().z());
 
             // Add visiting/subscriber to new colony
             final IColony newColony = IColonyManager.getInstance().getColonyByWorld(ColonyUtils.getOwningColony(newChunk), player.level());
@@ -258,7 +258,7 @@ public class EventHandler
 
         playerPositions.put(event.getEntity().getUUID(), chunkPos);
 
-        final LevelChunk chunk = world.getChunk(chunkPos.x, chunkPos.z);
+        final LevelChunk chunk = world.getChunk(chunkPos.x(), chunkPos.z());
 
         if (chunk.isEmpty())
         {
@@ -316,7 +316,7 @@ public class EventHandler
         }
 
         final BlockPos pos = BlockPos.containing(event.getX(), event.getY(), event.getZ());
-        if (event.getSpawnType() == MobSpawnType.SPAWNER || event.getLevel().isClientSide() || !WorldUtil.isEntityBlockLoaded(event.getLevel(), pos))
+        if (event.getSpawnType() == EntitySpawnReason.SPAWNER || event.getLevel().isClientSide() || !WorldUtil.isEntityBlockLoaded(event.getLevel(), pos))
         {
             return;
         }
@@ -404,7 +404,7 @@ public class EventHandler
     {
         if (MineColonies.getConfig().getServer().pvp_mode.get() && newChunkPos != null)
         {
-            if (entityCitizen.level() == null || !WorldUtil.isEntityChunkLoaded(entityCitizen.level(), new ChunkPos(newChunkPos.x, newChunkPos.z)))
+            if (entityCitizen.level() == null || !WorldUtil.isEntityChunkLoaded(entityCitizen.level(), new ChunkPos(newChunkPos.x(), newChunkPos.z())))
             {
                 return;
             }
@@ -413,7 +413,7 @@ public class EventHandler
             {
                 final Level world = entityCitizen.level();
 
-                final LevelChunk chunk = world.getChunk(newChunkPos.x, newChunkPos.z);
+                final LevelChunk chunk = world.getChunk(newChunkPos.x(), newChunkPos.z());
                 final int owningColony = ColonyUtils.getOwningColony(chunk);
                 if (owningColony != NO_COLONY_ID
                       && entityCitizen.getCitizenColonyHandler().getColonyId() != owningColony)

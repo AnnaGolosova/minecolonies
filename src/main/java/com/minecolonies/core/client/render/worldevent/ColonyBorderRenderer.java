@@ -61,7 +61,7 @@ public class ColonyBorderRenderer
             {
                 for (int chunkZ = -range; chunkZ <= range; chunkZ++)
                 {
-                    final LevelChunk chunk = ctx.clientLevel.getChunk(playerChunkPos.x + chunkX, playerChunkPos.z + chunkZ);
+                    final LevelChunk chunk = ctx.clientLevel.getChunk(playerChunkPos.x() + chunkX, playerChunkPos.z() + chunkZ);
                     if (chunk.isEmpty()) { continue; }
                     final ChunkPos chunkPos = chunk.getPos();
 
@@ -124,14 +124,14 @@ public class ColonyBorderRenderer
         final BufferBuilder bufferbuilder = Tesselator.getInstance().begin(WorldRenderMacros.LINES.mode(), WorldRenderMacros.LINES.format());
         final ColouredVertexConsumer buf = new ColouredVertexConsumer(bufferbuilder);
         mapToDraw.forEach((chunkPos, colonyId) -> {
-            if (colonyId == 0 || chunkPos.x <= playerChunkPos.x - playerRenderDist || chunkPos.x >= playerChunkPos.x + playerRenderDist
-                || chunkPos.z <= playerChunkPos.z - playerRenderDist || chunkPos.z >= playerChunkPos.z + playerRenderDist)
+            if (colonyId == 0 || chunkPos.x() <= playerChunkPos.x() - playerRenderDist || chunkPos.x() >= playerChunkPos.x() + playerRenderDist
+                || chunkPos.z() <= playerChunkPos.z() - playerRenderDist || chunkPos.z() >= playerChunkPos.z() + playerRenderDist)
             {
                 return;
             }
 
-            final boolean isPlayerChunkX = colonyId == playerColonyId && chunkPos.x == playerChunkPos.x;
-            final boolean isPlayerChunkZ = colonyId == playerColonyId && chunkPos.z == playerChunkPos.z;
+            final boolean isPlayerChunkX = colonyId == playerColonyId && chunkPos.x() == playerChunkPos.x();
+            final boolean isPlayerChunkZ = colonyId == playerColonyId && chunkPos.z() == playerChunkPos.z();
             final float minX = chunkPos.getMinBlockX() - playerChunkPos.getMinBlockX();
             final float maxX = chunkPos.getMaxBlockX() - playerChunkPos.getMinBlockX() + 1.0f;
             final float minZ = chunkPos.getMinBlockZ() - playerChunkPos.getMinBlockZ();
@@ -159,18 +159,18 @@ public class ColonyBorderRenderer
                 buf.defaultColor = new ColourQuartet(255, 70, 70, 255);
             }
 
-            mutableChunkPos.setX(chunkPos.x);
-            mutableChunkPos.setZ(chunkPos.z - 1);
+            mutableChunkPos.setX(chunkPos.x());
+            mutableChunkPos.setZ(chunkPos.z() - 1);
             final boolean north = mapToDraw.getOrDefault(mutableChunkPos, -1) != testedColonyId;
 
-            mutableChunkPos.setZ(chunkPos.z + 1);
+            mutableChunkPos.setZ(chunkPos.z() + 1);
             final boolean south = mapToDraw.getOrDefault(mutableChunkPos, -1) != testedColonyId;
 
-            mutableChunkPos.setX(chunkPos.x + 1);
-            mutableChunkPos.setZ(chunkPos.z);
+            mutableChunkPos.setX(chunkPos.x() + 1);
+            mutableChunkPos.setZ(chunkPos.z());
             final boolean east = mapToDraw.getOrDefault(mutableChunkPos, -1) != testedColonyId;
 
-            mutableChunkPos.setX(chunkPos.x - 1);
+            mutableChunkPos.setX(chunkPos.x() - 1);
             final boolean west = mapToDraw.getOrDefault(mutableChunkPos, -1) != testedColonyId;
 
             // vert lines

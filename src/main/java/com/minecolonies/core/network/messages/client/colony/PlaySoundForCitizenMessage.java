@@ -146,7 +146,7 @@ public class PlaySoundForCitizenMessage extends AbstractClientPlayMessage
         buf.writeIdentifier(this.soundEvent.getLocation());
         buf.writeInt(soundSource.ordinal());
         buf.writeBlockPos(pos);
-        buf.writeUtf(dimensionID.location().toString());
+        buf.writeUtf(dimensionID.identifier().toString());
         buf.writeFloat(volume);
         buf.writeFloat(pitch);
         buf.writeInt(length);

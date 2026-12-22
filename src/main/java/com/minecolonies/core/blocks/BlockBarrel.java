@@ -7,7 +7,6 @@ import com.minecolonies.api.util.constant.Constants;
 import com.minecolonies.core.tileentities.TileEntityBarrel;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.entity.player.Player;
@@ -87,7 +86,7 @@ public class BlockBarrel extends AbstractBlockBarrel<BlockBarrel> implements Ent
 
     @NotNull
     @Override
-    public ItemInteractionResult useItemOn(
+    public InteractionResult useItemOn(
       final ItemStack stack,
       final BlockState state,
       final Level worldIn,
@@ -104,7 +103,7 @@ public class BlockBarrel extends AbstractBlockBarrel<BlockBarrel> implements Ent
             ((TileEntityBarrel) te).updateBlock(worldIn);
         }
 
-        return ItemInteractionResult.SUCCESS;
+        return InteractionResult.SUCCESS;
     }
 
     @NotNull

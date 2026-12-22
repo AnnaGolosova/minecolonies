@@ -231,7 +231,7 @@ public class ScanCommand extends AbstractCommand
                         jigsawBlockEntity.setName(new Identifier("minecolonies", "building_entrance"));
                         jigsawBlockEntity.setTarget(new Identifier("minecolonies", "building_entrance"));
                     }
-                    else if (jigsawBlockEntity.getPool().location().getPath().contains("building"))
+                    else if (jigsawBlockEntity.getPool().identifier().getPath().contains("building"))
                     {
                         jigsawBlockEntity.setPool(ResourceKey.create(Registries.TEMPLATE_POOL, new Identifier("minecolonies", "" + piecesName+ "/buildings")));
                         jigsawBlockEntity.setName(new Identifier("minecolonies", "building_entrance"));

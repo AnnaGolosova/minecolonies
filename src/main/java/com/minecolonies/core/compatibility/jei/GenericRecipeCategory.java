@@ -296,7 +296,7 @@ public class GenericRecipeCategory extends JobBasedRecipeCategory<IGenericRecipe
         {
             try
             {
-                final Entity entity = entityCache.get(entityType, () -> entityType.create(Minecraft.getInstance().level));
+                final Entity entity = entityCache.get(entityType, () -> entityType.create(Minecraft.getInstance().level), net.minecraft.world.entity.EntitySpawnReason.LOAD);
 
                 final float scale = ANIMAL_H / 2.4f;
                 final int animal_cx = ANIMAL_X + (ANIMAL_W / 2);

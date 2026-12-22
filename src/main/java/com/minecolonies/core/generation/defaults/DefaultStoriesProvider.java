@@ -187,7 +187,7 @@ public class DefaultStoriesProvider implements DataProvider
         @SafeVarargs
         public final StoryBuilder addBiome(@NotNull final Holder<Biome>... biomes)
         {
-            final String[] ids = Arrays.stream(biomes).map(b -> b.unwrapKey().get().location().toString()).toArray(String[]::new);
+            final String[] ids = Arrays.stream(biomes).map(b -> b.unwrapKey().get().identifier().toString()).toArray(String[]::new);
             return addStringOrArray("biomes", ids);
         }
 

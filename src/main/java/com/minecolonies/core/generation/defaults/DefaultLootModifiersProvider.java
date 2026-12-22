@@ -63,13 +63,13 @@ public class DefaultLootModifiersProvider extends GlobalLootModifierProvider
 
         for (final ResourceKey<LootTable> source : cropSources)
         {
-            final ResourceKey<LootTable> cropTable = DefaultCropsLootProvider.getCropSourceLootTable(source.location());
-            add(cropTable.location().getPath(),
+            final ResourceKey<LootTable> cropTable = DefaultCropsLootProvider.getCropSourceLootTable(source.identifier());
+            add(cropTable.identifier().getPath(),
                     new AddTableLootModifier(new LootItemCondition[] { forLootTable(source).build() }, cropTable),
                     new ModLoadedCondition(MOD_ID));
         }
 
-        add(DUNGEON_CROPS.location().getPath(),
+        add(DUNGEON_CROPS.identifier().getPath(),
                 new AddTableLootModifier(new LootItemCondition[] { forLootTable(BuiltInLootTables.SIMPLE_DUNGEON).build() }, DUNGEON_CROPS));
     }
 
@@ -122,13 +122,13 @@ public class DefaultLootModifiersProvider extends GlobalLootModifierProvider
 
     private static LootItemCondition.Builder forLootTable(@NotNull final ResourceKey<LootTable> table)
     {
-        return LootTableIdCondition.builder(table.location());
+        return LootTableIdCondition.builder(table.identifier());
     }
 
     private static LootItemCondition.Builder forLootTables(@NotNull final Collection<ResourceKey<LootTable>> tables)
     {
         return AnyOfCondition.anyOf(tables.stream()
-                .map(t -> LootTableIdCondition.builder(t.location()))
+                .map(t -> LootTableIdCondition.builder(t.identifier()))
                 .toArray(LootItemCondition.Builder[]::new));
     }
 }
