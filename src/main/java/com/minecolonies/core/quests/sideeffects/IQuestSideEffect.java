@@ -2,7 +2,7 @@ package com.minecolonies.core.quests.sideeffects;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.common.util.INBTSerializable;
+import com.minecolonies.api.util.INBTSerializable;
 
 public interface IQuestSideEffect extends INBTSerializable<CompoundTag>
 {
