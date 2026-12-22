@@ -1,6 +1,6 @@
 package com.minecolonies.core.event;
 
-import com.ldtteam.blockui.AtlasManager;
+import net.minecraft.client.resources.model.sprite.AtlasManager;
 import com.minecolonies.api.util.constant.Constants;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;

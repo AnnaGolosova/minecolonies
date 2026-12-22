@@ -73,7 +73,7 @@ public class ItemScrollColonyTP extends AbstractItemScroll
 
             if (pos != null)
             {
-                player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, TICKS_SECOND * 7));
+                player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, TICKS_SECOND * 7));
                 player.teleportTo((ServerLevel) world, pos.getX(), pos.getY(), pos.getZ(), player.getYRot(), player.getXRot());
             }
 

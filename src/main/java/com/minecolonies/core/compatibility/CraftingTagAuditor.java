@@ -452,7 +452,7 @@ public class CraftingTagAuditor
         {
             if (!ItemStackUtils.ISFOOD.test(item)) continue;
 
-            final FoodProperties properties = item.getItem().getFoodProperties(item, null);
+            final FoodProperties properties = item.get(net.minecraft.core.component.DataComponents.FOOD);
             if (properties == null) continue;
 
             writeItemData(writer, item);

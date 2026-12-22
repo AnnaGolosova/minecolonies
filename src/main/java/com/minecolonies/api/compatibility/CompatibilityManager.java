@@ -435,7 +435,7 @@ public class CompatibilityManager implements ICompatibilityManager
         final Set<ItemStorage> filteredEdibles = new HashSet<>();
         for (final ItemStorage storage : edibles)
         {
-            if ((storage.getItemStack().getFoodProperties(null) != null && storage.getItemStack().getFoodProperties(null).nutrition() >= minNutrition))
+            if ((storage.getItemStack().get(net.minecraft.core.component.DataComponents.FOOD) != null && storage.getItemStack().get(net.minecraft.core.component.DataComponents.FOOD).nutrition() >= minNutrition))
             {
                 filteredEdibles.add(storage);
             }
@@ -627,7 +627,7 @@ public class CompatibilityManager implements ICompatibilityManager
             {
                 monsterSet.add(entry.getKey().identifier());
             }
-            else if (entry.getValue().is(ModTags.hostile))
+            else if (entry.getValue().builtInRegistryHolder().is(ModTags.hostile))
             {
                 monsterSet.add(entry.getKey().identifier());
             }
@@ -761,7 +761,7 @@ public class CompatibilityManager implements ICompatibilityManager
     {
         for (final RecipeHolder<CompostRecipe> recipe : recipes)
         {
-            for (final ItemStack stack : recipe.value().getInput().getItems())
+            for (final ItemStack stack : recipe.value().getInput().items().map(net.minecraft.world.item.ItemStack::new).toArray(net.minecraft.world.item.ItemStack[]::new))
             {
                 // there can be duplicates due to overlapping tags.  weakest one wins.
                 compostRecipes.merge(stack.getItem(), recipe,

@@ -487,7 +487,7 @@ public class ColonyPermissionEventHandler
             return;
         }
 
-        if (event.getTarget().getType().is(ModTags.freeToInteractWith))
+        if (event.getTarget().builtInRegistryHolder().is(ModTags.freeToInteractWith))
         {
             return;
         }
@@ -565,7 +565,7 @@ public class ColonyPermissionEventHandler
             return;
         }
 
-        if (event.getEntity().getType().is(ModTags.freeToInteractWith))
+        if (event.getEntity().builtInRegistryHolder().is(ModTags.freeToInteractWith))
         {
             return;
         }

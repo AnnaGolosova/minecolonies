@@ -428,7 +428,7 @@ public class InventoryUtils
             if (!ItemStackUtils.isEmpty(stack) && foodPredicate.test(stack))
             {
                 // Found food
-                final FoodProperties itemFood = stack.getItem().getFoodProperties(stack, null);
+                final FoodProperties itemFood = stack.get(net.minecraft.core.component.DataComponents.FOOD);
                 if (itemFood == null || itemFood.nutrition() <= 0)
                 {
                     continue;

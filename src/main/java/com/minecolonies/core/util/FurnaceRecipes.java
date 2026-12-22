@@ -39,7 +39,7 @@ public class FurnaceRecipes implements IFurnaceRecipes
             final NonNullList<Ingredient> list = recipe.getIngredients();
             if (list.size() == 1)
             {
-                for(final ItemStack smeltable: list.get(0).getItems())
+                for(final ItemStack smeltable: list.get(0).items().map(net.minecraft.world.item.ItemStack::new).toArray(net.minecraft.world.item.ItemStack[]::new))
                 {
                     if (!smeltable.isEmpty())
                     {

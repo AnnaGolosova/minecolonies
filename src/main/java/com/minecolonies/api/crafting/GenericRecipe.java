@@ -528,7 +528,7 @@ public class GenericRecipe implements IGenericRecipe
             }, 3, 3);
             for (int slot = 0; slot < inputs.size(); ++slot)
             {
-                final ItemStack[] stacks = inputs.get(slot).getItems();
+                final ItemStack[] stacks = inputs.get(slot).items().map(net.minecraft.world.item.ItemStack::new).toArray(net.minecraft.world.item.ItemStack[]::new);
                 if (stacks.length > 0)
                 {
                     inv.setItem(slot, stacks[0].copy());

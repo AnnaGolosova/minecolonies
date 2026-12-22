@@ -77,7 +77,7 @@ public class ItemScrollHighlight extends AbstractItemScroll
                 if (citizenData.getEntity().isPresent())
                 {
                     citizenData.getEntity().get().addEffect(new MobEffectInstance(MobEffects.GLOWING, TICKS_SECOND * 120));
-                    citizenData.getEntity().get().addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, TICKS_SECOND * 120));
+                    citizenData.getEntity().get().addEffect(new MobEffectInstance(MobEffects.SPEED, TICKS_SECOND * 120));
                 }
             }
 

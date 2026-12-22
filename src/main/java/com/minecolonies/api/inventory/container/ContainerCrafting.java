@@ -258,14 +258,14 @@ public class ContainerCrafting extends AbstractContainerMenu
     }
 
     @Override
-    public void clicked(final int slotId, final int clickedButton, final @NotNull ClickType mode, final @NotNull Player playerIn)
+    public void clicked(final int slotId, final int clickedButton, final @NotNull ContainerInput mode, final @NotNull Player playerIn)
     {
         if (slotId >= 1 && slotId < CRAFTING_SLOTS + (complete ? ADDITIONAL_SLOTS : 0))
         {
             // 1 is shift-click
-            if (mode == ClickType.PICKUP
-                  || mode == ClickType.PICKUP_ALL
-                  || mode == ClickType.SWAP)
+            if (mode == ContainerInput.PICKUP
+                  || mode == ContainerInput.PICKUP_ALL
+                  || mode == ContainerInput.SWAP)
             {
                 final Slot slot = this.slots.get(slotId);
                 handleSlotClick(slot, this.getCarried());
@@ -275,7 +275,7 @@ public class ContainerCrafting extends AbstractContainerMenu
             return;
         }
 
-        if (mode == ClickType.QUICK_MOVE)
+        if (mode == ContainerInput.QUICK_MOVE)
         {
             return;
         }
