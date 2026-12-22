@@ -1,5 +1,9 @@
 package com.minecolonies.core.blocks.decorative;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import com.minecolonies.api.blocks.decorative.AbstractBlockMinecoloniesConstructionTape;
 import com.minecolonies.api.util.constant.Constants;
 import com.mojang.serialization.MapCodec;
@@ -110,21 +114,15 @@ public class BlockConstructionTape extends AbstractBlockMinecoloniesConstruction
 
     @NotNull
     @Override
-    public BlockState updateShape(
-      @NotNull final BlockState stateIn,
-      final Direction dir,
-      final BlockState state,
-      final LevelAccessor worldIn,
-      @NotNull final BlockPos currentPos,
-      final BlockPos pos)
+    protected BlockState updateShape(final BlockState stateIn, final LevelReader worldIn, final ScheduledTickAccess scheduledTickAccess, final BlockPos currentPos, final Direction dir, final BlockPos pos, final BlockState state, final RandomSource random)
     {
         if (stateIn.getValue(WATERLOGGED))
         {
-            worldIn.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(worldIn));
+            scheduledTickAccess.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(worldIn));
         }
 
         return BlockConstructionTape.getPlacementState(
-          super.updateShape(stateIn, dir, state, worldIn, currentPos, pos), worldIn, currentPos, stateIn.getValue(FACING)
+          super.updateShape(stateIn, worldIn, scheduledTickAccess, currentPos, dir, pos, state, random), worldIn, currentPos, stateIn.getValue(FACING)
         );
     }
 
@@ -246,7 +244,7 @@ public class BlockConstructionTape extends AbstractBlockMinecoloniesConstruction
     }
 
     @Override
-    public boolean propagatesSkylightDown(final BlockState state, @NotNull final BlockGetter reader, @NotNull final BlockPos pos)
+    protected boolean propagatesSkylightDown(final BlockState state)
     {
         return true;
     }

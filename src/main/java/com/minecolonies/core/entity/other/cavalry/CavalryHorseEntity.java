@@ -1,5 +1,9 @@
 package com.minecolonies.core.entity.other.cavalry;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -856,7 +860,7 @@ public class CavalryHorseEntity extends Horse implements IManagedAnimal<CavalryH
      * @return true if the damage was applied, false otherwise
      */
     @Override
-    public boolean hurt(@Nonnull DamageSource damageSource, float damageAmount)
+    public boolean hurtServer(final ServerLevel level, final DamageSource damageSource, final float damageAmount)
     {
        
         if (level().isClientSide())
@@ -898,7 +902,7 @@ public class CavalryHorseEntity extends Horse implements IManagedAnimal<CavalryH
             animalData.markDirty();
         }
         
-        return super.hurt(damageSource, damageAmount);
+        return super.hurtServer(level, damageSource, damageAmount);
     }
 
     /**

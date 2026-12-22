@@ -1,5 +1,9 @@
 package com.minecolonies.core.blocks;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import com.ldtteam.structurize.blocks.interfaces.IAnchorBlock;
 import com.ldtteam.structurize.blocks.interfaces.ILeveledBlueprintAnchorBlock;
 import com.minecolonies.api.blocks.AbstractBlockMinecoloniesDirectional;
@@ -147,21 +151,15 @@ public class BlockDecorationController extends AbstractBlockMinecoloniesDirectio
 
     @NotNull
     @Override
-    public BlockState updateShape(
-      @NotNull final BlockState stateIn,
-      final Direction dir,
-      final BlockState state,
-      final LevelAccessor worldIn,
-      @NotNull final BlockPos currentPos,
-      final BlockPos pos)
+    protected BlockState updateShape(final BlockState stateIn, final LevelReader worldIn, final ScheduledTickAccess scheduledTickAccess, final BlockPos currentPos, final Direction dir, final BlockPos pos, final BlockState state, final RandomSource random)
     {
         if (stateIn.getValue(WATERLOGGED))
         {
-            worldIn.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(worldIn));
+            scheduledTickAccess.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(worldIn));
         }
 
 
-        return super.updateShape(stateIn, dir, state, worldIn, currentPos, pos);
+        return super.updateShape(stateIn, worldIn, scheduledTickAccess, currentPos, dir, pos, state, random);
     }
 
     @Override

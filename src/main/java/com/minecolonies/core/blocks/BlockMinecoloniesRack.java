@@ -1,5 +1,9 @@
 package com.minecolonies.core.blocks;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import com.ldtteam.domumornamentum.block.IMateriallyTexturedBlock;
 import com.ldtteam.domumornamentum.block.IMateriallyTexturedBlockComponent;
 import com.minecolonies.api.blocks.AbstractBlockMinecoloniesRack;
@@ -94,7 +98,7 @@ public class BlockMinecoloniesRack extends AbstractBlockMinecoloniesRack<BlockMi
     }
 
     @Override
-    public boolean propagatesSkylightDown(final BlockState state, @NotNull final BlockGetter reader, @NotNull final BlockPos pos)
+    protected boolean propagatesSkylightDown(final BlockState state)
     {
         return true;
     }
@@ -150,23 +154,17 @@ public class BlockMinecoloniesRack extends AbstractBlockMinecoloniesRack<BlockMi
 
     @Override
     @NotNull
-    public BlockState updateShape(
-      @NotNull final BlockState state,
-      @NotNull final Direction dir,
-      final BlockState neighbourState,
-      @NotNull final LevelAccessor level,
-      @NotNull final BlockPos pos,
-      @NotNull final BlockPos neighbourPos)
+    protected BlockState updateShape(final BlockState state, final LevelReader level, final ScheduledTickAccess scheduledTickAccess, final BlockPos pos, final Direction dir, final BlockPos neighbourPos, final BlockState neighbourState, final RandomSource random)
     {
         if (state.getBlock() != this || pos.subtract(neighbourPos).getY() != 0)
         {
-            return super.updateShape(state, dir, neighbourState, level, pos, neighbourPos);
+            return super.updateShape(state, level, scheduledTickAccess, pos, dir, neighbourPos, neighbourState, random);
         }
 
         final BlockEntity here = level.getBlockEntity(pos);
         if (!(here instanceof TileEntityRack hereRack))
         {
-            return super.updateShape(state, dir, neighbourState, level, pos, neighbourPos);
+            return super.updateShape(state, level, scheduledTickAccess, pos, dir, neighbourPos, neighbourState, random);
         }
 
         if (neighbourState.getBlock() != this)
@@ -177,7 +175,7 @@ public class BlockMinecoloniesRack extends AbstractBlockMinecoloniesRack<BlockMi
                 return state.setValue(VARIANT, hereRack.isEmpty() ? RackType.EMPTY : RackType.FULL);
             }
 
-            return super.updateShape(state, dir, neighbourState, level, pos, neighbourPos);
+            return super.updateShape(state, level, scheduledTickAccess, pos, dir, neighbourPos, neighbourState, random);
         }
 
 
@@ -189,7 +187,7 @@ public class BlockMinecoloniesRack extends AbstractBlockMinecoloniesRack<BlockMi
 
             if (!(neighbour instanceof TileEntityRack neighborRack))
             {
-                return super.updateShape(state, dir, neighbourState, level, pos, neighbourPos);
+                return super.updateShape(state, level, scheduledTickAccess, pos, dir, neighbourPos, neighbourState, random);
             }
 
             boolean isEmpty = hereRack.isEmpty() && neighborRack.isEmpty();
@@ -215,7 +213,7 @@ public class BlockMinecoloniesRack extends AbstractBlockMinecoloniesRack<BlockMi
             }
         }
 
-        return super.updateShape(state, dir, neighbourState, level, pos, neighbourPos);
+        return super.updateShape(state, level, scheduledTickAccess, pos, dir, neighbourPos, neighbourState, random);
     }
 
     @Override
