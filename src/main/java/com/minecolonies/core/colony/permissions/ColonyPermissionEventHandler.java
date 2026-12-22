@@ -1,5 +1,6 @@
 package com.minecolonies.core.colony.permissions;
 
+import com.minecolonies.api.util.IItemHandlerCapProvider;
 import com.ldtteam.structurize.items.ItemScanTool;
 import com.ldtteam.structurize.placement.handlers.placement.PlacementHandlers.ContainerPlacementHandler;
 import com.minecolonies.api.blocks.AbstractBlockHut;
@@ -395,12 +396,12 @@ public class ColonyPermissionEventHandler
                 }
 
                 final BlockEntity blockEntity = event.getLevel().getBlockEntity(event.getPos());
-                boolean isContainer = event.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, event.getPos(), state, blockEntity, null) != null;
+                boolean isContainer = blockEntity instanceof IItemHandlerCapProvider || event.getLevel().getCapability(Capabilities.Item.BLOCK, event.getPos(), state, blockEntity, null) != null;
                 if (!isContainer)
                 {
                     for (Direction direction : Direction.values())
                     {
-                        if (event.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, event.getPos(), state, blockEntity, direction) != null)
+                        if (event.getLevel().getCapability(Capabilities.Item.BLOCK, event.getPos(), state, blockEntity, direction) != null)
                         {
                             isContainer = true;
                             break;

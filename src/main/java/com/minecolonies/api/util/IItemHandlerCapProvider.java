@@ -4,7 +4,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.Nullable;
 
@@ -40,7 +43,12 @@ public interface IItemHandlerCapProvider
 
     public static IItemHandlerCapProvider wrap(final BlockEntity blockEntity)
     {
-        return direction -> ItemHandler.BLOCK.getCapability(blockEntity.getLevel(), blockEntity.getBlockPos(), blockEntity.getBlockState(), blockEntity, direction);
+        // 26.1: MineColonies' own block entities hand out their IItemHandler directly; others go through the transfer API
+        if (blockEntity instanceof final IItemHandlerCapProvider own)
+        {
+            return own;
+        }
+        return direction -> legacy(Capabilities.Item.BLOCK.getCapability(blockEntity.getLevel(), blockEntity.getBlockPos(), blockEntity.getBlockState(), blockEntity, direction));
     }
 
     /**
@@ -48,12 +56,25 @@ public interface IItemHandlerCapProvider
      */
     public static IItemHandlerCapProvider wrap(final Entity entity, final boolean sided)
     {
-        return sided ? direction -> ItemHandler.ENTITY_AUTOMATION.getCapability(entity, direction) :
-            direction -> ItemHandler.ENTITY.getCapability(entity, null);
+        if (entity instanceof final IItemHandlerCapProvider own)
+        {
+            return own;
+        }
+        return sided ? direction -> legacy(Capabilities.Item.ENTITY_AUTOMATION.getCapability(entity, direction)) :
+            direction -> legacy(Capabilities.Item.ENTITY.getCapability(entity, null));
     }
 
     public static IItemHandlerCapProvider wrap(final ItemStack itemStack)
     {
-        return direction -> ItemHandler.ITEM.getCapability(itemStack, null);
+        return direction -> legacy(Capabilities.Item.ITEM.getCapability(itemStack, ItemAccess.forStack(itemStack)));
+    }
+
+    /**
+     * Wraps a 26.1 resource handler as the IItemHandler MineColonies works with.
+     */
+    @Nullable
+    static IItemHandler legacy(@Nullable final ResourceHandler<ItemResource> handler)
+    {
+        return handler == null ? null : IItemHandler.of(handler);
     }
 }
