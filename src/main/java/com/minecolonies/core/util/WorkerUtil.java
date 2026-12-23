@@ -148,7 +148,7 @@ public final class WorkerUtil
         {
             for (final Tuple<EquipmentTypeEntry, ItemStack> tool : getOrInitTestTools())
             {
-                if (tool.getB() != null && tool.getB().getItem() instanceof DiggerItem)
+                if (tool.getB() != null && tool.getB().has(net.minecraft.core.component.DataComponents.TOOL))
                 {
                     if (state.getBlock() instanceof IMateriallyTexturedBlock materiallyTexturedBlock)
                     {

@@ -9,7 +9,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.ThrownPotion;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownSplashPotion;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -19,7 +19,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.function.BiPredicate;
 
-public class DruidPotionEntity extends ThrownPotion
+public class DruidPotionEntity extends ThrownSplashPotion
 {
     /**
      * The X and Z size of the splash area
@@ -52,7 +52,7 @@ public class DruidPotionEntity extends ThrownPotion
      * @param type entity type.
      * @param world world to spawn it in.
      */
-    public DruidPotionEntity(final EntityType<? extends ThrownPotion> type, final Level world)
+    public DruidPotionEntity(final EntityType<? extends ThrownSplashPotion> type, final Level world)
     {
         super(type, world);
     }
@@ -66,9 +66,15 @@ public class DruidPotionEntity extends ThrownPotion
         this.entitySelectionPredicate = entitySelectionPredicate;
     }
 
+    /**
+     * 26.1: potion projectiles apply their effects in onHitAsPotion (applySplash is gone).
+     */
     @Override
-    public void applySplash(Iterable<MobEffectInstance> effects, @Nullable Entity entity)
+    public void onHitAsPotion(final net.minecraft.server.level.ServerLevel level, final net.minecraft.world.item.ItemStack potionItem, final net.minecraft.world.phys.HitResult hitResult)
     {
+        final Iterable<MobEffectInstance> effects = potionItem.getOrDefault(net.minecraft.core.component.DataComponents.POTION_CONTENTS,
+          net.minecraft.world.item.alchemy.PotionContents.EMPTY).getAllEffects();
+        @Nullable final Entity entity = hitResult instanceof final net.minecraft.world.phys.EntityHitResult entityHit ? entityHit.getEntity() : null;
         final AbstractEntityCitizen citizen = this.getOwner();
         if (citizen != null && citizen.getCitizenData() != null && citizen.getCitizenData().getJob() instanceof JobDruid)
         {
@@ -95,7 +101,7 @@ public class DruidPotionEntity extends ThrownPotion
                                 {
                                     if (effect.isInstantenous())
                                     {
-                                        effect.applyInstantenousEffect(this, this.getOwner(), livingentity, effectinstance.getAmplifier(), d1);
+                                        effect.applyInstantenousEffect(level, this, this.getOwner(), livingentity, effectinstance.getAmplifier(), d1);
                                     }
                                     else
                                     {

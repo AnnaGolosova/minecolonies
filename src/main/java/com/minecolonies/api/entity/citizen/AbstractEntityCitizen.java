@@ -184,14 +184,7 @@ public abstract class AbstractEntityCitizen extends AbstractCivilianEntity imple
         return false;
     }
 
-    /**
-     * Disable vanilla steering logic for villagers
-     */
-    @Override
-    public boolean isControlledByLocalInstance()
-    {
-        return this.isEffectiveAi();
-    }
+    // 26.1: isControlledByLocalInstance is gone; the server is authoritative for entities without a controlling player
 
     /**
      * Calculate adjusted damage.
@@ -209,7 +202,7 @@ public abstract class AbstractEntityCitizen extends AbstractCivilianEntity imple
 
     @NotNull
     @Override
-    public InteractionResult interactAt(final Player player, final Vec3 vec, final InteractionHand hand)
+    public InteractionResult interact(final Player player, final InteractionHand hand, final Vec3 vec)
     {
         if (!player.level().isClientSide())
         {
@@ -227,7 +220,7 @@ public abstract class AbstractEntityCitizen extends AbstractCivilianEntity imple
             }
         }
 
-        return super.interactAt(player, vec, hand);
+        return super.interact(player, hand, vec);
     }
 
     /**
@@ -657,7 +650,7 @@ public abstract class AbstractEntityCitizen extends AbstractCivilianEntity imple
             list.add(new Pair<>(EquipmentSlot.LEGS, getItemBySlot(EquipmentSlot.LEGS)));
             list.add(new Pair<>(EquipmentSlot.OFFHAND, getItemBySlot(EquipmentSlot.OFFHAND)));
             list.add(new Pair<>(EquipmentSlot.MAINHAND, getItemBySlot(EquipmentSlot.MAINHAND)));
-            ((ServerLevel) this.level()).getChunkSource().broadcast(this, new ClientboundSetEquipmentPacket(this.getId(), list));
+            ((ServerLevel) this.level()).getChunkSource().sendToTrackingPlayers(this, new ClientboundSetEquipmentPacket(this.getId(), list));
         }
     }
 

@@ -210,9 +210,12 @@ public final class ItemStackUtils
             }
             else if (entity instanceof ArmorStand)
             {
-                request.add(new ItemStorage(entity.getPickedResult(new EntityHitResult(placer))));
-                ((ArmorStand) entity).getArmorSlots().forEach(item -> request.add(new ItemStorage(item)));
-                ((ArmorStand) entity).getHandSlots().forEach(item -> request.add(new ItemStorage(item)));
+                request.add(new ItemStorage(java.util.Objects.requireNonNullElse(entity.getPickResult(), ItemStack.EMPTY)));
+                // 26.1: getArmorSlots/getHandSlots are gone; same slots, armor first
+                for (final EquipmentSlot slot : new EquipmentSlot[] {EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD, EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND})
+                {
+                    request.add(new ItemStorage(((ArmorStand) entity).getItemBySlot(slot)));
+                }
             }
 
             /*
@@ -318,7 +321,7 @@ public final class ItemStackUtils
             return value;
         }
 
-        final EquipmentSlot targetEquipmentSlot = Optional.ofNullable(Equipable.get(itemStack)).map(Equipable::getEquipmentSlot).orElse(EquipmentSlot.MAINHAND);
+        final EquipmentSlot targetEquipmentSlot = Optional.ofNullable(itemStack.get(net.minecraft.core.component.DataComponents.EQUIPPABLE)).map(net.minecraft.world.item.equipment.Equippable::slot).orElse(EquipmentSlot.MAINHAND);
         final List<Item> armorItems = VANILLA_ARMOR_MAPPING.get(targetEquipmentSlot);
         if (armorItems == null)
         {
@@ -331,10 +334,10 @@ public final class ItemStackUtils
         {
             if (ArmorUtil.isArmor(item))
             {
-                final double armorValue = getArmorValue(armorItem.getDefaultInstance(), ArmorUtil.slot(item));
+                final double armorValue = getArmorValue(item.getDefaultInstance(), ArmorUtil.slot(item));
                 if (targetArmorLevel <= armorValue)
                 {
-                    return VANILLA_ARMOR_DISTRIBUTION.get(armorItem);
+                    return VANILLA_ARMOR_DISTRIBUTION.get(item);
                 }
             }
         }
@@ -406,7 +409,7 @@ public final class ItemStackUtils
      */
     public static boolean doesItemServeAsWeapon(@NotNull final ItemStack stack)
     {
-        return stack.is(net.minecraft.tags.ItemTags.SWORDS) || stack.getItem() instanceof DiggerItem || Compatibility.isTinkersWeapon(stack) || stack.getItem() instanceof ItemSpear;
+        return stack.is(net.minecraft.tags.ItemTags.SWORDS) || stack.has(net.minecraft.core.component.DataComponents.TOOL) || Compatibility.isTinkersWeapon(stack) || stack.getItem() instanceof ItemSpear;
     }
 
     /**
@@ -958,12 +961,12 @@ public final class ItemStackUtils
     @OnlyIn(Dist.CLIENT)
     public static Component getTranslatedName(@NotNull final SizedIngredient ingredient)
     {
-        if (ingredient.ingredient().hasNoItems())
+        if (ingredient.ingredient().items().findAny().isEmpty())
         {
             return Component.empty();
         }
 
-        final ItemStack[] items = ingredient.getItems();
+        final ItemStack[] items = ingredient.ingredient().items().map(holder -> new ItemStack(holder, ingredient.count())).toArray(ItemStack[]::new);
         final Optional<TagKey<Item>> tag = getTagEquivalent(items);
 
         return Component.translatable("%sx %s", ingredient.count(), tag.map(t ->
@@ -978,10 +981,10 @@ public final class ItemStackUtils
         {
             if (items.length == 1)
             {
-                return items[0].getItem().getDescription();
+                return items[0].getItem().getName(items[0]);
             }
             return Component.translatable(String.join("/", Collections.nCopies(items.length, "%s")),
-                    Arrays.stream(items).map(ItemStack::getItem).map(Item::getDescription).toArray());
+                    Arrays.stream(items).map(stack -> stack.getItem().getName(stack)).toArray());
         }));
     }
 
@@ -1002,12 +1005,8 @@ public final class ItemStackUtils
         }
 
         return BuiltInRegistries.ITEM.getTags()
-                .filter(e ->
-                {
-                    HolderSet.Named<Item> tag = e.getSecond();
-                    return areEquivalent(tag, values);
-                })
-                .map(Pair::getFirst)
+                .filter(tag -> areEquivalent(tag, values))
+                .map(HolderSet.Named::key)
                 .findFirst();
     }
 
@@ -1053,7 +1052,7 @@ public final class ItemStackUtils
         }
         catch (final Exception e)
         {
-            Log.getLogger().warn("Could not get attribute value for '{}' on item '{}'", attribute.value().getItem().getDescriptionId(), itemStack.getItem().getDescriptionId(), e);
+            Log.getLogger().warn("Could not get attribute value for '{}' on item '{}'", attribute.value().getDescriptionId(), itemStack.getItem().getDescriptionId(), e);
             return 0;
         }
     }

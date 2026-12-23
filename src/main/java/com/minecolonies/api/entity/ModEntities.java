@@ -71,13 +71,13 @@ public class ModEntities
 
     public static EntityType<CavalryHorseEntity> CAVALRY_HORSE;
 
-    public static EntityType<? extends AbstractArrow> FIREARROW;
+    public static EntityType<? extends net.minecraft.world.entity.projectile.arrow.AbstractArrow> FIREARROW;
 
-    public static EntityType<? extends Arrow> MC_NORMAL_ARROW;
+    public static EntityType<? extends net.minecraft.world.entity.projectile.arrow.Arrow> MC_NORMAL_ARROW;
 
-    public static EntityType<? extends ThrownPotion> DRUID_POTION;
+    public static EntityType<? extends net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownSplashPotion> DRUID_POTION;
 
-    public static EntityType<? extends ThrownTrident> SPEAR;
+    public static EntityType<? extends net.minecraft.world.entity.projectile.arrow.ThrownTrident> SPEAR;
 
     public static EntityType<? extends AbstractDrownedEntityPirateRaider> DROWNED_PIRATE;
 

@@ -78,7 +78,7 @@ public class BuildingSmeltery extends AbstractBuilding
         super(c, l);
         keepX.put(IColonyManager.getInstance().getCompatibilityManager()::isOre, new Tuple<>(Integer.MAX_VALUE, true));
         keepX.put(stack -> !ItemStackUtils.isEmpty(stack)
-                             && (stack.is(net.minecraft.tags.ItemTags.SWORDS) || stack.getItem() instanceof DiggerItem || ArmorUtil.isArmor(stack))
+                             && (stack.is(net.minecraft.tags.ItemTags.SWORDS) || stack.has(net.minecraft.core.component.DataComponents.TOOL) || ArmorUtil.isArmor(stack))
           , new Tuple<>(STUFF_TO_KEEP, true));
     }
 
