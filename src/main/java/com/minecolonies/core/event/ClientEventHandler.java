@@ -147,7 +147,7 @@ public class ClientEventHandler
             return;
         }
 
-        final Identifier soundLocation = event.getSound().location();
+        final Identifier soundLocation = event.getSound().getIdentifier();
         if (!MinecoloniesAPIProxy.getInstance().getConfig().getClient().citizenVoices.get()
             && soundLocation.getNamespace().equals(Constants.MOD_ID)
             && soundLocation.getPath().startsWith(CITIZEN_SOUND_EVENT_PREFIX)
@@ -438,8 +438,11 @@ public class ClientEventHandler
     /**
      * Event when the debug screen is opened. Event gets called by displayed text on the screen, we only need it when f3 is clicked.
      */
-    @SubscribeEvent
-    public static void onDebugOverlay(final CustomizeGuiOverlayEvent.DebugText event)
+    /**
+     * Colony line of the F3 screen. 26.1: registered as a debug screen entry in ClientRegistryHandler (the
+     * CustomizeGuiOverlayEvent.DebugText event is gone).
+     */
+    public static void addDebugLines(final java.util.function.Consumer<String> lines)
     {
         final Minecraft mc = Minecraft.getInstance();
 
@@ -451,7 +454,7 @@ public class ClientEventHandler
             {
                 if (IColonyManager.getInstance().isFarEnoughFromColonies(world, pos))
                 {
-                    event.getLeft().add(Component.translatableEscape(DEBUG_NO_CLOSE_COLONY).getString());
+                    lines.accept(Component.translatableEscape(DEBUG_NO_CLOSE_COLONY).getString());
                     return;
                 }
                 colony = IColonyManager.getInstance().getClosestIColony(world, pos);
@@ -461,14 +464,13 @@ public class ClientEventHandler
                     return;
                 }
 
-                event.getLeft()
-                  .add(Component.translatableEscape(DEBUG_NEXT_COLONY,
+                lines.accept(Component.translatableEscape(DEBUG_NEXT_COLONY,
                     (int) Math.sqrt(colony.getDistanceSquared(pos)),
                     IColonyManager.getInstance().getMinimumDistanceBetweenTownHalls()).getString());
                 return;
             }
 
-            event.getLeft().add(colony.getName() + " : " + Component.translatableEscape(DEBUG_BLOCKS_FROM_CENTER, (int) Math.sqrt(colony.getDistanceSquared(pos))).getString());
+            lines.accept(colony.getName() + " : " + Component.translatableEscape(DEBUG_BLOCKS_FROM_CENTER, (int) Math.sqrt(colony.getDistanceSquared(pos))).getString());
     }
 
     @SubscribeEvent(priority = EventPriority.LOW)

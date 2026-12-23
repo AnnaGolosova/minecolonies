@@ -41,6 +41,7 @@ import net.minecraft.client.renderer.entity.MinecartRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.TippableArrowRenderer;
 import net.minecraft.resources.Identifier;
+import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -359,6 +360,22 @@ public class ClientRegistryHandler
 
         // 26.1: block render layers come from the texture transparency (ItemBlockRenderTypes is gone), and the item
         // properties "throwing" and "disabled" moved to assets/minecolonies/items/*.json (see the events below).
+    }
+
+    /**
+     * 26.1: the colony line of the F3 screen is a debug screen entry.
+     */
+    @SubscribeEvent
+    public static void registerDebugEntries(final net.neoforged.neoforge.client.event.RegisterDebugEntriesEvent event)
+    {
+        final Identifier id = Identifier.fromNamespaceAndPath(com.minecolonies.api.util.constant.Constants.MOD_ID, "colony");
+        event.register(id, (displayer, level, clientChunk, serverChunk) -> {
+            if (Minecraft.getInstance().player != null && Minecraft.getInstance().level != null)
+            {
+                ClientEventHandler.addDebugLines(displayer::addLine);
+            }
+        });
+        event.includeInProfile(id, net.minecraft.client.gui.components.debug.DebugScreenProfile.DEFAULT, net.minecraft.client.gui.components.debug.DebugScreenEntryStatus.IN_OVERLAY);
     }
 
     /**

@@ -47,15 +47,15 @@ public class ColonyMapDecorator implements IItemDecorator
 
                     if (count > 0)
                     {
-                        final PoseStack ps = graphics.pose();
-                        ps.pushPose();
+                        final org.joml.Matrix3x2fStack ps = graphics.pose();
+                        ps.pushMatrix();
                         ps.translate(0, 0, 500);
-                        graphics.drawCenteredString(font,
+                        graphics.centeredText(font,
                             Component.literal(count + ""),
                             xOffset + 15,
                             yOffset - 2,
                             0xFF4500 | (255 << 24));
-                        ps.popPose();
+                        ps.popMatrix();
                         return true;
                     }
                 }

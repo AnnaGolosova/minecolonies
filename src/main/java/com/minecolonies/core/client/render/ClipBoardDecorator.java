@@ -64,15 +64,14 @@ public class ClipBoardDecorator implements IItemDecorator
 
                         if (!requestTokens.isEmpty())
                         {
-                            final PoseStack ps = graphics.pose();
-                            ps.pushPose();
-                            ps.translate(0, 0, 200);
-                            graphics.drawCenteredString(font,
+                            final org.joml.Matrix3x2fStack ps = graphics.pose();
+                            ps.pushMatrix();
+                            graphics.centeredText(font,
                                 Component.literal(requestTokens.size() + ""),
                                 xOffset + 15,
                                 yOffset - 2,
                                 0xFFFF4500);
-                            ps.popPose();
+                            ps.popMatrix();
                             return true;
                         }
 
