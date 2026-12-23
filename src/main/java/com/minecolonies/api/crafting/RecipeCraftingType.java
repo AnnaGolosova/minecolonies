@@ -44,7 +44,7 @@ public class RecipeCraftingType<C extends RecipeInput, T extends Recipe<C>> exte
                                             @NotNull final Level world)
     {
         final List<IGenericRecipe> recipes = new ArrayList<>();
-        for (final RecipeHolder<T> recipe : recipeManager.getAllRecipesFor(recipeType))
+        for (final RecipeHolder<T> recipe : recipeManager.recipeMap().byType(recipeType))
         {
             if (predicate != null && !predicate.test(recipe)) continue;
 

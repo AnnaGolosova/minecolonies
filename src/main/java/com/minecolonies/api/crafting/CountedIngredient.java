@@ -34,13 +34,13 @@ import java.util.stream.Stream;
 public record CountedIngredient(@NotNull Ingredient child, int count) implements ICustomIngredient
 {
     public static final MapCodec<CountedIngredient> CODEC = RecordCodecBuilder.mapCodec(builder -> builder
-        .group(Ingredient.CODEC_NONEMPTY.fieldOf("item").forGetter(CountedIngredient::child),
+        .group(Ingredient.CODEC.fieldOf("item").forGetter(CountedIngredient::child),
           ExtraCodecs.POSITIVE_INT.optionalFieldOf("count", 1).forGetter(CountedIngredient::count))
         .apply(builder, CountedIngredient::new));
 
     public CountedIngredient
     {
-        if (child == Ingredient.EMPTY || count <= 0) throw new IllegalArgumentException("Counted ingredient must have a child");
+        if (child == null || count <= 0) throw new IllegalArgumentException("Counted ingredient must have a child");
     }
 
     /**
@@ -80,9 +80,15 @@ public record CountedIngredient(@NotNull Ingredient child, int count) implements
 
     @NotNull
     @Override
+    public java.util.stream.Stream<net.minecraft.core.Holder<net.minecraft.world.item.Item>> items()
+    {
+        return child.items();
+    }
+
+    @NotNull
     public Stream<ItemStack> getItems()
     {
-        return Arrays.stream(child.getItems())
+        return child.items().map(ItemStack::new)
                 .map(ItemStack::copy)
                 .peek(s -> s.setCount(this.count));
     }

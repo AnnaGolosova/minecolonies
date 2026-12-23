@@ -88,6 +88,12 @@ public record FoodIngredient(@NotNull Optional<Integer> minHealing,
 
     @NotNull
     @Override
+    public java.util.stream.Stream<net.minecraft.core.Holder<net.minecraft.world.item.Item>> items()
+    {
+        return getItems().map(ItemStack::typeHolder);
+    }
+
+    @NotNull
     public Stream<ItemStack> getItems()
     {
         return BuiltInRegistries.ITEM.stream()
