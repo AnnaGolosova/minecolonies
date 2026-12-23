@@ -203,21 +203,14 @@ public abstract class AbstractFastMinecoloniesEntity extends PathfinderMob imple
         return false;
     }
 
-    @Override
-    public void updateFluidOnEyes()
-    {
-        if (tickCount % 20 == randomVariance)
-        {
-            super.updateFluidOnEyes();
-        }
-    }
+    // 26.1: updateFluidOnEyes is folded into updateFluidInteraction
 
     @Override
-    protected boolean updateInWaterStateAndDoFluidPushing()
+    protected boolean updateFluidInteraction()
     {
         if (tickCount % 10 == randomVariance % 10)
         {
-            isInFluid = super.updateInWaterStateAndDoFluidPushing();
+            isInFluid = super.updateFluidInteraction();
         }
 
         return isInFluid;
@@ -257,12 +250,12 @@ public abstract class AbstractFastMinecoloniesEntity extends PathfinderMob imple
     }
 
     @Override
-    public boolean isInWaterRainOrBubble()
+    public boolean isInWaterOrRain()
     {
         // Used to extinguish fire, only check if on fire
         if (getRemainingFireTicks() > 0 || level().isClientSide())
         {
-            return super.isInWaterRainOrBubble();
+            return super.isInWaterOrRain();
         }
 
         return false;
@@ -283,10 +276,7 @@ public abstract class AbstractFastMinecoloniesEntity extends PathfinderMob imple
         }
     }
 
-    @Override
-    protected void sendDebugPackets()
-    {
-    }
+    // 26.1: sendDebugPackets is gone
 
     @Override
     public void setTicksFrozen(int p_146918_)
@@ -294,11 +284,7 @@ public abstract class AbstractFastMinecoloniesEntity extends PathfinderMob imple
 
     }
 
-    @Override
-    public void updateSwimAmount()
-    {
-
-    }
+    // 26.1: updateSwimAmount is private in LivingEntity
 
     /**
      * Static Byte values to avoid frequent autoboxing
