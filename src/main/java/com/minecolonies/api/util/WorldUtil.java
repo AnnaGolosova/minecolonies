@@ -222,13 +222,10 @@ public class WorldUtil
     public static boolean isOfWorldType(@NotNull final Level world, @NotNull final ResourceKey<DimensionType> type)
     {
         RegistryAccess dynRegistries = world.registryAccess();
-        Identifier loc = dynRegistries.registry(Registries.DIMENSION_TYPE).get().getKey(world.dimensionType());
+        Identifier loc = dynRegistries.lookupOrThrow(Registries.DIMENSION_TYPE).getKey(world.dimensionType());
         if (loc == null)
         {
-            if (world.isClientSide())
-            {
-                return world.dimensionType().effectsLocation().equals(type.identifier());
-            }
+            // 26.1: dimension types have no effects id any more; the client knows the synced dimension type registry
             return false;
         }
         ResourceKey<DimensionType> regKey = ResourceKey.create(Registries.DIMENSION_TYPE, loc);
@@ -245,7 +242,8 @@ public class WorldUtil
      */
     public static boolean isPeaceful(@NotNull final Level world)
     {
-        return !world.getLevelData().getGameRules().getBooleanOr(GameRules.RULE_DOMOBSPAWNING, false) || world.getDifficulty().equals(Difficulty.PEACEFUL);
+        // 26.1: game rules live on the server level only
+        return (world instanceof final net.minecraft.server.level.ServerLevel serverLevel && !serverLevel.getGameRules().get(GameRules.SPAWN_MOBS)) || world.getDifficulty().equals(Difficulty.PEACEFUL);
     }
 
     /**

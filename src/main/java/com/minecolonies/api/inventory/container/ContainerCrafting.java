@@ -210,10 +210,10 @@ public class ContainerCrafting extends AbstractContainerMenu
         if (!world.isClientSide())
         {
             final ServerPlayer player = (ServerPlayer) inv.player;
-            final List<RecipeHolder<CraftingRecipe>> recipes = player.server.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, craftMatrix.asCraftInput(), world)
-                    .stream().filter(recipe -> recipe.value().isSpecial()
-                            || !world.getGameRules().getBooleanOr(GameRules.RULE_LIMITED_CRAFTING, false)
-                            || player.getRecipeBook().contains(recipe)
+            final List<RecipeHolder<CraftingRecipe>> recipes = player.level().recipeAccess().recipeMap().getRecipesFor(RecipeType.CRAFTING, craftMatrix.asCraftInput(), world)
+                    .filter(recipe -> recipe.value().isSpecial()
+                            || !player.level().getGameRules().get(GameRules.LIMITED_CRAFTING)
+                            || player.getRecipeBook().contains(recipe.id())
                             || player.isCreative())
                     .toList();
             if (recipes.isEmpty())
@@ -226,7 +226,7 @@ public class ContainerCrafting extends AbstractContainerMenu
                 this.switchableSlot.set(recipes.size());
                 this.recipeIndexSlot.set(this.recipeIndexSlot.get() % recipes.size());
                 final ItemStack stack = recipes.get(this.recipeIndexSlot.get()).value()
-                        .assemble(this.craftMatrix.asCraftInput(), this.world.registryAccess());
+                        .assemble(this.craftMatrix.asCraftInput());
                 this.craftResultSlot.set(stack);
             }
         }
@@ -423,7 +423,10 @@ public class ContainerCrafting extends AbstractContainerMenu
      */
     public List<ItemStack> getRemainingItems()
     {
-        final Optional<RecipeHolder<CraftingRecipe>> iRecipe = this.world.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, craftMatrix.asCraftInput(), world);
+        // 26.1: recipes are known to the server only
+        final Optional<RecipeHolder<CraftingRecipe>> iRecipe = this.world instanceof final net.minecraft.server.level.ServerLevel serverLevel
+          ? serverLevel.recipeAccess().getRecipeFor(RecipeType.CRAFTING, craftMatrix.asCraftInput(), world)
+          : Optional.empty();
         if (iRecipe.isPresent())
         {
             List<ItemStack> ri = iRecipe.get().value().getRemainingItems(this.craftMatrix.asCraftInput());

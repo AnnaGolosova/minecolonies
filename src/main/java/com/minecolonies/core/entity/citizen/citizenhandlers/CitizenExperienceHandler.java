@@ -130,8 +130,7 @@ public class CitizenExperienceHandler implements ICitizenExperienceHandler
         int experience;
 
         if (!CompatibilityUtils.getWorldFromCitizen(citizen).isClientSide() && citizen.getRecentlyHit() > 0 && citizen.checkCanDropLoot() && CompatibilityUtils.getWorldFromCitizen(
-          citizen).getGameRules().getBoolean(
-          GameRules.RULE_DOMOBLOOT))
+          citizen) instanceof final net.minecraft.server.level.ServerLevel serverLevel && serverLevel.getGameRules().get(GameRules.MOB_DROPS))
         {
             experience = (int) (citizen.getCitizenData().getCitizenSkillHandler().getTotalXP());
 
