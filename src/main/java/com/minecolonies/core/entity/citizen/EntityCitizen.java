@@ -1242,7 +1242,10 @@ public class EntityCitizen extends AbstractEntityCitizen implements IThreatTable
             CompoundTag tag = new CompoundTag();
             try
             {
-                save(tag);
+                final net.minecraft.world.level.storage.TagValueOutput output =
+                  net.minecraft.world.level.storage.TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING, level.registryAccess());
+                save(output);
+                tag = output.buildResult();
             }
             catch (Exception e)
             {
@@ -1423,11 +1426,11 @@ public class EntityCitizen extends AbstractEntityCitizen implements IThreatTable
             }
         }
 
-        boolean result = super.hurt(damageSource, damageInc);
+        boolean result = super.hurtServer(level, damageSource, damageInc);
         if (!result)
         {
-            LivingShieldBlockEvent ev;
-            if (damageInc > 0.0F && !this.damageContainers.empty() && (ev = CommonHooks.onDamageBlock(this, this.damageContainers.peek(), this.isDamageSourceBlocked(damageSource))).getBlocked())
+            // 26.1: vanilla blocking already fired the shield event inside hurtServer, only read the blocked amount here.
+            if (damageInc > 0.0F && !this.damageContainers.empty() && this.damageContainers.peek().getBlockedDamage() > 0)
             {
                 final float blockedDamage = this.damageContainers.peek().getBlockedDamage();
                 if (blockedDamage > 0)
@@ -1708,21 +1711,6 @@ public class EntityCitizen extends AbstractEntityCitizen implements IThreatTable
 
     @NotNull
     @Override
-    public Iterable<ItemStack> getAllSlots()
-    {
-        if (citizenData != null)
-        {
-            return citizenData.getInventory().getIterableArmorAndHandInv();
-        }
-        else if (citizenDataView != null)
-        {
-            return citizenDataView.getInventory().getIterableArmorAndHandInv();
-        }
-        return super.getAllSlots();
-    }
-
-    @NotNull
-    @Override
     public ItemStack getItemBySlot(EquipmentSlot equipmentSlot)
     {
         if (level().isClientSide() && citizenDataView != null)
@@ -1957,7 +1945,7 @@ public class EntityCitizen extends AbstractEntityCitizen implements IThreatTable
      */
     private boolean decreaseIdleSaturation()
     {
-        if (citizenData != null && level() != null && !level().isNight() && !citizenSleepHandler.isAsleep())
+        if (citizenData != null && level() != null && !level().isDarkOutside() && !citizenSleepHandler.isAsleep())
         {
             final int buildingLevel = citizenData.getHomeBuilding() == null ? 0 :  citizenData.getHomeBuilding().getBuildingLevelEquivalent();
             double decrease = computeSaturationConsumptionFactor(buildingLevel);

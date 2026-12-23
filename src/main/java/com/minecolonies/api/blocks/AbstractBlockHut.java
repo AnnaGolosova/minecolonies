@@ -349,14 +349,7 @@ public abstract class AbstractBlockHut<B extends AbstractBlockHut<B>> extends Ab
         return getBuildingEntry().getRegistryName().getPath();
     }
 
-    @Override
-    public void appendHoverText(final ItemStack stack, final Item.TooltipContext context, final net.minecraft.world.item.component.TooltipDisplay display, final java.util.function.Consumer<Component> tooltip, final TooltipFlag flags)
-    {
-        super.appendHoverText(stack, context, display, tooltip, flags);
-
-        stack.addToTooltip(ModDataComponents.HUT_COMPONENT, context, tooltip::add, flags);
-        stack.addToTooltip(ModDataComponents.COLONY_ID_COMPONENT, context, tooltip::add, flags);
-    }
+    // TODO 26.1 port: blocks lost appendHoverText; show HUT_COMPONENT and COLONY_ID_COMPONENT through the item tooltip instead.
 
     @Override
     public void registerBlockItem(final Registry<Item> registry, final Item.Properties properties)

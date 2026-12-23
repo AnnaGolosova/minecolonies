@@ -485,17 +485,13 @@ public class TileEntityRack extends AbstractTileEntityRack implements IMateriall
     @Override
     public void onDataPacket(final Connection net, final ValueInput input)
     {
-        final CompoundTag packetTag = ValueIOBridge.toCompound(input);
-        final HolderLookup.Provider provider = input.lookup();
-        this.loadAdditional(packetTag, provider);
+        this.loadAdditional(input);
     }
 
     @Override
     public void handleUpdateTag(final ValueInput input)
     {
-        final CompoundTag tag = ValueIOBridge.toCompound(input);
-        final HolderLookup.Provider provider = input.lookup();
-        this.loadAdditional(tag, provider);
+        this.loadAdditional(input);
     }
 
     @Override
@@ -678,7 +674,7 @@ public class TileEntityRack extends AbstractTileEntityRack implements IMateriall
                 }
 
                 final Identifier secondaryResLoc = secondarytextureMapping.get(index);
-                if (!block.defaultBlockState().isSolidRender(EmptyBlockGetter.INSTANCE, BlockPos.ZERO))
+                if (!block.defaultBlockState().isSolidRender())
                 {
                     resMap.put(secondaryResLoc, block);
                     block = Blocks.BARREL;
@@ -716,7 +712,7 @@ public class TileEntityRack extends AbstractTileEntityRack implements IMateriall
             }
 
             final Identifier secondaryResLoc = secondarytextureMapping.get(i);
-            if (block != Blocks.AIR && !block.defaultBlockState().isSolidRender(EmptyBlockGetter.INSTANCE, BlockPos.ZERO))
+            if (block != Blocks.AIR && !block.defaultBlockState().isSolidRender())
             {
                 resMap.put(secondaryResLoc, block);
                 block = Blocks.BARREL;

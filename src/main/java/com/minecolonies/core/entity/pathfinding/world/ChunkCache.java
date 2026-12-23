@@ -58,6 +58,7 @@ public class ChunkCache implements LevelReader
      */
     private final int minBuildHeight;
     private final int maxBuildHeight;
+    private final net.minecraft.world.attribute.EnvironmentAttributeReader environmentAttributes;
 
     public ChunkCache(Level worldIn, BlockPos posFromIn, BlockPos posToIn)
     {
@@ -87,6 +88,7 @@ public class ChunkCache implements LevelReader
 
         minBuildHeight = worldIn.getMinY();
         maxBuildHeight = worldIn.getMaxY();
+        environmentAttributes = worldIn.environmentAttributes();
     }
 
     /**
@@ -120,15 +122,21 @@ public class ChunkCache implements LevelReader
     }
 
     @Override
-    public int getMinBuildHeight()
+    public int getMinY()
     {
         return minBuildHeight;
     }
 
     @Override
-    public int getMaxBuildHeight()
+    public int getHeight()
     {
-        return maxBuildHeight;
+        return maxBuildHeight - minBuildHeight + 1;
+    }
+
+    @Override
+    public net.minecraft.world.attribute.EnvironmentAttributeReader environmentAttributes()
+    {
+        return environmentAttributes;
     }
 
     @NotNull
@@ -295,12 +303,6 @@ public class ChunkCache implements LevelReader
     private boolean withinBounds(int x, int z)
     {
         return x >= 0 && x < chunkArray.length && z >= 0 && z < chunkArray[x].length && chunkArray[x][z] != null;
-    }
-
-    @Override
-    public float getShade(final Direction direction, final boolean b)
-    {
-        return 0;
     }
 
     @Override
