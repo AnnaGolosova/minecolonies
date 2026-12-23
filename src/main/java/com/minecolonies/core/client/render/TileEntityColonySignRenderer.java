@@ -6,15 +6,11 @@ import com.minecolonies.core.tileentities.TileEntityColonySign;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -26,8 +22,6 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.client.RenderTypeHelper;
-import net.neoforged.neoforge.model.data.ModelData;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 
@@ -38,186 +32,146 @@ import static com.minecolonies.api.util.constant.TranslationConstants.PREVIOUS;
 import static com.minecolonies.core.blocks.BlockColonySign.CONNECTED;
 
 @OnlyIn(Dist.CLIENT)
-public class TileEntityColonySignRenderer implements BlockEntityRenderer<TileEntityColonySign>
+public class TileEntityColonySignRenderer implements BlockEntityRenderer<TileEntityColonySign, TileEntityColonySignRenderer.SignRenderState>
 {
     /**
-     * The models of the signs.
+     * 26.1: what the renderer copies from the colony sign. The text is prepared here, the sign block model is
+     * resolved by the vanilla block model resolver and drawn rotated towards the colony.
      */
-    private final BakedModel model;
-    private final BakedModel model2;
+    public static class SignRenderState extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState
+    {
+        public boolean visible;
+        public float   rotation;
+        public final net.minecraft.client.renderer.block.BlockModelRenderState signModel = new net.minecraft.client.renderer.block.BlockModelRenderState();
+        /** Lines of text with their line number and vertical offset. */
+        public final List<SignLine> lines = new java.util.ArrayList<>();
+    }
 
-    /**
-     * Cached render dispatcher.
-     */
-    private final BlockRenderDispatcher renderDispatcher;
+    public record SignLine(String text, int line, float offset) {}
+
+    private final net.minecraft.client.renderer.block.BlockModelResolver blockModelResolver;
 
     public TileEntityColonySignRenderer(final BlockEntityRendererProvider.Context context)
     {
-        super();
-        model = context.getBlockRenderDispatcher().getBlockModel(ModBlocks.blockColonySign.defaultBlockState());
-        model2 = context.getBlockRenderDispatcher().getBlockModel(ModBlocks.blockColonySign.defaultBlockState().setValue(CONNECTED, true));
-        renderDispatcher = context.getBlockRenderDispatcher();
+        this.blockModelResolver = context.blockModelResolver();
     }
 
     @Override
-    public void render(
-        @NotNull final TileEntityColonySign tileEntity,
-        final float partialTicks,
-        final PoseStack matrixStack,
-        @NotNull final MultiBufferSource buffer,
-        final int combinedLight,
-        final int combinedOverlay)
+    public SignRenderState createRenderState()
     {
-        final float relativeRotationToColony = tileEntity.getRelativeRotation();
-        final BlockState state = tileEntity.getBlockState();
-        if (state.getBlock() == ModBlocks.blockColonySign)
-        {
-            matrixStack.pushPose();
-            matrixStack.translate(0.5, 0.5, 0.5);
-            matrixStack.mulPose(Axis.YP.rotationDegrees(relativeRotationToColony));
-            matrixStack.translate(-0.5, -0.5, -0.5);
-            renderSingleBlock(state, matrixStack, buffer, combinedLight, combinedOverlay, tileEntity.getTargetColonyId() != tileEntity.getCachedSignAboveColony());
-            matrixStack.popPose();
-
-           renderTextOnSide(matrixStack, relativeRotationToColony, tileEntity, buffer, combinedLight, true);
-           renderTextOnSide(matrixStack, relativeRotationToColony, tileEntity, buffer, combinedLight, false);
-        }
+        return new SignRenderState();
     }
 
-    /**
-     * Render the text on the sign and handle rotation etc.
-     * @param matrixStack the matrix stack.
-     * @param relativeRotationToColony the relative rotation.
-     * @param tileEntity the block entity.
-     * @param buffer the buffer.
-     * @param combinedLight the light.
-     * @param mirrored if mirrored or not.
-     */
-    private void renderTextOnSide(final PoseStack matrixStack, final float relativeRotationToColony, final @NotNull TileEntityColonySign tileEntity, final @NotNull MultiBufferSource buffer, final int combinedLight, final boolean mirrored)
+    @Override
+    public void extractRenderState(
+      final TileEntityColonySign tileEntity,
+      final SignRenderState state,
+      final float partialTicks,
+      final Vec3 cameraPosition,
+      @org.jetbrains.annotations.Nullable final net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay breakProgress)
     {
-        matrixStack.pushPose();
-        matrixStack.translate(0.5f, 0.5F, 0.5f);
-        matrixStack.mulPose(Axis.YP.rotationDegrees(relativeRotationToColony));
-        if (mirrored)
+        BlockEntityRenderer.super.extractRenderState(tileEntity, state, partialTicks, cameraPosition, breakProgress);
+        final BlockState blockState = tileEntity.getBlockState();
+        state.visible = blockState.getBlock() == ModBlocks.blockColonySign;
+        state.lines.clear();
+        if (!state.visible)
         {
-            matrixStack.mulPose(Axis.YP.rotationDegrees(180));
+            return;
         }
-        matrixStack.translate(-0.0f, -0.1F, 0.2f);
-
-        matrixStack.scale(0.007F, -0.007F, 0.007F);
+        state.rotation = tileEntity.getRelativeRotation();
+        final boolean connected = tileEntity.getTargetColonyId() != tileEntity.getCachedSignAboveColony();
+        this.blockModelResolver.update(state.signModel, ModBlocks.blockColonySign.defaultBlockState().setValue(CONNECTED, connected),
+          net.minecraft.client.renderer.entity.AbstractMinecartRenderer.BLOCK_DISPLAY_CONTEXT);
 
         final String colonyName = tileEntity.getColonyName();
         final int distance = tileEntity.getColonyDistance();
         if (colonyName.isEmpty())
         {
-            renderText(matrixStack, buffer, combinedLight, "Unknown Colony", 0, 0);
-            renderText(matrixStack, buffer, combinedLight, Component.translatable("com.minecolonies.coremod.dist.blocks",distance).getString(), 3, 0);
+            state.lines.add(new SignLine("Unknown Colony", 0, 0));
+            state.lines.add(new SignLine(Component.translatable("com.minecolonies.coremod.dist.blocks", distance).getString(), 3, 0));
         }
         else
         {
             final String targetColonyName = tileEntity.getTargetColonyName();
-            if (!targetColonyName.isEmpty() && tileEntity.getTargetColonyId() != tileEntity.getCachedSignAboveColony())
+            if (!targetColonyName.isEmpty() && connected)
             {
-                final int targetColonyDistance = tileEntity.getTargetColonyDistance();
-                renderColonyNameOnSign(colonyName, matrixStack, buffer, combinedLight, distance, -10);
-                renderColonyNameOnSign(targetColonyName, matrixStack, buffer, combinedLight, targetColonyDistance, -60);
+                addColonyName(state, colonyName, distance, -10);
+                addColonyName(state, targetColonyName, tileEntity.getTargetColonyDistance(), -60);
             }
             else
             {
-                renderColonyNameOnSign(colonyName, matrixStack, buffer, combinedLight, distance, -35);
+                addColonyName(state, colonyName, distance, -35);
             }
         }
-        matrixStack.popPose();
     }
 
     /**
-     * Render the name and distance on the sign at offset.
-     * @param colonyName the name.
-     * @param matrixStack the stack.
-     * @param buffer the buffer.
-     * @param combinedLight the light.
-     * @param distance the distance to the colony.
-     * @param offset the offset to render it at.
+     * The name (split in up to two lines) and distance of a colony at an offset.
      */
-    private void renderColonyNameOnSign(final String colonyName, final PoseStack matrixStack, final @NotNull MultiBufferSource buffer, final int combinedLight, final int distance, final int offset)
+    private static void addColonyName(final SignRenderState state, final String colonyName, final int distance, final int offset)
     {
-        final int textWidth = Minecraft.getInstance().font.width(colonyName);
-        if (textWidth > 90)
+        final Font font = Minecraft.getInstance().font;
+        if (font.width(colonyName) > 90)
         {
-            final List<FormattedText> splitName = Minecraft.getInstance().font.getSplitter().splitLines(colonyName, 90, Style.EMPTY);;
+            final List<FormattedText> splitName = font.getSplitter().splitLines(colonyName, 90, Style.EMPTY);
             for (int i = 0; i < Math.min(2, splitName.size()); i++)
             {
-                renderText(matrixStack, buffer, combinedLight, splitName.get(i).getString(), i, offset);
+                state.lines.add(new SignLine(splitName.get(i).getString(), i, offset));
             }
-            renderText(matrixStack, buffer, combinedLight, Component.translatable("com.minecolonies.coremod.dist.blocks",distance).getString(), 3, offset);
         }
         else
         {
-            renderText(matrixStack, buffer, combinedLight, colonyName, 0, offset);
-            renderText(matrixStack, buffer, combinedLight, Component.translatable("com.minecolonies.coremod.dist.blocks",distance).getString(), 3, offset);
+            state.lines.add(new SignLine(colonyName, 0, offset));
         }
-    }
-
-    /**
-     * Utility ro render a single block (the sign model).
-     * @param state the state of the sign.
-     * @param pose the poststack.
-     * @param buffer the buffer.
-     * @param combinedLight light combined.
-     * @param combinedOverlay overlay.
-     * @param connected if two colonies are connected.
-     */
-    private void renderSingleBlock(final BlockState state, final PoseStack pose, final MultiBufferSource buffer, final int combinedLight, final int combinedOverlay, final boolean connected)
-    {
-        final BakedModel usedModel = connected ? model2 : model;
-        for (net.minecraft.client.renderer.RenderType rt : usedModel.getRenderTypes(state, RandomSource.create(42), ModelData.EMPTY))
-        {
-            this.renderDispatcher.getModelRenderer().renderModel(pose.last(),
-                buffer.getBuffer(RenderTypeHelper.getEntityRenderType(rt, false)),
-                state,
-                usedModel,
-                0,
-                0,
-                0,
-                combinedLight,
-                combinedOverlay,
-                ModelData.EMPTY,
-                rt);
-        }
-    }
-
-    /**
-     * Text render utility.
-     * @param matrixStack the matrix stack.
-     * @param buffer the buffer.
-     * @param combinedLight the light.
-     * @param text the text to render.
-     * @param line the line of the text.
-     * @param offset additional offset.
-     */
-    private void renderText(final PoseStack matrixStack, final MultiBufferSource buffer, final int combinedLight, String text, final int line, final float offset)
-    {
-        final int maxSize = 20;
-        if (text.length() > maxSize)
-        {
-            text = text.substring(0, maxSize);
-        }
-
-        final FormattedCharSequence iReorderingProcessor = FormattedCharSequence.forward(text, Style.EMPTY);
-        if (iReorderingProcessor != null)
-        {
-            final Font fontRenderer = Minecraft.getInstance().font;
-
-            float x = (float) (-fontRenderer.width(iReorderingProcessor) / 2); //render width of text divided by 2
-            fontRenderer.drawInBatch(iReorderingProcessor, x, line * 8f + offset,
-                0xdcdcdc00, false, matrixStack.last().pose(), buffer, Font.DisplayMode.NORMAL, 0, combinedLight);
-        }
+        state.lines.add(new SignLine(Component.translatable("com.minecolonies.coremod.dist.blocks", distance).getString(), 3, offset));
     }
 
     @Override
-    public boolean shouldRenderOffScreen(TileEntityColonySign tileEntityMBE21)
+    public void submit(final SignRenderState state, final PoseStack matrixStack, final net.minecraft.client.renderer.SubmitNodeCollector collector, final net.minecraft.client.renderer.state.level.CameraRenderState camera)
     {
-        return false;
+        if (!state.visible)
+        {
+            return;
+        }
+        matrixStack.pushPose();
+        matrixStack.translate(0.5, 0.5, 0.5);
+        matrixStack.mulPose(Axis.YP.rotationDegrees(state.rotation));
+        matrixStack.translate(-0.5, -0.5, -0.5);
+        if (!state.signModel.isEmpty())
+        {
+            state.signModel.submit(matrixStack, collector, state.lightCoords, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0);
+        }
+        matrixStack.popPose();
+
+        submitTextOnSide(state, matrixStack, collector, true);
+        submitTextOnSide(state, matrixStack, collector, false);
+    }
+
+    private static void submitTextOnSide(final SignRenderState state, final PoseStack matrixStack, final net.minecraft.client.renderer.SubmitNodeCollector collector, final boolean mirrored)
+    {
+        matrixStack.pushPose();
+        matrixStack.translate(0.5f, 0.5F, 0.5f);
+        matrixStack.mulPose(Axis.YP.rotationDegrees(state.rotation));
+        if (mirrored)
+        {
+            matrixStack.mulPose(Axis.YP.rotationDegrees(180));
+        }
+        matrixStack.translate(-0.0f, -0.1F, 0.2f);
+        matrixStack.scale(0.007F, -0.007F, 0.007F);
+
+        final Font font = Minecraft.getInstance().font;
+        for (final SignLine signLine : state.lines)
+        {
+            String text = signLine.text();
+            if (text.length() > 20)
+            {
+                text = text.substring(0, 20);
+            }
+            final FormattedCharSequence line = FormattedCharSequence.forward(text, Style.EMPTY);
+            final float x = (float) (-font.width(line) / 2);
+            collector.submitText(matrixStack, x, signLine.line() * 8f + signLine.offset(), line, false, Font.DisplayMode.NORMAL, state.lightCoords, 0xdcdcdc00, 0, 0);
+        }
+        matrixStack.popPose();
     }
 
     public static void renderSignHover(final WorldEventContext context)
@@ -266,7 +220,7 @@ public class TileEntityColonySignRenderer implements BlockEntityRenderer<TileEnt
             throw new IllegalArgumentException("mergeEveryXListElements is less than 1");
         }
 
-        final EntityRenderDispatcher erm = Minecraft.getInstance().getEntityRenderDispatcher();
+        final org.joml.Quaternionf cameraRotation = Minecraft.getInstance().gameRenderer.getMainCamera().rotation();
         final int cap = text.size();
         if (cap > 0)
         {
@@ -274,7 +228,7 @@ public class TileEntityColonySignRenderer implements BlockEntityRenderer<TileEnt
 
             matrixStack.pushPose();
             matrixStack.translate(renderPos.getX() + 0.5d - cameraPosition.x(), renderPos.getY() + 0.6d - cameraPosition.y(), renderPos.getZ() + 0.5d - cameraPosition.z());
-            matrixStack.mulPose(erm.cameraOrientation());
+            matrixStack.mulPose(cameraRotation);
             matrixStack.scale(0.014f, -0.014f, 0.014f);
 
             final float backgroundTextOpacity = Minecraft.getInstance().options.getBackgroundOpacity(0.25F);

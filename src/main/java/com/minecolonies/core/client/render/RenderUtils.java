@@ -46,7 +46,7 @@ public class RenderUtils
 
                 if (useanim == ItemUseAnimation.SPEAR)
                 {
-                    return HumanoidModel.ArmPose.THROW_SPEAR;
+                    return HumanoidModel.ArmPose.THROW_TRIDENT;
                 }
 
                 if (useanim == ItemUseAnimation.CROSSBOW && hand == entity.getUsedItemHand())

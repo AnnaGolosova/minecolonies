@@ -9,7 +9,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.core.Direction;
 import net.minecraft.util.FormattedCharSequence;
@@ -19,111 +18,93 @@ import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
 @OnlyIn(Dist.CLIENT)
-public class TileEntityNamedGraveRenderer implements BlockEntityRenderer<TileEntityNamedGrave> {
-
+public class TileEntityNamedGraveRenderer implements BlockEntityRenderer<TileEntityNamedGrave, TileEntityNamedGraveRenderer.GraveRenderState>
+{
     /**
      * Basic rotation to achieve a certain direction.
      */
     private static final int BASIC_ROTATION = 90;
 
     /**
-     * Rotate by amount to go east.
+     * 26.1: what the renderer copies from the grave.
      */
-    private static final int ROTATE_EAST = 1;
-
-    /**
-     * Rotate by amount to go north.
-     */
-    private static final int ROTATE_NORTH = 2;
-
-    /**
-     * Rotate by amount to go west.
-     */
-    private static final int ROTATE_WEST = 3;
+    public static class GraveRenderState extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState
+    {
+        @org.jetbrains.annotations.Nullable
+        public Direction             facing;
+        public java.util.List<String> lines = java.util.List.of();
+    }
 
     public TileEntityNamedGraveRenderer(final BlockEntityRendererProvider.Context context)
     {
         super();
     }
 
+    @Override
+    public GraveRenderState createRenderState()
+    {
+        return new GraveRenderState();
+    }
 
     @Override
-    public void render(@NotNull final TileEntityNamedGrave tileEntity, final float partialTicks, final PoseStack matrixStack, @NotNull final MultiBufferSource buffer, final int combinedLight, final int combinedOverlay)
+    public void extractRenderState(
+      final TileEntityNamedGrave tileEntity,
+      final GraveRenderState state,
+      final float partialTicks,
+      final net.minecraft.world.phys.Vec3 cameraPosition,
+      @org.jetbrains.annotations.Nullable final net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay breakProgress)
     {
+        BlockEntityRenderer.super.extractRenderState(tileEntity, state, partialTicks, cameraPosition, breakProgress);
+        final BlockState blockState = tileEntity.getBlockState();
+        state.facing = blockState.getBlock() == ModBlocks.blockNamedGrave ? blockState.getValue(AbstractBlockMinecoloniesDefault.FACING) : null;
+        state.lines = tileEntity.getTextLines().isEmpty() ? java.util.List.of("Unknown Citizen") : java.util.List.copyOf(tileEntity.getTextLines());
+    }
+
+    @Override
+    public void submit(final GraveRenderState state, final PoseStack matrixStack, final net.minecraft.client.renderer.SubmitNodeCollector collector, final net.minecraft.client.renderer.state.level.CameraRenderState camera)
+    {
+        if (state.facing == null)
+        {
+            return;
+        }
         matrixStack.pushPose();
-
-        if(tileEntity != null)
+        switch (state.facing)
         {
-            final BlockState state = tileEntity.getLevel().getBlockState(tileEntity.getBlockPos());
-            if (state.getBlock() == ModBlocks.blockNamedGrave)
+            case NORTH:
+                matrixStack.translate(0.5f, 1.18F, 0.48F); //in front of the center point of the name plate
+                matrixStack.scale(0.006F, -0.006F, 0.006F); //size of the text font
+                matrixStack.mulPose(Axis.YP.rotationDegrees(BASIC_ROTATION * 2));
+                break;
+            case SOUTH:
+                matrixStack.translate(0.5f, 1.18F, 0.54F);
+                matrixStack.scale(0.006F, -0.006F, 0.006F);
+                break;
+            case EAST:
+                matrixStack.translate(0.54f, 1.18F, 0.5F);
+                matrixStack.scale(0.006F, -0.006F, 0.006F);
+                matrixStack.mulPose(Axis.YP.rotationDegrees(BASIC_ROTATION));
+                break;
+            case WEST:
+                matrixStack.translate(0.48f, 1.18F, 0.5F);
+                matrixStack.scale(0.006F, -0.006F, 0.006F);
+                matrixStack.mulPose(Axis.YP.rotationDegrees(BASIC_ROTATION * 3));
+                break;
+            default:
+                break;
+        }
+
+        final Font font = Minecraft.getInstance().font;
+        for (int i = 0; i < state.lines.size(); i++)
+        {
+            String text = state.lines.get(i);
+            if (text.length() > 20)
             {
-                final Direction facing = state.getValue(AbstractBlockMinecoloniesDefault.FACING);
-                switch (facing)
-                {
-                    case NORTH:
-                        matrixStack.translate(0.5f, 1.18F, 0.48F); //in front of the center point of the name plate
-                        matrixStack.scale(0.006F, -0.006F, 0.006F); //size of the text font
-                        matrixStack.mulPose(Axis.YP.rotationDegrees(BASIC_ROTATION * ROTATE_NORTH));
-                        break;
-                    case SOUTH:
-                        matrixStack.translate(0.5f, 1.18F, 0.54F); //in front of the center point of the name plate
-                        matrixStack.scale(0.006F, -0.006F, 0.006F); //size of the text font
-                        //don't rotate at all.
-                        break;
-
-                    case EAST:
-                        matrixStack.translate(0.54f, 1.18F, 0.5F); //in front of the center point of the name plate
-                        matrixStack.scale(0.006F, -0.006F, 0.006F); //size of the text font
-                        matrixStack.mulPose(Axis.YP.rotationDegrees(BASIC_ROTATION * ROTATE_EAST));
-                        break;
-                    case WEST:
-                        matrixStack.translate(0.48f, 1.18F, 0.5F); //in front of the center point of the name plate
-                        matrixStack.scale(0.006F, -0.006F, 0.006F); //size of the text font
-                        matrixStack.mulPose(Axis.YP.rotationDegrees(BASIC_ROTATION * ROTATE_WEST));
-                        break;
-                }
-
-                if (tileEntity.getTextLines().isEmpty())
-                {
-                    renderText(matrixStack, buffer, combinedLight, "Unknown Citizen", 0);
-                }
-                else
-                {
-                    for (int i = 0; i < tileEntity.getTextLines().size(); i++)
-                    {
-                        renderText(matrixStack, buffer, combinedLight, tileEntity.getTextLines().get(i), i);
-                    }
-                }
+                text = text.substring(0, 20);
             }
+            final FormattedCharSequence line = FormattedCharSequence.forward(text, Style.EMPTY);
+            final float x = (float) (-font.width(line) / 2);
+            collector.submitText(matrixStack, x, i * 10f, line, false, Font.DisplayMode.NORMAL, state.lightCoords, 0xdcdcdc00, 0, 0);
         }
-
-        // restore the original transformation matrix + normals matrix
         matrixStack.popPose();
-    }
-
-    private void renderText(final PoseStack matrixStack, final MultiBufferSource buffer, final int combinedLight, String text, final int line)
-    {
-        final int maxSize = 20;
-        if (text.length() > maxSize)
-        {
-            text = text.substring(0, maxSize);
-        }
-
-        final FormattedCharSequence iReorderingProcessor = FormattedCharSequence.forward(text, Style.EMPTY);
-        if (iReorderingProcessor != null)
-        {
-            final Font fontRenderer = Minecraft.getInstance().font;
-
-            float x = (float) (-fontRenderer.width(iReorderingProcessor) / 2); //render width of text divided by 2
-            fontRenderer.drawInBatch(iReorderingProcessor, x, line * 10f,
-              0xdcdcdc00, false, matrixStack.last().pose(), buffer, Font.DisplayMode.NORMAL, 0, combinedLight);
-        }
-    }
-
-    // this should be true for tileentities which render globally (no render bounding box), such as beacons.
-    @Override
-    public boolean shouldRenderOffScreen(TileEntityNamedGrave tileEntityMBE21)
-    {
-        return false;
     }
 }

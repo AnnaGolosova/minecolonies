@@ -35,7 +35,10 @@ sourceSets {
             exclude 'com/minecolonies/core/generation/SimpleLootTableProvider.java'
             exclude 'com/minecolonies/core/event/GatherDataHandler.java'
         }
-        resources { srcDir 'src/datagen/generated/minecolonies' }
+        // TODO(meadowmark 26.1): src/meadowmark/resources holds the language files: en_us.json merged from the 1.21.1
+        // release jar and default/quests/tag.item/manual_en_us (ldtteam builds it with data generators), the other
+        // languages from the 1.21.1 release jar (ldtteam downloads them from Crowdin).
+        resources { srcDir 'src/datagen/generated/minecolonies'; srcDir 'src/meadowmark/resources' }
     }
 }
 
@@ -68,7 +71,7 @@ tasks.named('processResources', ProcessResources) {
                  jei_version: '29.2.0.21', jmapVersion: '26.1', dynamicTreesVersion: '0']
     inputs.properties props
     filesMatching('META-INF/neoforge.mods.toml') { expand props }
-    exclude 'assets/minecolonies/lang/manual_en_us.json', 'assets/minecolonies/lang/default.json', 'assets/minecolonies/lang/quests.json'
+    exclude 'assets/minecolonies/lang/manual_en_us.json', 'assets/minecolonies/lang/default.json', 'assets/minecolonies/lang/quests.json', 'assets/minecolonies/lang/tag.item.json'
 }
 
 tasks.withType(JavaCompile).configureEach {

@@ -28,7 +28,7 @@ public class CitizenModel<T> extends HumanoidModel<CitizenRenderState>
 
     public CitizenModel(final ModelPart part)
     {
-        super(part, net.minecraft.client.renderer.rendertype.RenderTypes::entityCutoutNoCull);
+        super(part, net.minecraft.client.renderer.rendertype.RenderTypes::entityCutout);
     }
 
     @Override
