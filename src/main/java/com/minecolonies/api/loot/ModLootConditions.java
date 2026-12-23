@@ -57,12 +57,10 @@ public final class ModLootConditions
     {
         return MatchTool.toolMatches(
                 ItemPredicate.Builder.item()
-                        .withSubPredicate(
-                                ItemSubPredicates.ENCHANTMENTS,
-                                ItemEnchantmentsPredicate.enchantments(
-                                        List.of(new EnchantmentPredicate(enchantments.getOrThrow(Enchantments.SILK_TOUCH), MinMaxBounds.Ints.atLeast(1)))
-                                )
-                        )
+                        .withComponents(net.minecraft.advancements.criterion.DataComponentMatchers.Builder.components().partial(
+                                net.minecraft.core.component.predicates.DataComponentPredicates.ENCHANTMENTS,
+                                net.minecraft.core.component.predicates.EnchantmentsPredicate.enchantments(
+                                        List.of(new EnchantmentPredicate(enchantments.getOrThrow(Enchantments.SILK_TOUCH), MinMaxBounds.Ints.atLeast(1))))).build())
         );
     }
 

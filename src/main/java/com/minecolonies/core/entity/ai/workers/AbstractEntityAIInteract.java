@@ -226,7 +226,7 @@ public abstract class AbstractEntityAIInteract<J extends AbstractJob<?, J>, B ex
 
         if (tool != ItemStack.EMPTY && damageTool)
         {
-            tool.getItem().inventoryTick(tool, world, worker, worker.getCitizenInventoryHandler().findFirstSlotInInventoryWith(tool.getItem()), true);
+            tool.getItem().inventoryTick(tool, (net.minecraft.server.level.ServerLevel) world, worker, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
         }
         worker.getCitizenExperienceHandler().addExperience(XP_PER_BLOCK);
         this.incrementActionsDone();

@@ -65,10 +65,9 @@ public class ItemColonyFlagBanner extends BannerItem
     @Override
     public void appendHoverText(final ItemStack stack, final Item.TooltipContext ctx, final net.minecraft.world.item.component.TooltipDisplay display, final java.util.function.Consumer<Component> tooltip, final TooltipFlag flagIn)
     {
-        super.appendHoverText(stack, ctx, display, tooltip, flagIn);
-
         // Remove the base, as they have no translations (Mojang were lazy. Or maybe saving space?)
-        if (tooltip.size() > 1) tooltip.remove(1);
+        final int[] line = {0};
+        super.appendHoverText(stack, ctx, display, comp -> { if (line[0]++ != 1) tooltip.accept(comp); }, flagIn);
 
         if (stack.has(DataComponents.BANNER_PATTERNS) && stack.get(DataComponents.BANNER_PATTERNS).layers().isEmpty())
         {

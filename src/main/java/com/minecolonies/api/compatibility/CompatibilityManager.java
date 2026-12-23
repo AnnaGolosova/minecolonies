@@ -752,7 +752,7 @@ public class CompatibilityManager implements ICompatibilityManager
     {
         if (compostRecipes.isEmpty())
         {
-            discoverCompostRecipes(recipeManager.recipeMap().byType(ModRecipeSerializer.CompostRecipeType.get()));
+            discoverCompostRecipes(java.util.List.copyOf(recipeManager.recipeMap().byType(ModRecipeSerializer.CompostRecipeType.get())));
             Log.getLogger().info("Finished discovering compostables " + compostRecipes.size());
         }
     }

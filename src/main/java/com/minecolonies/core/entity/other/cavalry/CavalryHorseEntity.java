@@ -736,7 +736,7 @@ public class CavalryHorseEntity extends Horse implements IManagedAnimal<CavalryH
         // Re-apply Horse-specific visuals
         if (variant != null)
         {
-            cav.setVariant(variant);
+            cav.setComponent(net.minecraft.core.component.DataComponents.HORSE_VARIANT, variant);
         }
 
         // Name & leash

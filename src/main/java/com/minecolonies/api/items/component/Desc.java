@@ -16,7 +16,10 @@ import java.util.function.UnaryOperator;
 public record Desc(MutableComponent desc)
 {
     public static final Desc EMPTY = new Desc(Component.empty());
-    public static final Codec<Desc> CODEC = ComponentSerialization.FLAT_CODEC.xmap(Desc::new, Desc::desc);
+    /** 26.1: ComponentSerialization.FLAT_CODEC (a component as a JSON string) is gone; keep the same string form so saved items still load. */
+    public static final Codec<Desc> CODEC = com.mojang.serialization.Codec.STRING.comapFlatMap(
+        json -> ComponentSerialization.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, com.google.gson.JsonParser.parseString(json)).map(Desc::new),
+        desc -> ComponentSerialization.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE, desc.desc()).getOrThrow().toString());
     public static final StreamCodec<RegistryFriendlyByteBuf, Desc> STREAM_CODEC = ComponentSerialization.STREAM_CODEC.map(Desc::new, Desc::desc);
 
     public Desc(Component comp)

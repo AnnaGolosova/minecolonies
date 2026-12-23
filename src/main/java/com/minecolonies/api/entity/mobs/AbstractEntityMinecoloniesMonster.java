@@ -409,16 +409,7 @@ public abstract class AbstractEntityMinecoloniesMonster extends AbstractFastMine
         return 1;
     }
 
-    /**
-     * Vanilla monster: Despawn in peaceful
-     *
-     * @return
-     */
-    @Override
-    protected boolean shouldDespawnInPeaceful()
-    {
-        return true;
-    }
+    // 26.1: despawning in peaceful comes from EntityType.Builder#notInPeaceful (EntityInitializer).
 
     /**
      * Get the special height of our raider.

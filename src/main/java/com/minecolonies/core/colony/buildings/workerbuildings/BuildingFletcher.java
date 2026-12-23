@@ -83,7 +83,7 @@ public class BuildingFletcher extends AbstractBuilding
             if (isRecipeAllowed.isPresent()) return isRecipeAllowed.get();
 
             final Item output = recipe.getPrimaryOutput().getItem();
-            return output instanceof ArrowItem || (ArmorUtil.isArmor(output) && recipe.getPrimaryOutput().has(DataComponents.DYED_COLOR) && armorItem.getMaterial() == ArmorMaterials.LEATHER);
+            return output instanceof ArrowItem || (ArmorUtil.isArmor(output) && recipe.getPrimaryOutput().has(DataComponents.DYED_COLOR) && recipe.getPrimaryOutput().is(com.minecolonies.api.util.LegacyCompat.DYEABLE));
         }
     }
 

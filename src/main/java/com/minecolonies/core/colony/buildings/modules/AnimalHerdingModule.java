@@ -92,7 +92,7 @@ public class AnimalHerdingModule extends AbstractBuildingModule implements IHasR
      */
     public List<ResourceKey<LootTable>> getLootTables(@NotNull final Animal animal)
     {
-        return Collections.singletonList(animal.getLootTable());
+        return animal.getLootTable().map(Collections::singletonList).orElse(Collections.emptyList());
     }
 
     @Override

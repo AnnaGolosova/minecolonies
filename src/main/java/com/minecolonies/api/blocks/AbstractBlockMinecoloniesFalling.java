@@ -26,4 +26,13 @@ public abstract class AbstractBlockMinecoloniesFalling<B extends AbstractBlockMi
         Registry.register(registry, getRegistryName(), this);
         return (B) this;
     }
+
+    /**
+     * Colour of the falling dust particles (abstract in FallingBlock since 1.21.2).
+     */
+    @Override
+    public int getDustColor(final net.minecraft.world.level.block.state.BlockState state, final net.minecraft.world.level.BlockGetter level, final net.minecraft.core.BlockPos pos)
+    {
+        return -16777216;
+    }
 }

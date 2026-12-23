@@ -192,7 +192,8 @@ public class BlockMinecoloniesRack extends AbstractBlockMinecoloniesRack<BlockMi
 
             boolean isEmpty = hereRack.isEmpty() && neighborRack.isEmpty();
 
-            level.setBlock(neighbourPos,
+            // 26.1: updateShape gets a LevelReader; the server passes a level that can still set blocks.
+            if (level instanceof final net.minecraft.world.level.LevelAccessor accessor) accessor.setBlock(neighbourPos,
               neighbourState.setValue(FACING, BY_NORMAL.get(neighbourPos.subtract(pos).asLong()).getOpposite()).setValue(VARIANT, RackType.NO_RENDER),
               1);
             return state.setValue(VARIANT, isEmpty ? RackType.EMPTY_DOUBLE : RackType.FULL_DOUBLE)

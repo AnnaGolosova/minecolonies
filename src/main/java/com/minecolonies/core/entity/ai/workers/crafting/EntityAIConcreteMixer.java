@@ -90,7 +90,7 @@ public class EntityAIConcreteMixer extends AbstractEntityAICrafting<JobConcreteM
         final Block block = ((BlockItem) stack.getItem()).getBlock();
         if (InventoryUtils.extract(worker.getInventoryCitizen(), stack, 1).getB() >= 1)
         {
-            world.setBlock(posToPlace, block.defaultBlockState().updateShape(Direction.DOWN, block.defaultBlockState(), world, posToPlace, posToPlace), UPDATE_FLAG);
+            world.setBlock(posToPlace, net.minecraft.world.level.block.Block.updateFromNeighbourShapes(block.defaultBlockState(), world, posToPlace), UPDATE_FLAG);
         }
 
         return getState();

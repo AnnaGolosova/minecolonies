@@ -119,11 +119,10 @@ public class BuildingDyer extends AbstractBuilding
 
                 for (final TagKey<Item> dyeTag : dyes)
                 {
-                    final List<ItemStack> dyeItems = BuiltInRegistries.ITEM.getTag(dyeTag).get()
-                            .stream().map(ItemStack::new).toList();
+                    final List<ItemStack> dyeItems = BuiltInRegistries.ITEM.get(dyeTag).map(set -> set.stream().map(ItemStack::new).toList()).orElse(List.of());
                     if (dyeItems.isEmpty()) { continue; }
 
-                    if (dyeItems.get(0).getItem() instanceof final DyeItem dye)
+                    if (dyeItems.get(0).get(net.minecraft.core.component.DataComponents.DYE) instanceof final net.minecraft.world.item.DyeColor dye)
                     {
 
                         final ItemStack result = DyedItemColor.applyDyes(item, List.of(dye));

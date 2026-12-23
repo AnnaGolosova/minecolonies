@@ -118,8 +118,7 @@ public class StandardRequestableTypeRequestResolverAssignmentDataStore implement
             Map<TypeToken<?>, Collection<IToken<?>>> map = NBTUtils.streamCompound(nbt.getListOrEmpty(NbtTagConstants.TAG_LIST))
                                                              .map(CompoundTag -> {
                                                                  final TypeToken<?> elementToken = controller.deserializeTag(provider, CompoundTag.getCompoundOrEmpty(NbtTagConstants.TAG_TOKEN));
-                                                                 final Collection<IToken<?>> elements = NBTUtils.streamCompound(CompoundTag.getList(NbtTagConstants.TAG_LIST,
-                                                                   Tag.TAG_COMPOUND)).map(elementCompound -> (IToken<?>) controller.deserializeTag(provider, elementCompound))
+                                                                 final Collection<IToken<?>> elements = NBTUtils.streamCompound(CompoundTag.getListOrEmpty(NbtTagConstants.TAG_LIST)).map(elementCompound -> (IToken<?>) controller.deserializeTag(provider, elementCompound))
                                                                                                           .collect(Collectors.toList());
 
                                                                  return new Tuple<>(elementToken, elements);

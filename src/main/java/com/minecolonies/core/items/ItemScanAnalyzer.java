@@ -55,7 +55,6 @@ public class ItemScanAnalyzer extends AbstractItemWithPosSelector
       final Item.Properties properties)
     {
         super(properties.durability(0)
-            .setNoRepair()
             .rarity(Rarity.UNCOMMON)
             .component(ModDataComponents.POS_SELECTION, PosSelection.EMPTY));
     }
@@ -82,7 +81,7 @@ public class ItemScanAnalyzer extends AbstractItemWithPosSelector
             return false;
         }
         checkTimeout(player.getMainHandItem(), worldIn);
-        boolean result = super.canAttackBlock(state, worldIn, pos, player);
+        boolean result = super.canDestroyBlock(itemStack, state, worldIn, pos, user);
         openAreaBox(player.getMainHandItem());
         return result;
     }

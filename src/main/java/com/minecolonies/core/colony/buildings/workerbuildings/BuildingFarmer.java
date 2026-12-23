@@ -405,9 +405,9 @@ public class BuildingFarmer extends AbstractBuilding
                 {
                     // regular crop
                     recipes.add(GenericRecipe.builder()
-                            .withInputs(List.of(List.of(crop.getCloneItemStack(world, BlockPos.ZERO, crop.defaultBlockState()))))
+                            .withInputs(List.of(List.of(crop.defaultBlockState().getCloneItemStack(world, BlockPos.ZERO, false))))
                             .withIntermediate(Blocks.FARMLAND)
-                            .withLootTable(crop.getLootTable())
+                            .withLootTable(crop.getLootTable().orElse(null))
                             .withRequiredTool(ModEquipmentTypes.hoe.get())
                             .build());
                 }

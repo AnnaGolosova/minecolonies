@@ -7,7 +7,7 @@ import com.minecolonies.core.util.BackUpHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
@@ -46,17 +46,17 @@ public class FMLEventHandler
     }
 
     @SubscribeEvent
-    public static void onAddReloadListenerEvent(@NotNull final AddReloadListenerEvent event)
+    public static void onAddReloadListenerEvent(@NotNull final AddServerReloadListenersEvent event)
     {
-        event.addListener(new CrafterRecipeListener());
-        event.addListener(new ResearchListener());
-        event.addListener(new CustomVisitorListener());
-        event.addListener(new CitizenNameListener());
-        event.addListener(new QuestJsonListener());
-        event.addListener(new ItemNbtListener());
-        event.addListener(StudyItemListener.INSTANCE);
-        event.addListener(new DiseasesListener());
-        event.addListener(new RecruitmentItemsListener());
+        event.addListener(net.minecraft.resources.Identifier.fromNamespaceAndPath("minecolonies", "crafter_recipe_listener"), new CrafterRecipeListener());
+        event.addListener(net.minecraft.resources.Identifier.fromNamespaceAndPath("minecolonies", "research_listener"), new ResearchListener());
+        event.addListener(net.minecraft.resources.Identifier.fromNamespaceAndPath("minecolonies", "custom_visitor_listener"), new CustomVisitorListener());
+        event.addListener(net.minecraft.resources.Identifier.fromNamespaceAndPath("minecolonies", "citizen_name_listener"), new CitizenNameListener());
+        event.addListener(net.minecraft.resources.Identifier.fromNamespaceAndPath("minecolonies", "quest_json_listener"), new QuestJsonListener());
+        event.addListener(net.minecraft.resources.Identifier.fromNamespaceAndPath("minecolonies", "item_nbt_listener"), new ItemNbtListener());
+        event.addListener(net.minecraft.resources.Identifier.fromNamespaceAndPath("minecolonies", "study_item_listener"), StudyItemListener.INSTANCE);
+        event.addListener(net.minecraft.resources.Identifier.fromNamespaceAndPath("minecolonies", "diseases_listener"), new DiseasesListener());
+        event.addListener(net.minecraft.resources.Identifier.fromNamespaceAndPath("minecolonies", "recruitment_items_listener"), new RecruitmentItemsListener());
     }
 
     @SubscribeEvent

@@ -54,7 +54,7 @@ public class ItemFood extends Item implements IMinecoloniesFoodItem
     @Override
     public Optional<TooltipComponent> getTooltipImage(ItemStack stack)
     {
-        NonNullList<ItemStack> nonnulllist = NonNullList.create();
+        final java.util.List<net.minecraft.world.item.ItemStackTemplate> nonnulllist = new java.util.ArrayList<>();
         int qty = 0;
         for (final ItemStorage ingredient : RestaurantMenuModuleWindow.getRecipeFromStack(new ItemStorage(stack), false, 1))
         {
@@ -63,7 +63,7 @@ public class ItemFood extends Item implements IMinecoloniesFoodItem
             {
                 break;
             }
-            nonnulllist.add(ingredient.getItemStack());
+            nonnulllist.add(net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(ingredient.getItemStack()));
             qty++;
         }
 
