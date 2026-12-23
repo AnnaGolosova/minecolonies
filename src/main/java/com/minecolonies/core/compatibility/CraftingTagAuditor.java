@@ -132,7 +132,7 @@ public class CraftingTagAuditor
         {
             writeItemData(writer, item);
 
-            item.getTags()
+            item.typeHolder().tags()
                     .map(t -> t.location().toString())
                     .sorted()
                     .forEach(t ->
@@ -471,7 +471,7 @@ public class CraftingTagAuditor
             writer.write(',');
             writer.write(Double.toString(FULL_SATURATION / FoodUtils.getFoodValue(item, properties, 0)));
             writer.write(',');
-            writer.write('"' + item.getTags()
+            writer.write('"' + item.typeHolder().tags()
                 .map(t -> t.location().toString())
                 .sorted()
                 .collect(Collectors.joining(",")) + '"');

@@ -315,7 +315,7 @@ public class StackList implements IConcreteDeliverable, INonExhaustiveDeliverabl
         {
             for (final ItemStack tempStack : theStacks)
             {
-                if (!Collections.disjoint(stack.getTags().toList(), tempStack.getTags().toList()))
+                if (!Collections.disjoint(stack.typeHolder().tags().toList(), tempStack.typeHolder().tags().toList()))
                 {
                     return true;
                 }

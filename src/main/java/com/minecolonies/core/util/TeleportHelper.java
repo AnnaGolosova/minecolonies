@@ -151,7 +151,7 @@ public final class TeleportHelper
             }
         }
 
-        final ServerLevel world = player.getServer().getLevel(colony.getDimension());
+        final ServerLevel world = player.level().getServer().getLevel(colony.getDimension());
 
         position = BlockPosUtil.findAround(world,
           position,

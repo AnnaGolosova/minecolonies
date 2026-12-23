@@ -116,7 +116,7 @@ public class FarmField extends AbstractBuildingExtension
     {
         super.deserializeNBT(provider, compound);
         setSeed(ItemStackNbt.parseOptional(provider, compound.getCompoundOrEmpty(TAG_SEED)));
-        radii = compound.getIntArray(TAG_RADIUS).orElseGet(() -> new int[0]).orElseGet(() -> new int[0]).orElseGet(() -> new int[0]);
+        radii = compound.getIntArray(TAG_RADIUS).orElseGet(() -> new int[0]).orElseGet(() -> new int[0]).orElseGet(() -> new int[0]).orElseGet(() -> new int[0]);
         fieldStage = Stage.valueOf(compound.getStringOr(TAG_STAGE, ""));
     }
 
