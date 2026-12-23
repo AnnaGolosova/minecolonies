@@ -1,5 +1,13 @@
 package com.minecolonies.api.colony.savedata;
 
+import org.jetbrains.annotations.Nullable;
+import com.minecolonies.api.util.ValueIOBridge;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.Files;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.world.level.saveddata.SavedDataType;
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
 import com.minecolonies.api.colony.IColony;
@@ -32,16 +40,60 @@ public class ServerColonySaveData extends SavedData implements IServerColonySave
     /**
      * World save data name.
      */
-    public static final String NAME = new Identifier(Constants.MOD_ID, "colony_manager").toDebugFileName();
+    /**
+     * 26.1: saved data is addressed by id and stored as data/minecolonies/colony_manager.dat. 1.21.1 stored it as
+     * data/minecolonies_colony_manager.dat; that file is read once when the new one does not exist yet (see migrate).
+     */
+    public static final Identifier ID = Identifier.fromNamespaceAndPath(Constants.MOD_ID, "colony_manager");
 
     /**
-     * Worldsavedata factory.
+     * File name used by 1.21.1 in the same data folder.
      */
-    public static final SavedData.Factory<ServerColonySaveData> FACTORY = new SavedData.Factory<>(ServerColonySaveData::new, (d,a) -> {
-        final ServerColonySaveData colonyManagerData = new ServerColonySaveData();
-        colonyManagerData.readNBT(a, d);
-        return colonyManagerData;
-    });
+    private static final String LEGACY_FILE = ID.toDebugFileName() + ".dat";
+
+    public static final SavedDataType<ServerColonySaveData> TYPE = new SavedDataType<>(
+      ID,
+      ServerColonySaveData::createOrMigrate,
+      level -> CompoundTag.CODEC.xmap(
+        tag -> {
+            final ServerColonySaveData data = new ServerColonySaveData();
+            data.readNBT(provider(level), tag);
+            return data;
+        },
+        data -> data.writeNBT(provider(level), new CompoundTag())));
+
+    private static HolderLookup.Provider provider(@Nullable final ServerLevel level)
+    {
+        return ValueIOBridge.provider(level);
+    }
+
+    /**
+     * Creates the save data of a level that has no file at the 26.1 location; reads the 1.21.1 file if there is one.
+     */
+    private static ServerColonySaveData createOrMigrate(@Nullable final ServerLevel level)
+    {
+        final ServerColonySaveData data = new ServerColonySaveData();
+        if (level == null)
+        {
+            return data;
+        }
+        final Path legacy = level.getDataStorage().dataFolder.resolve(LEGACY_FILE);
+        if (Files.isRegularFile(legacy))
+        {
+            try
+            {
+                final CompoundTag file = NbtIo.readCompressed(legacy, NbtAccounter.unlimitedHeap());
+                data.readNBT(provider(level), file.getCompoundOrEmpty("data"));
+                data.setDirty();
+                Log.getLogger().info("Migrated MineColonies colony data from {} (1.21.1 layout) in {}", legacy, level.dimension().identifier());
+            }
+            catch (final IOException e)
+            {
+                Log.getLogger().error("Could not read the 1.21.1 MineColonies colony data {}", legacy, e);
+            }
+        }
+        return data;
+    }
 
     /**
      * The list of all colonies.
@@ -59,12 +111,6 @@ public class ServerColonySaveData extends SavedData implements IServerColonySave
 
     }
 
-    @NotNull
-    @Override
-    public CompoundTag save(final @NotNull CompoundTag tag, @NotNull final HolderLookup.Provider provider)
-    {
-        return writeNBT(provider, tag);
-    }
 
     @Override
     public IColony createColony(@NotNull final ServerLevel w, @NotNull final String name, @NotNull final BlockPos pos)
