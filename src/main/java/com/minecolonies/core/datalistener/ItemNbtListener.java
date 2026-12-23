@@ -80,7 +80,14 @@ public class ItemNbtListener extends SimpleJsonResourceReloadListener<JsonElemen
                     final JsonArray jsonArray = jsonObj.getAsJsonArray("checkednbtkeys");
                     for (final JsonElement subElement : jsonArray)
                     {
-                        set.add(BuiltInRegistries.DATA_COMPONENT_TYPE.getValue(Identifier.parse(subElement.getAsString())));
+                        final DataComponentType<?> type = BuiltInRegistries.DATA_COMPONENT_TYPE.getValue(Identifier.parse(subElement.getAsString()));
+                        if (type == null)
+                        {
+                            // An unknown id would be sent to clients as null and fail the login
+                            Log.getLogger().warn("Unknown data component '{}' for item {} in {}", subElement.getAsString(), itemLoc, entry.getKey());
+                            continue;
+                        }
+                        set.add(type);
                     }
 
                     ItemStackUtils.CHECKED_NBT_KEYS.put(BuiltInRegistries.ITEM.getValue(itemLoc), set);

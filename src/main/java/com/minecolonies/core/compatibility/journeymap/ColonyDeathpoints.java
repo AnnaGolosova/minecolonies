@@ -84,7 +84,7 @@ public class ColonyDeathpoints
         final Map<BlockPos, Waypoint> waypoints = overlays
                 .computeIfAbsent(colony.getDimension(), k -> new HashMap<>())
                 .computeIfAbsent(colony.getID(), k -> new HashMap<>());
-        final boolean permitted = colony.getPermissions().hasPermission(Minecraft.getInstance().player, Action.MAP_DEATHS)
+        final boolean permitted = colony.getPermissions().hasPermission(com.minecolonies.core.client.ClientAccess.player(), Action.MAP_DEATHS)
                 && JourneymapOptions.getDeathpoints(jmap.getOptions());
 
         final Iterator<Map.Entry<BlockPos, Waypoint>> iterator = waypoints.entrySet().iterator();

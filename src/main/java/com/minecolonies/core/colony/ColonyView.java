@@ -1055,7 +1055,7 @@ public final class ColonyView implements IColonyView
     @Override
     public Level getWorld()
     {
-        final Level level = Minecraft.getInstance().level;
+        final Level level = com.minecolonies.core.client.ClientAccess.level();
         if (level == null || !level.dimension().equals(world))
         {
             throw new IllegalStateException("Cannot get colony view level");

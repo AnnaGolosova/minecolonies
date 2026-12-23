@@ -66,7 +66,7 @@ public class EventListener
     @SubscribeEvent(priority = EventPriority.LOW)
     public void onClientTick(@NotNull final ClientTickEvent.Pre event)
     {
-        final Level world = Minecraft.getInstance().level;
+        final Level world = com.minecolonies.core.client.ClientAccess.level();
         if (world != null)
         {
             if (viewsUpdated)

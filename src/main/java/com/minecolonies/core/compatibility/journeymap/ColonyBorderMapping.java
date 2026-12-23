@@ -69,7 +69,7 @@ public class ColonyBorderMapping
     public static String getCurrentColony()
     {
         final BlockPos pos = Minecraft.getInstance().player.blockPosition();
-        final IColony colony = IColonyManager.getInstance().getIColony(Minecraft.getInstance().level, pos);
+        final IColony colony = IColonyManager.getInstance().getIColony(com.minecolonies.core.client.ClientAccess.level(), pos);
         return colony != null ? colony.getName() : "";
     }
 
@@ -140,7 +140,7 @@ public class ColonyBorderMapping
                                     final int id,
                                     @NotNull final ChunkPos pos)
     {
-        final Level world = Minecraft.getInstance().level;
+        final Level world = com.minecolonies.core.client.ClientAccess.level();
         if (world == null || !dimension.equals(world.dimension())) return;
 
         final AbstractInt2ObjectMap<ColonyBorderOverlay> dimensionOverlays = overlays.get(dimension);
@@ -180,7 +180,7 @@ public class ColonyBorderMapping
     public static void queueChunks(@NotNull final Journeymap jmap,
                                    @NotNull final ResourceKey<Level> dimension)
     {
-        final Level world = Minecraft.getInstance().level;
+        final Level world = com.minecolonies.core.client.ClientAccess.level();
         if (world == null || !dimension.equals(world.dimension())) return;
 
         if (pendingClaimsDimension != world.dimension())
@@ -365,7 +365,7 @@ public class ColonyBorderMapping
             boolean changed = false;
             if (colony != null)
             {
-                final boolean permitted = colony.getPermissions().hasPermission(Minecraft.getInstance().player, Action.MAP_BORDER);
+                final boolean permitted = colony.getPermissions().hasPermission(com.minecolonies.core.client.ClientAccess.player(), Action.MAP_BORDER);
 
                 //noinspection ConstantConditions
                 changed |= updateInfo(colony.getName(), colony.getTeamColonyColor().getColor(), permitted, showColonyName, mainBorderIsHidden);

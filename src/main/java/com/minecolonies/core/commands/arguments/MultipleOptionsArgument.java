@@ -185,7 +185,7 @@ public abstract class MultipleOptionsArgument<TValue> implements ArgumentType<Mu
             {
                 for (final ArgumentOption<TValue> allowedOption : allowedOptions)
                 {
-                    allowedOption.createSuggestions(Minecraft.getInstance().level, clientSuggestionProvider, builder);
+                    allowedOption.createSuggestions(com.minecolonies.core.client.ClientAccess.level(), clientSuggestionProvider, builder);
                 }
             }
         }

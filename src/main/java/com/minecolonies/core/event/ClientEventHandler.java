@@ -91,7 +91,25 @@ public class ClientEventHandler
     private static final Lazy<Map<String, BuildingEntry>> crafterToBuilding = Lazy.of(ClientEventHandler::buildCrafterToBuildingMap);
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void renderWorldLastEvent(@NotNull final RenderLevelStageEvent event)
+    public static void renderAfterOpaqueFeatures(@NotNull final RenderLevelStageEvent.AfterOpaqueFeatures event)
+    {
+        WorldEventContext.INSTANCE.renderWorldLastEvent(event);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void renderAfterTranslucentBlocks(@NotNull final RenderLevelStageEvent.AfterTranslucentBlocks event)
+    {
+        WorldEventContext.INSTANCE.renderWorldLastEvent(event);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void renderAfterTranslucentFeatures(@NotNull final RenderLevelStageEvent.AfterTranslucentFeatures event)
+    {
+        WorldEventContext.INSTANCE.renderWorldLastEvent(event);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void renderAfterLevel(@NotNull final RenderLevelStageEvent.AfterLevel event)
     {
         WorldEventContext.INSTANCE.renderWorldLastEvent(event);
     }
