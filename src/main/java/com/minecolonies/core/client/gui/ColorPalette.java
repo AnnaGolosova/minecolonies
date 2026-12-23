@@ -80,7 +80,7 @@ public class ColorPalette
         }
 
         @Override
-        public void renderWidget(final GuiGraphicsExtractor stack, int mouseX, int mouseY, float partialTicks)
+        protected void extractContents(final GuiGraphicsExtractor stack, int mouseX, int mouseY, float partialTicks)
         {
             this.active = selected != this.color;
             int color = this.color.getTextColor();
@@ -104,7 +104,7 @@ public class ColorPalette
         }
 
         @Override
-        public void onPress ()
+        public void onPress(final net.minecraft.client.input.InputWithModifiers input)
         {
             selected = this.color;
             onchange.onChange(selected);

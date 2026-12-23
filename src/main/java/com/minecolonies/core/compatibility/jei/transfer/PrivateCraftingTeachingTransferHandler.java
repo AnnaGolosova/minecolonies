@@ -53,7 +53,7 @@ public class PrivateCraftingTeachingTransferHandler implements IRecipeTransferHa
 
     @NotNull
     @Override
-    public RecipeType<RecipeHolder<CraftingRecipe>> getRecipeType()
+    public mezz.jei.api.recipe.types.IRecipeType<RecipeHolder<CraftingRecipe>> getRecipeType()
     {
         return RecipeTypes.CRAFTING;
     }

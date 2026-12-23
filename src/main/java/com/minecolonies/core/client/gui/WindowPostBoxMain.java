@@ -24,7 +24,6 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.ItemStack;
 import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.NotNull;
@@ -254,7 +253,7 @@ public class WindowPostBoxMain extends AbstractWindowSkeleton
             stack -> filter.isEmpty() || stack.getItem().getDescriptionId().toLowerCase(Locale.US).contains(filter.toLowerCase(Locale.US)) || stack.getHoverName()
                 .getString()
                 .toLowerCase(Locale.US)
-                .contains(filter.toLowerCase(Locale.US)) || (stack.getItem() instanceof EnchantedBookItem && stack.getTagEnchantments()
+                .contains(filter.toLowerCase(Locale.US)) || (stack.is(net.minecraft.world.item.Items.ENCHANTED_BOOK) && stack.getOrDefault(net.minecraft.core.component.DataComponents.STORED_ENCHANTMENTS, net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY)
                 .entrySet()
                 .stream()
                 .anyMatch(f -> f.getKey().getRegisteredName().contains(filter.toLowerCase(Locale.US))));

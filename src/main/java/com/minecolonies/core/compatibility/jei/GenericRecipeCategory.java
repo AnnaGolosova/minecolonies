@@ -296,7 +296,7 @@ public class GenericRecipeCategory extends JobBasedRecipeCategory<IGenericRecipe
         {
             try
             {
-                final Entity entity = entityCache.get(entityType, () -> entityType.create(Minecraft.getInstance().level), net.minecraft.world.entity.EntitySpawnReason.LOAD);
+                final Entity entity = entityCache.get(entityType, () -> entityType.create(Minecraft.getInstance().level, net.minecraft.world.entity.EntitySpawnReason.LOAD));
 
                 final float scale = ANIMAL_H / 2.4f;
                 final int animal_cx = ANIMAL_X + (ANIMAL_W / 2);
@@ -306,9 +306,12 @@ public class GenericRecipeCategory extends JobBasedRecipeCategory<IGenericRecipe
                 final float yaw = animalTimer.getValue();
                 final float headYaw = (float) Math.atan((animal_cx - mouseX) / 40.0F) * 40.0F + yaw;
                 final float pitch = (float) Math.atan((animal_cy - offsetY - mouseY) / 40.0F) * 20.0F;
-                Lighting.setupForFlatItems();
-                UiRenderMacros.drawEntity(stack.pose(), animal_cx, animal_by - offsetY, scale, headYaw, yaw, pitch, entity);
-                Lighting.setupFor3DItems();
+                if (entity instanceof final net.minecraft.world.entity.LivingEntity living)
+                {
+                    // 26.1: drawn with the vanilla inventory entity preview (the slow turn of the animal is gone).
+                    net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventoryFollowsAngle(stack, ANIMAL_X, ANIMAL_Y, ANIMAL_X + ANIMAL_W, ANIMAL_Y + ANIMAL_H,
+                      (int) scale, 0.0625F, (float) Math.atan((animal_cx - mouseX) / 40.0F), (float) Math.atan((animal_cy - offsetY - mouseY) / 40.0F), living);
+                }
             }
             catch (final Throwable e)
             {

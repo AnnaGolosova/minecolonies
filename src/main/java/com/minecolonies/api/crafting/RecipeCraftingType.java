@@ -40,11 +40,11 @@ public class RecipeCraftingType<C extends RecipeInput, T extends Recipe<C>> exte
 
     @Override
     @NotNull
-    public List<IGenericRecipe> findRecipes(@NotNull RecipeManager recipeManager,
+    public List<IGenericRecipe> findRecipes(@NotNull net.minecraft.world.item.crafting.RecipeMap recipeManager,
                                             @NotNull final Level world)
     {
         final List<IGenericRecipe> recipes = new ArrayList<>();
-        for (final RecipeHolder<T> recipe : recipeManager.recipeMap().byType(recipeType))
+        for (final RecipeHolder<T> recipe : recipeManager.byType(recipeType))
         {
             if (predicate != null && !predicate.test(recipe)) continue;
 

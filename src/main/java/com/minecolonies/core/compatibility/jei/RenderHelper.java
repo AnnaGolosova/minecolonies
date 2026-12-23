@@ -31,31 +31,13 @@ public class RenderHelper
      */
     public static void renderBlock(final GuiGraphicsExtractor ctx, final BlockState block, final float x, final float y, final float z, final float pitch, final float yaw, final float scale)
     {
-        final Minecraft mc = Minecraft.getInstance();
-        final PoseStack matrixStack = ctx.pose();
-
-        matrixStack.pushPose();
-        matrixStack.translate(x, y, z);
-        matrixStack.scale(-scale, -scale, -scale);
-        matrixStack.translate(-0.5F, -0.5F, 0);
-
-        matrixStack.mulPose(Axis.XP.rotationDegrees(pitch));
-
-        matrixStack.translate(0.5F, 0, -0.5F);
-        matrixStack.mulPose(Axis.YP.rotationDegrees(yaw));
-        matrixStack.translate(-0.5F, 0, 0.5F);
-
-        matrixStack.pushPose();
-        matrixStack.translate(0, 0, -1);
-
-        RenderSystem.setShader(GameRenderer::getPositionTexShader);
-        RenderSystem.setShaderTexture(0, InventoryMenu.BLOCK_ATLAS);
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-
-        mc.getBlockRenderer().renderSingleBlock(block, matrixStack, ctx.bufferSource(), 0x00F000F0, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, RenderType.solid());
-        ctx.flush();
-        matrixStack.popPose();
-
-        matrixStack.popPose();
+        // 26.1: GUI drawing is 2D; the block is drawn as its item icon (pitch, yaw and z are no longer used).
+        final net.minecraft.world.item.ItemStack stack = new net.minecraft.world.item.ItemStack(block.getBlock());
+        final float size = scale / 16F;
+        ctx.pose().pushMatrix();
+        ctx.pose().translate(x - 8 * size, y - 16 * size);
+        ctx.pose().scale(size, size);
+        ctx.item(stack, 0, 0);
+        ctx.pose().popMatrix();
     }
 }

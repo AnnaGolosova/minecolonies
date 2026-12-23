@@ -35,11 +35,11 @@ public class ArchitectsCutterCraftingType extends RecipeCraftingType<ArchitectsC
     }
 
     @Override
-    public @NotNull List<IGenericRecipe> findRecipes(@NotNull RecipeManager recipeManager, @Nullable Level world)
+    public @NotNull List<IGenericRecipe> findRecipes(@NotNull net.minecraft.world.item.crafting.RecipeMap recipeManager, @Nullable Level world)
     {
         final Random rnd = new Random();
         final List<IGenericRecipe> recipes = new ArrayList<>();
-        for (final RecipeHolder<ArchitectsCutterRecipe> holder : recipeManager.recipeMap().byType(ModRecipeTypes.ARCHITECTS_CUTTER.get()))
+        for (final RecipeHolder<ArchitectsCutterRecipe> holder : recipeManager.byType(ModRecipeTypes.ARCHITECTS_CUTTER.get()))
         {
             final ArchitectsCutterRecipe recipe = holder.value();
             // cutter recipes don't implement getIngredients(), so we have to work around it

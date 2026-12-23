@@ -93,7 +93,8 @@ public class DataPackSyncEventHandler
         public static void onDataPackSync(final OnDatapackSyncEvent event)
         {
             // 26.1: clients only receive the recipe types that are asked for; the furnace recipe list needs smelting.
-            event.sendRecipes(net.minecraft.world.item.crafting.RecipeType.SMELTING);
+            event.sendRecipes(net.minecraft.world.item.crafting.RecipeType.SMELTING, net.minecraft.world.item.crafting.RecipeType.CRAFTING,
+              com.ldtteam.domumornamentum.recipe.ModRecipeTypes.ARCHITECTS_CUTTER.get());
             final CustomRecipeManager recipeManager = CustomRecipeManager.getInstance();
             final MinecraftServer server = event.getPlayerList().getServer();
             final GameProfile owner = server.getSingleplayerProfile();
@@ -178,6 +179,7 @@ public class DataPackSyncEventHandler
         public static void onRecipesLoaded(@NotNull final RecipesReceivedEvent event)
         {
             IColonyManager.getInstance().getCompatibilityManager().getFurnaceRecipes().loadRecipes(event.getRecipeMap(), Minecraft.getInstance().level);
+            com.minecolonies.core.client.ClientRecipes.set(event.getRecipeMap());
         }
     }
 }

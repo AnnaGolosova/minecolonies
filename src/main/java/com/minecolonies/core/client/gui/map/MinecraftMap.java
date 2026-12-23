@@ -40,6 +40,8 @@ public class MinecraftMap extends Pane
      * Set the fitting map data.
      * @param mapData the mapData to set.
      */
+    private final net.minecraft.client.renderer.state.MapRenderState mapRenderState = new net.minecraft.client.renderer.state.MapRenderState();
+
     public void setMapData(final MapId mapId, final MapItemSavedData mapData)
     {
         this.mapId = mapId;
@@ -57,15 +59,13 @@ public class MinecraftMap extends Pane
     {
         if (mapData != null)
         {
-            ms.pose().pushPose();
-            ms.pose().translate(x, y, 0.01f);
-            ms.pose().scale(getWidth() / MAP_SIZE, getHeight() / MAP_SIZE, 1);
-
-            // if fifth bool == false => enable all map decos
-            Minecraft.getInstance().gameRenderer.getMapRenderer().render(ms.pose(), ms.bufferSource(), mapId, mapData, true, 15728880);
-
-            ms.flush();
-            ms.pose().popPose();
+            // 26.1: the map is drawn from a MapRenderState (as in the vanilla CartographyTableScreen).
+            ms.pose().pushMatrix();
+            ms.pose().translate(x, y);
+            ms.pose().scale((float) getWidth() / MAP_SIZE, (float) getHeight() / MAP_SIZE);
+            Minecraft.getInstance().getMapRenderer().extractRenderState(mapId, mapData, mapRenderState);
+            ms.map(mapRenderState);
+            ms.pose().popMatrix();
         }
     }
 }

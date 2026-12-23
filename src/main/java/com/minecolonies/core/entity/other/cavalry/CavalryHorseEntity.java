@@ -848,7 +848,7 @@ public class CavalryHorseEntity extends Horse implements IManagedAnimal<CavalryH
      * @return true if the damage was applied, false otherwise
      */
     @Override
-    public boolean hurtServer(final ServerLevel level, final DamageSource damageSource, final float damageAmount)
+    public boolean hurtServer(final ServerLevel level, final DamageSource damageSource, float damageAmount)
     {
        
         if (level().isClientSide())

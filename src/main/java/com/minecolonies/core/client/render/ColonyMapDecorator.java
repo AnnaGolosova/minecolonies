@@ -49,7 +49,6 @@ public class ColonyMapDecorator implements IItemDecorator
                     {
                         final org.joml.Matrix3x2fStack ps = graphics.pose();
                         ps.pushMatrix();
-                        ps.translate(0, 0, 500);
                         graphics.centeredText(font,
                             Component.literal(count + ""),
                             xOffset + 15,

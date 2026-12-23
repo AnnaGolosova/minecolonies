@@ -43,7 +43,7 @@ public class PrivateSmeltingTeachingTransferHandler implements IRecipeTransferHa
 
     @NotNull
     @Override
-    public RecipeType<RecipeHolder<SmeltingRecipe>> getRecipeType()
+    public mezz.jei.api.recipe.types.IRecipeType<RecipeHolder<SmeltingRecipe>> getRecipeType()
     {
         return RecipeTypes.SMELTING;
     }

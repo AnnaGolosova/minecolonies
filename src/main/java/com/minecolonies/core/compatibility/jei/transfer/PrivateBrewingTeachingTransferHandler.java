@@ -50,7 +50,7 @@ public class PrivateBrewingTeachingTransferHandler implements IRecipeTransferHan
 
     @NotNull
     @Override
-    public RecipeType<IJeiBrewingRecipe> getRecipeType()
+    public mezz.jei.api.recipe.types.IRecipeType<IJeiBrewingRecipe> getRecipeType()
     {
         return RecipeTypes.BREWING;
     }

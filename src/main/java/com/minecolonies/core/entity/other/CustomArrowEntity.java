@@ -75,6 +75,14 @@ public class CustomArrowEntity extends Arrow
     /** Copy of the private vanilla base damage, which has no getter since 1.21.2. */
     private double trackedBaseDamage = 2.0D;
 
+    /**
+     * @return the base damage (AbstractArrow#getBaseDamage before 1.21.2).
+     */
+    public double getTrackedBaseDamage()
+    {
+        return trackedBaseDamage;
+    }
+
     @Override
     public void setBaseDamage(final double baseDamage)
     {

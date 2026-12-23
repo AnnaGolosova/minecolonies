@@ -148,7 +148,12 @@ public class ExpeditionLogModuleWindow extends AbstractModuleWindow<ExpeditionLo
                 child = new EntityIcon();
                 mobsView.addChild(child);
             }
-            child.setEntity(mobs.get(i).getA());
+            // 26.1: BlockUI draws entity icons from render states; make a client-side entity of the type to fill one.
+            final net.minecraft.world.entity.Entity mob = mobs.get(i).getA().create(net.minecraft.client.Minecraft.getInstance().level, net.minecraft.world.entity.EntitySpawnReason.LOAD);
+            if (mob != null)
+            {
+                child.setEntityState(new EntityIcon.DynamicState<>(mob, null));
+            }
             child.setCount(mobs.get(i).getB());
             child.setSize(MOB_SIZE, MOB_SIZE);
             child.setPosition(MOB_SIZE * i + marginLeft, marginTop);

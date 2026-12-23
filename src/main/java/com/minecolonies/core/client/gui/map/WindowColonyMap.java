@@ -333,14 +333,14 @@ public class WindowColonyMap extends AbstractWindowSkeleton
                     Image playerImage = findPaneOfTypeByID(player.getStringUUID(), Image.class);
                     if (playerImage == null)
                     {
-                        final Identifier resourceLocation = Minecraft.getInstance().getSkinManager().getInsecureSkin(player.getGameProfile()).texture();
+                        final Identifier resourceLocation = Minecraft.getInstance().getSkinManager().createLookup(player.getGameProfile(), false).get().body().texturePath();
                         if (resourceLocation == null)
                         {
                             continue;
                         }
 
 
-                        OutOfJarResourceLocation.ofMinecraftSkin(Minecraft.getInstance(), player.getGameProfile(), PlayerSkin::texture)
+                        OutOfJarResourceLocation.ofMinecraftSkin(Minecraft.getInstance(), player.getGameProfile(), net.minecraft.world.entity.player.PlayerSkin::body)
                             .thenAccept(resLoc ->
                             {
                                 if (resLoc != null)

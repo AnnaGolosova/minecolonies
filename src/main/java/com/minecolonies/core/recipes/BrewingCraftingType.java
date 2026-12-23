@@ -28,7 +28,7 @@ public class BrewingCraftingType extends CraftingType
 
     @Override
     @NotNull
-    public List<IGenericRecipe> findRecipes(@NotNull RecipeManager recipeManager, @Nullable Level world)
+    public List<IGenericRecipe> findRecipes(@NotNull net.minecraft.world.item.crafting.RecipeMap recipeManager, @Nullable Level world)
     {
         final List<IGenericRecipe> recipes = new ArrayList<>();
         final ICompatibilityManager compatibilityManager = MinecoloniesAPIProxy.getInstance().getColonyManager().getCompatibilityManager();

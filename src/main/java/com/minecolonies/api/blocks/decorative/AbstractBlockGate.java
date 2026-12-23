@@ -194,7 +194,7 @@ public abstract class AbstractBlockGate extends DoorBlock implements LiquidBlock
     {
         if (stateIn.hasProperty(BlockStateProperties.WATERLOGGED))
         {
-            stateIn = stateIn.setValue(BlockStateProperties.WATERLOGGED, false);
+            return stateIn.setValue(BlockStateProperties.WATERLOGGED, false);
         }
         return stateIn;
     }

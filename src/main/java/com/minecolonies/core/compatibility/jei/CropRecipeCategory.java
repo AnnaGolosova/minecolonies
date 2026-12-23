@@ -76,9 +76,15 @@ public class CropRecipeCategory implements IRecipeCategory<CropRecipeCategory.Cr
 
     @NotNull
     @Override
-    public IDrawable getBackground()
+    public int getWidth()
     {
-        return this.background;
+        return this.background.getWidth();
+    }
+
+    @Override
+    public int getHeight()
+    {
+        return this.background.getHeight();
     }
 
     @NotNull
@@ -101,7 +107,7 @@ public class CropRecipeCategory implements IRecipeCategory<CropRecipeCategory.Cr
                           @NotNull final IFocusGroup focuses)
     {
         final EquipmentTypeEntry requiredTool = ModEquipmentTypes.hoe.get();
-        builder.addSlot(RecipeIngredientRole.CATALYST, WIDTH - 18, 0)
+        builder.addSlot(RecipeIngredientRole.CRAFTING_STATION, WIDTH - 18, 0)
                 .setSlotName("tool")
                 .setBackground(this.chanceSlot, -1, -1)
                 .addItemStacks(MinecoloniesAPIProxy.getInstance().getColonyManager().getCompatibilityManager().getListOfAllItems().stream()
@@ -112,7 +118,7 @@ public class CropRecipeCategory implements IRecipeCategory<CropRecipeCategory.Cr
         builder.addSlot(RecipeIngredientRole.INPUT, 0, 0)
                 .setSlotName("block")
                 .setBackground(this.slot, -1, -1)
-                .addItemStack(recipe.source().getCloneItemStack(Minecraft.getInstance().level, BlockPos.ZERO, recipe.source().defaultBlockState()));
+                .addItemStack(recipe.source().defaultBlockState().getCloneItemStack(Minecraft.getInstance().level, BlockPos.ZERO, false));
 
         final List<LootTableAnalyzer.LootDrop> drops = CustomRecipeManager.getInstance().getLootDrops(recipe.source().getLootTable().orElse(com.minecolonies.api.util.LootTableKeys.EMPTY));
         final int initialColumns = (WIDTH - 36) / this.slot.getWidth();

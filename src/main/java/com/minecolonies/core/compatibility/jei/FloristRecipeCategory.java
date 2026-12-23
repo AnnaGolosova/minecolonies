@@ -57,7 +57,7 @@ public class FloristRecipeCategory extends JobBasedRecipeCategory<FloristRecipeC
                           @NotNull final FloristRecipeCategory.FloristRecipe recipe,
                           @NotNull final IFocusGroup focuses)
     {
-        builder.addSlot(RecipeIngredientRole.CATALYST, WIDTH - 18, CITIZEN_Y - 20)
+        builder.addSlot(RecipeIngredientRole.CRAFTING_STATION, WIDTH - 18, CITIZEN_Y - 20)
                 .setSlotName("compost")
                 .setBackground(this.slot, -1, -1)
                 .addItemStack(new ItemStack(ModItems.compost));

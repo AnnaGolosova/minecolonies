@@ -290,7 +290,7 @@ public class RangeCombatAI extends AttackMoveAI<EntityCitizen>
                             if (isMarksman())
                             {
                                 // Calculate true damage from reduced arrow damage.
-                                entityRayTraceResult.getEntity().hurtOrSimulate(user.level().damageSources().source(DamageSourceKeys.PIERCE, user), (float) damage * (float) marksManTrueDamageShare() * 10);
+                                entityRayTraceResult.getEntity().hurtOrSimulate(user.level().damageSources().source(DamageSourceKeys.PIERCE, user), (float) customArrowEntity.getTrackedBaseDamage() * (float) marksManTrueDamageShare() * 10);
                             }
 
                             return true;

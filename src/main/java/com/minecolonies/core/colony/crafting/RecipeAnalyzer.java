@@ -35,7 +35,7 @@ public final class RecipeAnalyzer
      * @param world the world, if available (some recipes need it)
      * @return the recipe map
      */
-    public static Map<CraftingType, List<IGenericRecipe>> buildVanillaRecipesMap(@NotNull final RecipeManager recipeManager,
+    public static Map<CraftingType, List<IGenericRecipe>> buildVanillaRecipesMap(@NotNull final net.minecraft.world.item.crafting.RecipeMap recipeManager,
                                                                                  @NotNull final Level world)
     {
         final ImmutableMap.Builder<CraftingType, List<IGenericRecipe>> builder = ImmutableMap.builder();

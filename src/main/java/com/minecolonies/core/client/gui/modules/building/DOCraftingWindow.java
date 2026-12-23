@@ -163,7 +163,7 @@ public class DOCraftingWindow extends AbstractModuleWindow<DOCraftingModuleView>
 
     private void addRecipe()
     {
-        final List<RecipeHolder<ArchitectsCutterRecipe>> list = Minecraft.getInstance().level.getRecipeManager().getRecipesFor(ModRecipeTypes.ARCHITECTS_CUTTER.get(), new ArchitectsCutterRecipeInput(inputInventory), Minecraft.getInstance().level);
+        final List<RecipeHolder<ArchitectsCutterRecipe>> list = com.minecolonies.core.client.ClientRecipes.get().getRecipesFor(ModRecipeTypes.ARCHITECTS_CUTTER.get(), new ArchitectsCutterRecipeInput(inputInventory), Minecraft.getInstance().level).toList();
         final Map<Integer, List<Integer>> map = new HashMap<>();
 
         if (inputInventory.isEmpty() || list.isEmpty())
@@ -173,7 +173,7 @@ public class DOCraftingWindow extends AbstractModuleWindow<DOCraftingModuleView>
 
         for (final RecipeHolder<ArchitectsCutterRecipe> recipe : list)
         {
-            final ItemStack result = recipe.value().assemble(new ArchitectsCutterRecipeInput(inputInventory), Minecraft.getInstance().level.registryAccess()).copy();
+            final ItemStack result = recipe.value().assemble(new ArchitectsCutterRecipeInput(inputInventory)).copy();
             final IMateriallyTexturedBlock doBlock = DomumOrnamentumUtils.getBlock(result);
             if (doBlock != null)
             {
@@ -204,12 +204,12 @@ public class DOCraftingWindow extends AbstractModuleWindow<DOCraftingModuleView>
         final List<ItemStack> additionalOutput = new ArrayList<>();
         for (int i = 1; i < inputIndizes.size(); i++)
         {
-            additionalOutput.add(list.get(inputIndizes.get(i)).value().assemble(new ArchitectsCutterRecipeInput(inputInventory), Minecraft.getInstance().level.registryAccess()).copy());
+            additionalOutput.add(list.get(inputIndizes.get(i)).value().assemble(new ArchitectsCutterRecipeInput(inputInventory)).copy());
         }
 
         final IRecipeStorage storage = RecipeStorage.builder()
                 .withInputs(input)
-                .withPrimaryOutput(list.get(inputIndizes.get(0)).value().assemble(new ArchitectsCutterRecipeInput(inputInventory), Minecraft.getInstance().level.registryAccess()).copy())
+                .withPrimaryOutput(list.get(inputIndizes.get(0)).value().assemble(new ArchitectsCutterRecipeInput(inputInventory)).copy())
                 .withAlternateOutputs(additionalOutput)
                 .withGridSize(3)
                 .withRecipeType(com.minecolonies.api.crafting.ModRecipeTypes.MULTI_OUTPUT_ID)
@@ -233,7 +233,7 @@ public class DOCraftingWindow extends AbstractModuleWindow<DOCraftingModuleView>
         resourceList.enable();
         resourceList.show();
 
-        final List<RecipeHolder<ArchitectsCutterRecipe>> list = Minecraft.getInstance().level.getRecipeManager().getRecipesFor(ModRecipeTypes.ARCHITECTS_CUTTER.get(), new ArchitectsCutterRecipeInput(inputInventory), Minecraft.getInstance().level);
+        final List<RecipeHolder<ArchitectsCutterRecipe>> list = com.minecolonies.core.client.ClientRecipes.get().getRecipesFor(ModRecipeTypes.ARCHITECTS_CUTTER.get(), new ArchitectsCutterRecipeInput(inputInventory), Minecraft.getInstance().level).toList();
         int inputCount = 0;
         for (int i = 0; i < inputInventory.getContainerSize(); i++)
         {
@@ -246,7 +246,7 @@ public class DOCraftingWindow extends AbstractModuleWindow<DOCraftingModuleView>
         final List<ArchitectsCutterRecipe> filteredList = new ArrayList<>();
         for (final RecipeHolder<ArchitectsCutterRecipe> recipe : list)
         {
-            final ItemStack result = recipe.value().assemble(new ArchitectsCutterRecipeInput(inputInventory), Minecraft.getInstance().level.registryAccess()).copy();
+            final ItemStack result = recipe.value().assemble(new ArchitectsCutterRecipeInput(inputInventory)).copy();
             final IMateriallyTexturedBlock doBlock = DomumOrnamentumUtils.getBlock(result);
             if (doBlock != null && doBlock.getComponents().size() == inputCount)
             {
@@ -275,7 +275,7 @@ public class DOCraftingWindow extends AbstractModuleWindow<DOCraftingModuleView>
             @Override
             public void updateElement(final int index, @NotNull final Pane rowPane)
             {
-                final ItemStack resource = filteredList.get(index).assemble(new ArchitectsCutterRecipeInput(inputInventory), Minecraft.getInstance().level.registryAccess()).copy();
+                final ItemStack resource = filteredList.get(index).assemble(new ArchitectsCutterRecipeInput(inputInventory)).copy();
 
                 rowPane.findPaneOfTypeByID(RESOURCE_NAME, Text.class).setText(resource.getHoverName());
                 rowPane.findPaneOfTypeByID(QUANTITY_LABEL, Text.class).setText(Component.literal(String.valueOf(resource.getCount())));

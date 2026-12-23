@@ -24,12 +24,12 @@ public abstract class CraftingType
 
     /**
      * Find all teachable recipes supported by this particular crafting type
-     * @param recipeManager the vanilla recipe manager
+     * @param recipeManager the vanilla recipes (26.1: a RecipeMap; on the client only the synced types)
      * @param world the world (if available)
      * @return the list of teachable recipes
      */
     @NotNull
-    public abstract List<IGenericRecipe> findRecipes(@NotNull final RecipeManager recipeManager,
+    public abstract List<IGenericRecipe> findRecipes(@NotNull final net.minecraft.world.item.crafting.RecipeMap recipeManager,
                                                      @Nullable final Level world);
 
     @Override
