@@ -31,14 +31,16 @@ public class PlantIngredient implements ICustomIngredient
 
     public static final MapCodec<PlantIngredient> CODEC = MapCodec.unit(INSTANCE);
 
-    private final List<ItemStack> items;
+    // 26.1: holders instead of ItemStacks, because recipes are read before item components are bound.
+    private final List<net.minecraft.core.Holder<net.minecraft.world.item.Item>> items;
 
     private PlantIngredient()
     {
         items = BuiltInRegistries.ITEM.stream()
                 .filter(item -> item instanceof final BlockItem block &&
                         (block.getBlock() instanceof CropBlock || block.getBlock() instanceof StemBlock))
-                .map(ItemStack::new)
+                .map(net.minecraft.world.item.Item::builtInRegistryHolder)
+                .map(h -> (net.minecraft.core.Holder<net.minecraft.world.item.Item>) h)
                 .toList();
     }
 
@@ -56,20 +58,20 @@ public class PlantIngredient implements ICustomIngredient
             return false;
         }
 
-        return getItems().anyMatch(s -> stack.is(s.getItem()));
+        return items.stream().anyMatch(stack::is);
     }
 
     @NotNull
     @Override
     public java.util.stream.Stream<net.minecraft.core.Holder<net.minecraft.world.item.Item>> items()
     {
-        return getItems().map(ItemStack::typeHolder);
+        return items.stream();
     }
 
     @NotNull
     public Stream<ItemStack> getItems()
     {
-        return items.stream();
+        return items.stream().map(ItemStack::new);
     }
 
     @Override

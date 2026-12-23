@@ -104,7 +104,9 @@ public record FoodIngredient(@NotNull Optional<Integer> minHealing,
     @Override
     public boolean isSimple()
     {
-        return true;
+        // 26.1: food values are item components; not simple, so the item list is only built on demand (after the
+        // components are bound) and not while recipes are read.
+        return false;
     }
 
     @NotNull

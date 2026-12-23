@@ -1,11 +1,14 @@
 {
   "type": "minecolonies:composting",
-  "input": [
-    {
-      "type": "minecolonies:food",
-      "min-saturation": 1.0
-    },
-    "#minecolonies:compostables_rich"
-  ],
+  "input": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      {
+        "min-saturation": 1.0,
+        "neoforge:ingredient_type": "minecolonies:food"
+      },
+      "#minecolonies:compostables_rich"
+    ]
+  },
   "strength": 8
 }

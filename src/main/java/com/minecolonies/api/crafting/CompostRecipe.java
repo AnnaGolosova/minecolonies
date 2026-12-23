@@ -40,14 +40,14 @@ public class CompostRecipe implements Recipe<SingleRecipeInput>
     private static final int COMPOST_RESULT = 6;
 
     private final Ingredient input;
-    private final ItemStack output;
+    // 26.1: recipes are read before item components are bound, so the output stack is made on first use.
+    private ItemStack output;
     private final int strength;
 
     public CompostRecipe(@NotNull final Ingredient ingredient, final int strength)
     {
         this.input = ingredient;
         this.strength = strength;
-        this.output = new ItemStack(ModItems.compost, COMPOST_RESULT);
     }
 
     @NotNull
@@ -88,14 +88,14 @@ public class CompostRecipe implements Recipe<SingleRecipeInput>
     @Override
     public ItemStack assemble(@NotNull final SingleRecipeInput input)
     {
-        return this.output.copy();
+        return output().copy();
     }
 
 
     @NotNull
     public ItemStack getResultItem(@Nullable final HolderLookup.Provider provider)
     {
-        return this.output;
+        return output();
     }
 
     @NotNull
@@ -160,4 +160,13 @@ public class CompostRecipe implements Recipe<SingleRecipeInput>
     }
 
     public static final RecipeSerializer<CompostRecipe> SERIALIZER = new RecipeSerializer<>(CODEC, STREAM_CODEC);
+
+    private ItemStack output()
+    {
+        if (output == null)
+        {
+            output = new ItemStack(ModItems.compost, COMPOST_RESULT);
+        }
+        return output;
+    }
 }
