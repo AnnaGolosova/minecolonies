@@ -2,7 +2,7 @@ package com.minecolonies.core.client.gui.containers;
 
 import com.minecolonies.api.inventory.container.ContainerBuildingInventory;
 import com.minecolonies.api.util.constant.Constants;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.resources.Identifier;
@@ -48,33 +48,27 @@ public class WindowBuildingInventory extends AbstractContainerScreen<ContainerBu
         this.imageHeight = 114 + this.inventoryRows * 18;
     }
 
-    @Override
-    public void render(@NotNull GuiGraphics matrixStack, int x, int y, float z)
-    {
-        super.render(matrixStack, x, y, z);
-        this.renderTooltip(matrixStack, x, y);
-    }
 
     /**
      * Draw the foreground layer for the GuiContainer (everything in front of the items)
      */
     @Override
-    protected void renderLabels(@NotNull final GuiGraphics stack, int mouseX, int mouseY)
+    protected void extractLabels(@NotNull final GuiGraphicsExtractor stack, int mouseX, int mouseY)
     {
-        stack.drawString(this.font, this.title.getString(), 8, 6, 4210752, false);
-        stack.drawString(this.font, this.playerInventoryTitle.getString(), 8, (this.imageHeight - 96 + 2), 4210752, false);
+        stack.text(this.font, this.title.getString(), 8, 6, 0xff404040, false);
+        stack.text(this.font, this.playerInventoryTitle.getString(), 8, (this.imageHeight - 96 + 2), 0xff404040, false);
     }
 
     /**
      * Draws the background layer of this container (behind the items).
      */
     @Override
-    protected void renderBg(@NotNull GuiGraphics stack, float partialTicks, int mouseX, int mouseY)
+    public void extractBackground(@NotNull GuiGraphicsExtractor stack, final int mouseX, final int mouseY, final float partialTicks)
     {
+        super.extractBackground(stack, mouseX, mouseY, partialTicks);
         int i = (this.width - this.imageWidth) / 2;
         int j = (this.height - this.imageHeight) / 2;
-        stack.blit(TEXT, i, j, 0, 0, this.imageWidth, this.inventoryRows * SLOT_OFFSET + SLOT_OFFSET - 1, TEXTURE_SIZE, TEXTURE_SIZE);
-        stack.blit(TEXT, i, j + this.inventoryRows * SLOT_OFFSET + SLOT_OFFSET - 1, 0,
-          TEXTURE_OFFSET, this.imageWidth, TEXTURE_HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE);
+        stack.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, TEXT, i, j, (float) (0), (float) (0), this.imageWidth, this.inventoryRows * SLOT_OFFSET + SLOT_OFFSET - 1, TEXTURE_SIZE, TEXTURE_SIZE);
+        stack.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, TEXT, i, j + this.inventoryRows * SLOT_OFFSET + SLOT_OFFSET - 1, (float) (0), (float) (TEXTURE_OFFSET), this.imageWidth, TEXTURE_HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE);
     }
 }

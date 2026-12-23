@@ -12,7 +12,7 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.AbstractRecipeCategory;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
@@ -81,7 +81,7 @@ public class ToolRecipeCategory extends AbstractRecipeCategory<ToolUsage>
     @Override
     public void draw(@NotNull final ToolUsage recipe,
                      @NotNull final IRecipeSlotsView recipeSlotsView,
-                     @NotNull final GuiGraphics stack,
+                     @NotNull final GuiGraphicsExtractor stack,
                      final double mouseX, final double mouseY)
     {
         final Minecraft mc = Minecraft.getInstance();
@@ -93,7 +93,7 @@ public class ToolRecipeCategory extends AbstractRecipeCategory<ToolUsage>
         for (int i = 0; i <= MAX_BUILDING_LEVEL; ++i)
         {
             final Component text = Component.translatableEscape(TranslationConstants.PARTIAL_JEI_INFO + "onelevelrestriction", i);
-            stack.drawString(mc.font, text, (x + (18 - mc.font.width(text)/scale) / 2) * scale, scale, 0, false);
+            stack.text(mc.font, text, (x + (18 - mc.font.width(text)/scale) / 2) * scale, scale, 0xff000000, false);
             x += 18;
         }
         stack.pose().popPose();

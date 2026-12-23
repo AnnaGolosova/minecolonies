@@ -2,7 +2,7 @@ package com.minecolonies.core.client.gui.containers;
 
 import com.minecolonies.api.inventory.container.ContainerGrave;
 import com.minecolonies.api.util.constant.Constants;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.resources.Identifier;
@@ -103,18 +103,19 @@ public class WindowGrave extends AbstractContainerScreen<ContainerGrave>
      * Draw the foreground layer for the GuiContainer (everything in front of the items)
      */
     @Override
-    protected void renderLabels(@NotNull final GuiGraphics stack, int mouseX, int mouseY)
+    protected void extractLabels(@NotNull final GuiGraphicsExtractor stack, int mouseX, int mouseY)
     {
-        stack.drawString(this.font, this.title.getString(), 8, 6, 4210752, false);
-        stack.drawString(this.font, this.playerInventoryTitle.getString(), 8, (this.imageHeight - (inventoryRows > 6 ? 110 : 94)), 4210752, false);
+        stack.text(this.font, this.title.getString(), 8, 6, 0xff404040, false);
+        stack.text(this.font, this.playerInventoryTitle.getString(), 8, (this.imageHeight - (inventoryRows > 6 ? 110 : 94)), 0xff404040, false);
     }
 
     /**
      * Draws the background layer of this container (behind the items).
      */
     @Override
-    protected void renderBg(@NotNull final GuiGraphics stack, final float partialTicks, final int mouseX, final int mouseY)
+    public void extractBackground(@NotNull final GuiGraphicsExtractor stack, final int mouseX, final int mouseY, final float partialTicks)
     {
+        super.extractBackground(stack, mouseX, mouseY, partialTicks);
         final Identifier loc = getCorrectTextureForSlots(inventoryRows);
 
         final int i = (this.width - this.imageWidth) / 2;
@@ -122,22 +123,14 @@ public class WindowGrave extends AbstractContainerScreen<ContainerGrave>
 
         if (inventoryRows < SLOTS_EACH_ROW)
         {
-            stack.blit(loc, i, j, 0, 0, this.imageWidth, this.inventoryRows * SLOT_OFFSET + SLOT_OFFSET - 1, TEXTURE_SIZE, TEXTURE_SIZE);
-            stack.blit(loc, i, j + this.inventoryRows * SLOT_OFFSET + SLOT_OFFSET - 1, 0,
-              TEXTURE_OFFSET, this.imageWidth, TEXTURE_HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE);
+            stack.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, loc, i, j, (float) (0), (float) (0), this.imageWidth, this.inventoryRows * SLOT_OFFSET + SLOT_OFFSET - 1, TEXTURE_SIZE, TEXTURE_SIZE);
+            stack.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, loc, i, j + this.inventoryRows * SLOT_OFFSET + SLOT_OFFSET - 1, (float) (0), (float) (TEXTURE_OFFSET), this.imageWidth, TEXTURE_HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE);
         }
         else
         {
             final int textureOffset = TEXTURE_OFFSET - EXTRA_OFFSET;
-            stack.blit(loc, i, j, 0, 0, (this.imageWidth * SIZE_MULTIPLIER) / 2, this.inventoryRows * SLOT_OFFSET + SLOT_OFFSET - 1, TEXTURE_SIZE, TEXTURE_SIZE);
-            stack.blit(loc, i,
-              j + Math.min(SLOTS_EACH_ROW, this.inventoryRows) * SLOT_OFFSET + SLOT_OFFSET - 1,
-              0,
-              textureOffset,
-              (this.imageWidth * SIZE_MULTIPLIER) / 2,
-              TEXTURE_HEIGHT + EXTRA_HEIGHT,
-              TEXTURE_SIZE,
-              TEXTURE_SIZE);
+            stack.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, loc, i, j, (float) (0), (float) (0), (this.imageWidth * SIZE_MULTIPLIER) / 2, this.inventoryRows * SLOT_OFFSET + SLOT_OFFSET - 1, TEXTURE_SIZE, TEXTURE_SIZE);
+            stack.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, loc, i, j + Math.min(SLOTS_EACH_ROW, this.inventoryRows) * SLOT_OFFSET + SLOT_OFFSET - 1, (float) (0), (float) (textureOffset), (this.imageWidth * SIZE_MULTIPLIER) / 2, TEXTURE_HEIGHT + EXTRA_HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE);
         }
     }
 
@@ -159,10 +152,4 @@ public class WindowGrave extends AbstractContainerScreen<ContainerGrave>
         }
     }
 
-    @Override
-    public void render(@NotNull final GuiGraphics stack, int x, int y, float z)
-    {
-        super.render(stack, x, y, z);
-        this.renderTooltip(stack, x, y);
-    }
 }
