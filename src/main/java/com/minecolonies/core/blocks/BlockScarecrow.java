@@ -175,15 +175,12 @@ public class BlockScarecrow extends AbstractBlockMinecoloniesDefault<BlockScarec
     }
 
     @Override
-    public void neighborChanged(final BlockState state, final Level worldIn, final BlockPos pos, final Block block, final BlockPos fromPos, final boolean isMoving)
+    protected void neighborChanged(final BlockState state, final Level worldIn, final BlockPos pos, final Block block, @org.jetbrains.annotations.Nullable final net.minecraft.world.level.redstone.Orientation orientation, final boolean isMoving)
     {
-        super.neighborChanged(state, worldIn, pos, block, fromPos, isMoving);
+        super.neighborChanged(state, worldIn, pos, block, orientation, isMoving);
         final DoubleBlockHalf half = state.getValue(HALF);
         final BlockPos otherPos = half == DoubleBlockHalf.LOWER ? pos.above() : pos.below();
-        if (!fromPos.equals(otherPos))
-        {
-            return;
-        }
+        // 26.1: the neighbour position is no longer passed; the state check below only acts on the other half
         final BlockState otherState = worldIn.getBlockState(otherPos);
         if (otherState.getBlock() == this && otherState.getValue(HALF) != half && otherState.getValue(LANTERN) != state.getValue(LANTERN))
         {

@@ -304,4 +304,7 @@ public abstract class AbstractTileEntityColonyBuilding extends TileEntityRack im
     {
         return version < VERSION;
     }
+
+    // 26.1: the colony building drops its inventory through TileEntityRack#preRemoveSideEffects (it extends TileEntityRack)
+
 }

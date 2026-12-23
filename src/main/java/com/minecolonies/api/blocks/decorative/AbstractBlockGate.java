@@ -460,7 +460,7 @@ public abstract class AbstractBlockGate extends DoorBlock implements LiquidBlock
      * Mostly redstone stuff for opening
      */
     @Override
-    public void neighborChanged(final BlockState state, final Level worldIn, @NotNull final BlockPos pos, Block blockIn, final BlockPos fromPos, boolean isMoving)
+    protected void neighborChanged(final BlockState state, final Level worldIn, @NotNull final BlockPos pos, final Block blockIn, @org.jetbrains.annotations.Nullable final net.minecraft.world.level.redstone.Orientation orientation, final boolean isMoving)
     {
         boolean powered = worldIn.hasNeighborSignal(pos);
         if (powered != state.getValue(OPEN))

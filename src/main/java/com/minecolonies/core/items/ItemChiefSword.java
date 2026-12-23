@@ -36,9 +36,9 @@ public class ItemChiefSword extends Item implements IChiefSwordItem
     }
 
     @Override
-    public void inventoryTick(final ItemStack stack, final Level worldIn, final Entity entityIn, final int itemSlot, final boolean isSelected)
+    public void inventoryTick(final ItemStack stack, final net.minecraft.server.level.ServerLevel worldIn, final Entity entityIn, @org.jetbrains.annotations.Nullable final net.minecraft.world.entity.EquipmentSlot slot)
     {
-        if (entityIn instanceof Player && isSelected)
+        if (entityIn instanceof Player && slot == net.minecraft.world.entity.EquipmentSlot.MAINHAND)
         {
             RaiderMobUtils.getBarbariansCloseToEntity(entityIn, GLOW_EFFECT_DISTANCE)
                 .forEach(entity -> entity.addEffect(new MobEffectInstance(MobEffects.GLOWING, GLOW_EFFECT_DURATION, 0)));

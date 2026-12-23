@@ -777,4 +777,18 @@ public class TileEntityRack extends AbstractTileEntityRack implements IMateriall
             this.getInventory().setStackInSlot(i, ItemStack.EMPTY);
         }
     }
+
+    /**
+     * 26.1: replaces the block's onRemove; called before this block entity is removed with its block.
+     */
+    @Override
+    public void preRemoveSideEffects(final net.minecraft.core.BlockPos pos, final net.minecraft.world.level.block.state.BlockState state)
+    {
+        super.preRemoveSideEffects(pos, state);
+        if (level != null)
+        {
+            com.minecolonies.api.util.InventoryUtils.dropItemHandler(getInventory(), level, pos.getX(), pos.getY(), pos.getZ());
+            level.updateNeighbourForOutputSignal(pos, state.getBlock());
+        }
+    }
 }

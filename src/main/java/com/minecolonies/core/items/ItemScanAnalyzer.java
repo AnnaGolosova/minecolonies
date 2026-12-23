@@ -75,8 +75,12 @@ public class ItemScanAnalyzer extends AbstractItemWithPosSelector
      * {@inheritDoc}
      */
     @Override
-    public boolean canAttackBlock(final BlockState state, final Level worldIn, final BlockPos pos, final Player player)
+    public boolean canDestroyBlock(final ItemStack itemStack, final BlockState state, final Level worldIn, final BlockPos pos, final net.minecraft.world.entity.LivingEntity user)
     {
+        if (!(user instanceof final Player player))
+        {
+            return false;
+        }
         checkTimeout(player.getMainHandItem(), worldIn);
         boolean result = super.canAttackBlock(state, worldIn, pos, player);
         openAreaBox(player.getMainHandItem());

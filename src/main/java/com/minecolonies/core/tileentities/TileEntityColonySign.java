@@ -405,4 +405,21 @@ public class TileEntityColonySign extends BlockEntity implements ITickable
     {
         return nextPosition;
     }
+
+    /**
+     * 26.1: replaces the block's onRemove; the sign leaves the colony's connection network when it is removed.
+     */
+    @Override
+    public void preRemoveSideEffects(final BlockPos pos, final net.minecraft.world.level.block.state.BlockState state)
+    {
+        super.preRemoveSideEffects(pos, state);
+        if (level != null && !level.isClientSide())
+        {
+            final IColony colony = IColonyManager.getInstance().getColonyByDimension(getColonyId(), level.dimension());
+            if (colony != null)
+            {
+                colony.getConnectionManager().removeConnectionNode(pos);
+            }
+        }
+    }
 }

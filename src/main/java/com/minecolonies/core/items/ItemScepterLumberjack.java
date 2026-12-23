@@ -62,8 +62,12 @@ public class ItemScepterLumberjack extends AbstractItemMinecolonies implements I
     }
 
     @Override
-    public boolean canAttackBlock(@NotNull final BlockState state, @NotNull final Level world, @NotNull final BlockPos pos, @NotNull final Player player)
+    public boolean canDestroyBlock(final ItemStack itemStack, final BlockState state, final Level world, final BlockPos pos, final net.minecraft.world.entity.LivingEntity user)
     {
+        if (!(user instanceof final Player player))
+        {
+            return false;
+        }
         if (!world.isClientSide())
         {
             final ItemStack scepter = player.getMainHandItem();
