@@ -1,67 +1,66 @@
 package com.minecolonies.core.client.render;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.entity.RenderLayerParent;
-import net.minecraft.client.model.animal.equine.HorseModel;
-import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.animal.equine.Horse;
-
-import javax.annotation.Nonnull;
 import com.minecolonies.api.util.constant.Constants;
 import com.minecolonies.core.entity.other.cavalry.CavalryHorseEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.model.animal.equine.HorseModel;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.state.HorseRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
+import net.minecraft.util.Mth;
+import net.minecraft.util.context.ContextKey;
+import net.minecraft.world.entity.animal.equine.Horse;
 
-public class CavalryOverlayLayer extends RenderLayer<Horse, HorseModel<Horse>> 
+/**
+ * Combat readiness overlay (0-5 segments) on a cavalry horse.
+ * 26.1: the vanilla HorseRenderer is final and draws from a HorseRenderState, so the number of segments is put into
+ * the state by a NeoForge render state modifier ({@link #modifyState}, registered in ClientRegistryHandler).
+ */
+public class CavalryOverlayLayer extends RenderLayer<HorseRenderState, HorseModel>
 {
+    /**
+     * Number of readiness segments, or absent for a horse that is not a cavalry horse.
+     */
+    public static final ContextKey<Integer> SEGMENTS = new ContextKey<>(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "cavalry_segments"));
 
-    public CavalryOverlayLayer(RenderLayerParent<Horse, HorseModel<Horse>> parent) 
+    public CavalryOverlayLayer(final RenderLayerParent<HorseRenderState, HorseModel> parent)
     {
         super(parent);
     }
 
     /**
-     * Renders the cavalry horse overlay layer, which decorates the horse
-     * and indicates the horse's readiness for combat.
-     *
-     * @param pose    the pose stack
-     * @param buffer  the multi buffer source
-     * @param packedLight  the packed light
-     * @param horse  the horse entity
-     * @param limbSwing  the limb swing
-     * @param limbSwingAmount  the limb swing amount
-     * @param partialTicks  the partial ticks
-     * @param ageInTicks  the age in ticks
-     * @param netHeadYaw  the net head yaw
-     * @param headPitch  the head pitch
+     * Render state modifier for the horse renderer: stores the readiness segments of a cavalry horse.
      */
-    @Override
-    public void render(@Nonnull PoseStack pose, @Nonnull MultiBufferSource buffer, int packedLight,
-                    @Nonnull Horse horse, float limbSwing, float limbSwingAmount,
-                    float partialTicks, float ageInTicks, float netHeadYaw, float headPitch)
+    public static void modifyState(final Horse horse, final HorseRenderState state)
     {
-        if (!(horse instanceof CavalryHorseEntity cavhorse)) return;
-
-        float threshold = horse.getMaxHealth() * CavalryHorseEntity.COMBAT_READINESS_THRESHOLD;
-        float cooldown  = Math.max(0f, cavhorse.getAnimalDataView() == null ? 0 : cavhorse.getAnimalDataView().getCombatCooldown());
-        float readiness = net.minecraft.util.Mth.clamp(1.0f - (cooldown / Math.max(0.001f, threshold)), 0f, 1f);
-
-        int segments = net.minecraft.util.Mth.clamp((int) Math.floor(readiness * 5f + 0.0001f), 0, 5);
-
-        Identifier OVERLAY_TEX = new Identifier(
-            Constants.MOD_ID,
-            "textures/entity/horse/cavalry_overlay_layer" + segments + ".png"
-        );
-
-        VertexConsumer vc = buffer.getBuffer(net.minecraft.client.renderer.RenderType.entityTranslucent(OVERLAY_TEX));
-
-        // 0.85f alpha -> 217 (out of 255)
-        int alpha = (int)(0.85f * 255.0f);
-        int color = net.minecraft.util.ARGB.color(alpha, 255, 255, 255);
-
-        this.getParentModel().renderToBuffer(pose, vc, packedLight, OverlayTexture.NO_OVERLAY, color);
+        if (!(horse instanceof final CavalryHorseEntity cavhorse))
+        {
+            state.setRenderData(SEGMENTS, null);
+            return;
+        }
+        final float threshold = horse.getMaxHealth() * CavalryHorseEntity.COMBAT_READINESS_THRESHOLD;
+        final float cooldown = Math.max(0f, cavhorse.getAnimalDataView() == null ? 0 : cavhorse.getAnimalDataView().getCombatCooldown());
+        final float readiness = Mth.clamp(1.0f - (cooldown / Math.max(0.001f, threshold)), 0f, 1f);
+        state.setRenderData(SEGMENTS, Mth.clamp((int) Math.floor(readiness * 5f + 0.0001f), 0, 5));
     }
 
+    @Override
+    public void submit(final PoseStack poseStack, final SubmitNodeCollector collector, final int lightCoords, final HorseRenderState state, final float yRot, final float xRot)
+    {
+        final Integer segments = state.getRenderData(SEGMENTS);
+        if (segments == null || state.isInvisible)
+        {
+            return;
+        }
+        final Identifier texture = Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/entity/horse/cavalry_overlay_layer" + segments + ".png");
+        // 0.85 alpha
+        final int color = ARGB.color((int) (0.85f * 255.0f), 255, 255, 255);
+        collector.order(2).submitModel(this.getParentModel(), state, poseStack, RenderTypes.entityTranslucent(texture), lightCoords,
+          LivingEntityRenderer.getOverlayCoords(state, 0.0F), color, null, state.outlineColor, null);
+    }
 }

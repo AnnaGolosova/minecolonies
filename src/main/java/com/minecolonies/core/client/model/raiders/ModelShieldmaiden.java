@@ -83,6 +83,6 @@ public class ModelShieldmaiden extends NorsemenModel
             .texOffs(94, 26).addBox(-0.5F, -11.0F, -1.0F, 1.0F, 12.0F, 12.0F)
           , PartPose.offsetAndRotation(5.0F, 12.0F, 4.0F,  0.0F, -1.5708F, 0.0F));
 
-        return LayerDefinition.create(meshdefinition,  124,  64 );
+        return LayerDefinition.create(com.minecolonies.api.client.render.modeltype.CitizenModel.fixHat(meshdefinition),  124,  64 );
     }
 }

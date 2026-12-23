@@ -193,7 +193,7 @@ public class ModelAmazonChief extends AmazonModel<AbstractEntityAmazonRaider>
             .texOffs(0, 43).addBox(-2.0F, -3.0F, -2.0F, 3.0F, 13.0F, 4.0F, false),
           PartPose.offset(-5.0F, 0.0F, 0.0F));
 
-        return LayerDefinition.create(meshdefinition, 128, 128);
+        return LayerDefinition.create(com.minecolonies.api.client.render.modeltype.CitizenModel.fixHat(meshdefinition), 128, 128);
     }
 
     public void setRotationAngle(ModelPart modelRenderer, float x, float y, float z)

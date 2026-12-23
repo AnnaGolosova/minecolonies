@@ -70,6 +70,6 @@ public class ModelArcherNorsemen extends NorsemenModel
             .texOffs(0, 48).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation( 0.25F))
           , PartPose.offset(1.9F, 12.0F, 0.0F));
 
-        return LayerDefinition.create(meshdefinition,  124,  64 );
+        return LayerDefinition.create(com.minecolonies.api.client.render.modeltype.CitizenModel.fixHat(meshdefinition),  124,  64 );
     }
 }

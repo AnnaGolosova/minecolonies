@@ -1,5 +1,6 @@
 package com.minecolonies.core.client.render.mobs.norsemen;
 
+import com.minecolonies.api.client.render.modeltype.MonsterRenderState;
 import com.minecolonies.api.entity.mobs.AbstractEntityMinecoloniesMonster;
 import com.minecolonies.core.client.model.raiders.ModelShieldmaiden;
 import com.minecolonies.core.client.render.mobs.RenderMinecoloniesMonster;
@@ -16,8 +17,8 @@ public class RendererShieldmaidenNorsemen extends RenderMinecoloniesMonster<Abst
     /**
      * Texture of the entity.
      */
-    private static final Identifier TEXTURE1 = new Identifier("minecolonies", "textures/entity/raiders/norsemen_shieldmaiden1.png");
-    private static final Identifier TEXTURE2 = new Identifier("minecolonies", "textures/entity/raiders/norsemen_shieldmaiden2.png");
+    private static final Identifier TEXTURE1 = Identifier.fromNamespaceAndPath("minecolonies", "textures/entity/raiders/norsemen_shieldmaiden1.png");
+    private static final Identifier TEXTURE2 = Identifier.fromNamespaceAndPath("minecolonies", "textures/entity/raiders/norsemen_shieldmaiden2.png");
 
     /**
      * Constructor method for renderer
@@ -31,9 +32,9 @@ public class RendererShieldmaidenNorsemen extends RenderMinecoloniesMonster<Abst
 
     @NotNull
     @Override
-    public Identifier getTextureLocation(final AbstractEntityMinecoloniesMonster entity)
+    public Identifier getTextureLocation(final MonsterRenderState entity)
     {
-        if (entity.getTextureId() == 1)
+        if (entity.textureId == 1)
         {
             return TEXTURE2;
         }

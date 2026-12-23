@@ -4,6 +4,7 @@
 package com.minecolonies.core.client.model;
 
 import com.minecolonies.api.client.render.modeltype.CitizenModel;
+import com.minecolonies.api.client.render.modeltype.CitizenRenderState;
 import com.minecolonies.api.entity.citizen.AbstractEntityCitizen;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -82,18 +83,18 @@ public class FemaleStudentModel extends CitizenModel<AbstractEntityCitizen>
 
         PartDefinition Left_Leg = partdefinition.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(16, 48).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F))
                                                                                  .texOffs(0, 48).addBox(-1.95F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.591F)), PartPose.offset(1.9F, 12.0F, 0.0F));
-        return LayerDefinition.create(meshdefinition, 128, 64);
+        return LayerDefinition.create(CitizenModel.fixHat(meshdefinition), 128, 64);
     }
 
     @Override
-    public void setupAnim(@NotNull final AbstractEntityCitizen entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
+    public void setupAnim(@NotNull final CitizenRenderState entity)
     {
-        super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+        super.setupAnim(entity);
 
         final boolean working = isWorking(entity);
-        final boolean studying = entity.getRenderMetadata().contains(RENDER_META_STUDYING);
+        final boolean studying = entity.renderMetadata.contains(RENDER_META_STUDYING);
 
-        rightArm.getChild("book").visible = entity.getRenderMetadata().contains(RENDER_META_BOOK);
+        rightArm.getChild("book").visible = entity.renderMetadata.contains(RENDER_META_BOOK);
         head.getChild("glasses").visible = working;
 
         body.getChild("Left_Arm_Folded").visible = studying;

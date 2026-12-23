@@ -4,6 +4,7 @@
 package com.minecolonies.core.client.model;
 
 import com.minecolonies.api.client.render.modeltype.CitizenModel;
+import com.minecolonies.api.client.render.modeltype.CitizenRenderState;
 import com.minecolonies.api.entity.citizen.AbstractEntityCitizen;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -92,15 +93,15 @@ public class MaleCarpenterModel extends CitizenModel<AbstractEntityCitizen>
 
         PartDefinition apronLeftLeg = Left_Leg.addOrReplaceChild("apronLeftLeg", CubeListBuilder.create().texOffs(106, 51).addBox(0.25F, -11.5F, -2.5F, 4.0F, 8.0F, 0.0F, new CubeDeformation(0.25F)), PartPose.offset(-1.9F, 12.0F, 0.0F));
 
-        return LayerDefinition.create(meshdefinition, 128, 64);
+        return LayerDefinition.create(CitizenModel.fixHat(meshdefinition), 128, 64);
     }
 
     @Override
-    public void setupAnim(@NotNull final AbstractEntityCitizen entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
+    public void setupAnim(@NotNull final CitizenRenderState entity)
     {
-        super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+        super.setupAnim(entity);
         final boolean working = isWorking(entity);
-        body.getChild("bag").visible = entity.getPose() != Pose.SLEEPING;
+        body.getChild("bag").visible = entity.pose != Pose.SLEEPING;
         body.getChild("apronBody").visible = working;
         leftLeg.getChild("apronLeftLeg").visible = working;
         rightLeg.getChild("apronRightLeg").visible = working;

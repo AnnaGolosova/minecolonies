@@ -4,6 +4,7 @@
 package com.minecolonies.core.client.model;
 
 import com.minecolonies.api.client.render.modeltype.CitizenModel;
+import com.minecolonies.api.client.render.modeltype.CitizenRenderState;
 import com.minecolonies.api.entity.citizen.AbstractEntityCitizen;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -77,17 +78,17 @@ public class MaleShepherdModel extends CitizenModel<AbstractEntityCitizen>
         PartDefinition foreArm = FoldedRightArm.addOrReplaceChild("foreArm", CubeListBuilder.create().texOffs(72, 16).addBox(-2.01F, -1.5F, -2.5F, 4.0F, 7.0F, 4.0F, new CubeDeformation(0.01F))
           .texOffs(72, 27).addBox(-2.01F, -1.45F, -2.5F, 4.0F, 7.0F, 4.0F, new CubeDeformation(0.251F)), PartPose.offsetAndRotation(-1.0F, 4.5F, 0.5F, -1.5708F, 0.0F, 0.0F));
 
-        return LayerDefinition.create(meshdefinition, 128, 64);
+        return LayerDefinition.create(CitizenModel.fixHat(meshdefinition), 128, 64);
     }
 
     @Override
-    public void setupAnim(@NotNull final AbstractEntityCitizen entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
+    public void setupAnim(@NotNull final CitizenRenderState entity)
     {
-        super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-        final boolean showPole = entity.getPose() != Pose.SLEEPING && isWorking(entity) && entity.getMainHandItem().isEmpty();
+        super.setupAnim(entity);
+        final boolean showPole = entity.pose != Pose.SLEEPING && isWorking(entity) && entity.getMainHandItemStack().isEmpty();
         body.getChild("FoldedRightArm").visible = showPole;
         rightArm.visible = !showPole;
-        head.getChild("straw").visible = entity.getPose() != Pose.SLEEPING;
+        head.getChild("straw").visible = entity.pose != Pose.SLEEPING;
         head.getChild("Cap").visible = displayHat(entity);
     }
 }

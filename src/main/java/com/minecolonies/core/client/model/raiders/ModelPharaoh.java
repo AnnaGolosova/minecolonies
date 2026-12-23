@@ -148,7 +148,7 @@ public class ModelPharaoh extends EgyptianModel<AbstractEntityEgyptianRaider>
             .texOffs(10, 11).addBox(-2.5F, 0.0F, -4.0F, 0.0F, 1.0F, 4.0F).mirror()
           , PartPose.offset(0.0F, -2.0F, 0.0F));
 
-        return LayerDefinition.create(meshdefinition,  128,  64 );
+        return LayerDefinition.create(com.minecolonies.api.client.render.modeltype.CitizenModel.fixHat(meshdefinition),  128,  64 );
     }
 
     private static float sinPi(float f)
@@ -157,9 +157,10 @@ public class ModelPharaoh extends EgyptianModel<AbstractEntityEgyptianRaider>
     }
 
     @Override
-    public void setupAnim(AbstractEntityMinecoloniesMonster entityIn, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
+    public void setupAnim(com.minecolonies.api.client.render.modeltype.MonsterRenderState entityIn)
     {
-        super.setupAnim(entityIn, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+        super.setupAnim(entityIn);
+        final float ageInTicks = entityIn.ageInTicks;
         this.bodyGoldenStrip.xRot = -Math.max(this.rightLeg.xRot, this.leftLeg.xRot);
         this.jaw.xRot = 0.3F - 0.1F * sinPi(ageInTicks / 20.0F) % 2.0F;
         this.jaw.yRot = 0.05F * sinPi((ageInTicks + 10.0F) / 20.0F) % 2.0F;

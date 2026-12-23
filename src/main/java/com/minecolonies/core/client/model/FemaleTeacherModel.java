@@ -4,6 +4,7 @@
 package com.minecolonies.core.client.model;
 
 import com.minecolonies.api.client.render.modeltype.CitizenModel;
+import com.minecolonies.api.client.render.modeltype.CitizenRenderState;
 import com.minecolonies.api.entity.citizen.AbstractEntityCitizen;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -86,17 +87,17 @@ public class FemaleTeacherModel extends CitizenModel<AbstractEntityCitizen>
         PartDefinition bipedLeftLeg = partdefinition.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(16, 48).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F))
           .texOffs(0, 48).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.25F)), PartPose.offset(1.9F, 12.0F, 0.0F));
 
-        return LayerDefinition.create(meshdefinition, 128, 64);
+        return LayerDefinition.create(CitizenModel.fixHat(meshdefinition), 128, 64);
     }
 
     @Override
-    public void setupAnim(@NotNull final AbstractEntityCitizen entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
+    public void setupAnim(@NotNull final CitizenRenderState entity)
     {
-        super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-        head.getChild("feather_r1").visible = entity.getPose() != Pose.SLEEPING;
-        head.getChild("glasses").visible = entity.getPose() != Pose.SLEEPING;
-        head.getChild("HairExtension").visible = entity.getPose() != Pose.SLEEPING;
-        body.getChild("dress").visible = entity.getPose() != Pose.SLEEPING;
-        body.getChild("bag").visible = entity.getPose() != Pose.SLEEPING && isWorking(entity);
+        super.setupAnim(entity);
+        head.getChild("feather_r1").visible = entity.pose != Pose.SLEEPING;
+        head.getChild("glasses").visible = entity.pose != Pose.SLEEPING;
+        head.getChild("HairExtension").visible = entity.pose != Pose.SLEEPING;
+        body.getChild("dress").visible = entity.pose != Pose.SLEEPING;
+        body.getChild("bag").visible = entity.pose != Pose.SLEEPING && isWorking(entity);
     }
 }

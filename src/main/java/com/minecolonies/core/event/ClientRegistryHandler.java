@@ -40,7 +40,6 @@ import net.minecraft.client.renderer.entity.HorseRenderer;
 import net.minecraft.client.renderer.entity.MinecartRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.TippableArrowRenderer;
-import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -48,7 +47,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RegisterRecipeBookCategoriesEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Arrays;
@@ -161,6 +159,8 @@ public class ClientRegistryHandler
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event)
     {
         event.registerLayerDefinition(MERCENARY, MercenaryModel::createMesh);
+        event.registerLayerDefinition(com.minecolonies.core.client.render.mobs.RenderMinecoloniesMonster.RAIDER_OUTER, com.minecolonies.core.client.render.mobs.RenderMinecoloniesMonster::createOuterLayer);
+        event.registerLayerDefinition(com.minecolonies.core.client.render.mobs.RenderMinecoloniesMonster.RAIDER_INNER, com.minecolonies.core.client.render.mobs.RenderMinecoloniesMonster::createInnerLayer);
 
         event.registerLayerDefinition(AMAZON, ModelAmazon::createMesh);
         event.registerLayerDefinition(AMAZON_CHIEF, ModelAmazonChief::createMesh);
@@ -338,13 +338,16 @@ public class ClientRegistryHandler
         // Misc
 
         event.registerEntityRenderer(ModEntities.MERCENARY, RenderMercenary::new);
-        event.registerEntityRenderer(ModEntities.SITTINGENTITY, RenderSitting::new);
-        event.registerEntityRenderer(ModEntities.MINECART, (context) -> new MinecartRenderer<>(context, ModelLayers.MINECART));
-        event.registerEntityRenderer(ModEntities.CAVALRY_HORSE, ctx -> 
+        event.registerEntityRenderer(ModEntities.SITTINGENTITY, net.minecraft.client.renderer.entity.NoopRenderer::new);
+        event.registerEntityRenderer(ModEntities.MINECART, (context) -> new MinecartRenderer(context, ModelLayers.MINECART));
+        event.registerEntityRenderer(ModEntities.CAVALRY_HORSE, ctx ->
         {
-            HorseRenderer renderer = new HorseRenderer(ctx); 
+            final HorseRenderer renderer = new HorseRenderer(ctx);
             renderer.addLayer(new CavalryOverlayLayer(renderer));
-            return renderer;
+            // HorseRenderer renders Horse; the cavalry horse is one.
+            @SuppressWarnings({"unchecked", "rawtypes"})
+            final net.minecraft.client.renderer.entity.EntityRenderer<com.minecolonies.core.entity.other.cavalry.CavalryHorseEntity, ?> cast = (net.minecraft.client.renderer.entity.EntityRenderer) renderer;
+            return cast;
         });
 
         event.registerBlockEntityRenderer(MinecoloniesTileEntities.BUILDING.get(), EmptyTileEntitySpecialRenderer::new);
@@ -355,22 +358,35 @@ public class ClientRegistryHandler
         event.registerBlockEntityRenderer(MinecoloniesTileEntities.DECO_CONTROLLER.get(), TileEntityDecoControllerRenderer::new);
         event.registerBlockEntityRenderer(MinecoloniesTileEntities.COLONY_SIGN.get(), TileEntityColonySignRenderer::new);
 
-        // 26.1: block render layers come from the texture transparency, ItemBlockRenderTypes is gone
-
-        Arrays.stream(ModBlocks.getCrops()).forEach(hut -> ItemBlockRenderTypes.setRenderLayer(hut, RenderType.cutout()));
-
-        ItemProperties.register(ModItems.spear, Identifier.withDefaultNamespace("throwing"), (item, world, entity, light) ->
-                                                                           (entity != null && entity.isUsingItem() && entity.getUseItem() == item) ? 1.0F : 0.0F);
-        ItemProperties.register(ModItems.buildGoggles, Identifier.withDefaultNamespace("disabled"), (item, world, entity, light) ->
-                (ColonyBlueprintRenderer.willRenderBlueprints() ? 0.0F : 1.0F));
+        // 26.1: block render layers come from the texture transparency (ItemBlockRenderTypes is gone), and the item
+        // properties "throwing" and "disabled" moved to assets/minecolonies/items/*.json (see the events below).
     }
 
-    @OnlyIn(Dist.CLIENT)
+    /**
+     * 26.1: the cavalry readiness overlay reads its value from the horse render state.
+     */
     @SubscribeEvent
-    public static void registerRecipeBookCategories(@NotNull final RegisterRecipeBookCategoriesEvent event)
+    public static void registerRenderStateModifiers(final net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent event)
     {
-        // not worthwhile creating a category for compost, as we never unlock them in the book; this hides some warnings
-        event.registerRecipeCategoryFinder(ModRecipeSerializer.CompostRecipeType.get(), r -> RecipeBookCategories.UNKNOWN);
+        event.registerEntityModifier(HorseRenderer.class, CavalryOverlayLayer::modifyState);
+    }
+
+    /**
+     * 26.1: the spear in hand is a special item model (replaces the BlockEntityWithoutLevelRenderer).
+     */
+    @SubscribeEvent
+    public static void registerSpecialModelRenderers(final net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent event)
+    {
+        event.register(com.minecolonies.core.client.render.SpearSpecialRenderer.ID, com.minecolonies.core.client.render.SpearSpecialRenderer.Unbaked.MAP_CODEC);
+    }
+
+    /**
+     * 26.1: the build goggles switch their model through a conditional item model property.
+     */
+    @SubscribeEvent
+    public static void registerConditionalItemProperties(final net.neoforged.neoforge.client.event.RegisterConditionalItemModelPropertyEvent event)
+    {
+        event.register(com.minecolonies.core.client.render.BuildGogglesDisabledProperty.ID, com.minecolonies.core.client.render.BuildGogglesDisabledProperty.MAP_CODEC);
     }
 
     @OnlyIn(Dist.CLIENT)

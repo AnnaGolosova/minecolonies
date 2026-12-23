@@ -9,7 +9,7 @@ import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.world.entity.PathfinderMob;
 
-public class MercenaryModel extends HumanoidModel<PathfinderMob>
+public class MercenaryModel extends HumanoidModel<net.minecraft.client.renderer.entity.state.HumanoidRenderState>
 {
     public MercenaryModel(final ModelPart part)
     {
@@ -43,6 +43,6 @@ public class MercenaryModel extends HumanoidModel<PathfinderMob>
         PartDefinition bipedLeftLeg = partdefinition.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(16, 48).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F))
           .texOffs(0, 48).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.25F)), PartPose.offset(1.9F, 12.0F, 0.0F));
 
-		return LayerDefinition.create(meshdefinition, 128, 64);
+		return LayerDefinition.create(com.minecolonies.api.client.render.modeltype.CitizenModel.fixHat(meshdefinition), 128, 64);
 	}
 }

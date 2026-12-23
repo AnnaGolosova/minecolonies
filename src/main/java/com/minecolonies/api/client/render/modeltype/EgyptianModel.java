@@ -7,7 +7,7 @@ import net.minecraft.client.model.geom.ModelPart;
 /**
  * Egyptian model.
  */
-public class EgyptianModel<T extends AbstractEntityMinecoloniesMonster> extends HumanoidModel<AbstractEntityMinecoloniesMonster>
+public class EgyptianModel<T extends AbstractEntityMinecoloniesMonster> extends HumanoidModel<MonsterRenderState>
 {
     /**
      * Create a model of a specific size.

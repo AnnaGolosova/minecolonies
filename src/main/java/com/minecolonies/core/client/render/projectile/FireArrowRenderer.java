@@ -10,19 +10,19 @@ import org.jetbrains.annotations.NotNull;
 /**
  * Custom renderer for the fire arrows.
  */
-public class FireArrowRenderer extends ArrowRenderer<AbstractArrow>
+public class FireArrowRenderer extends ArrowRenderer<AbstractArrow, net.minecraft.client.renderer.entity.state.ArrowRenderState>
 {
     /**
      * Array of different textures.
      */
     private static final Identifier[] RES = new Identifier[]
                                                     {
-                                                      new Identifier(Constants.MOD_ID, "textures/item/magicalarrows/magical_arrow1.png"),
-                                                      new Identifier(Constants.MOD_ID, "textures/item/magicalarrows/magical_arrow2.png"),
-                                                      new Identifier(Constants.MOD_ID, "textures/item/magicalarrows/magical_arrow3.png"),
-                                                      new Identifier(Constants.MOD_ID, "textures/item/magicalarrows/magical_arrow4.png"),
-                                                      new Identifier(Constants.MOD_ID, "textures/item/magicalarrows/magical_arrow5.png"),
-                                                      new Identifier(Constants.MOD_ID, "textures/item/magicalarrows/magical_arrow6.png")
+                                                      Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/item/magicalarrows/magical_arrow1.png"),
+                                                      Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/item/magicalarrows/magical_arrow2.png"),
+                                                      Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/item/magicalarrows/magical_arrow3.png"),
+                                                      Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/item/magicalarrows/magical_arrow4.png"),
+                                                      Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/item/magicalarrows/magical_arrow5.png"),
+                                                      Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/item/magicalarrows/magical_arrow6.png")
                                                     };
 
     public FireArrowRenderer(final EntityRendererProvider.Context context)
@@ -30,10 +30,17 @@ public class FireArrowRenderer extends ArrowRenderer<AbstractArrow>
         super(context);
     }
 
+    @Override
+    public net.minecraft.client.renderer.entity.state.ArrowRenderState createRenderState()
+    {
+        return new net.minecraft.client.renderer.entity.state.ArrowRenderState();
+    }
+
     @NotNull
     @Override
-    public Identifier getTextureLocation(@NotNull final AbstractArrow entity)
+    protected Identifier getTextureLocation(@NotNull final net.minecraft.client.renderer.entity.state.ArrowRenderState state)
     {
-        return RES[entity.tickCount % 6];
+        // 26.1: the render state has no tick count; the age in ticks drives the animation instead.
+        return RES[((int) state.ageInTicks) % 6];
     }
 }

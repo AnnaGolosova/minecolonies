@@ -107,6 +107,6 @@ public class ModelAmazonSpearman extends AmazonModel<AbstractEntityAmazonRaider>
           PartPose.offset(-5.0F, 0.0F, 0.0F));
 
 
-        return LayerDefinition.create(meshdefinition, 128, 128);
+        return LayerDefinition.create(com.minecolonies.api.client.render.modeltype.CitizenModel.fixHat(meshdefinition), 128, 128);
     }
 }

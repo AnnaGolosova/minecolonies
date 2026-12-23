@@ -215,6 +215,6 @@ public class ModelChiefNorsemen extends NorsemenModel
             .texOffs(58, 49).addBox(-1.52F, -17.9F, 12.6982F, 10.25F, 3.5F, 0.5F)
           , PartPose.offsetAndRotation(0.0F, 24.0F, 0.0F,  0.4363F, 0.0F, 0.0F));
 
-        return LayerDefinition.create(meshdefinition,  128,  64 );
+        return LayerDefinition.create(com.minecolonies.api.client.render.modeltype.CitizenModel.fixHat(meshdefinition),  128,  64 );
     }
 }

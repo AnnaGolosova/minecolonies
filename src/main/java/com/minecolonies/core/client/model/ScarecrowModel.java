@@ -16,7 +16,7 @@ import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.model.HumanoidModel;
 import org.jetbrains.annotations.NotNull;
 
-public class ScarecrowModel extends Model
+public class ScarecrowModel extends Model<net.minecraft.util.Unit>
 {
     //fields
     ModelPart head;
@@ -33,7 +33,7 @@ public class ScarecrowModel extends Model
 
     public ScarecrowModel(final ModelPart part)
     {
-        super(RenderType::entitySolid);
+        super(part, net.minecraft.client.renderer.rendertype.RenderTypes::entitySolid);
         head = part.getChild("head");
         post = part.getChild("post");
         leftArmPeg = part.getChild("leftArmPeg");
@@ -45,6 +45,9 @@ public class ScarecrowModel extends Model
         rightArm = part.getChild("right_arm");
         rightLeg = part.getChild("right_leg");
         leftLeg = part.getChild("left_leg");
+        // 26.1: the whole root is drawn; 1.21.1 drew only the parts above, so hide the vanilla body and hat.
+        part.getChild("body").visible = false;
+        head.getChild("hat").visible = false;
     }
 
     public static LayerDefinition createMesh()
@@ -99,24 +102,4 @@ public class ScarecrowModel extends Model
         return LayerDefinition.create(meshdefinition,  128,  64 );
     }
 
-    @Override
-    public void renderToBuffer(
-      final @NotNull PoseStack stack,
-      final @NotNull VertexConsumer iVertexBuilder,
-      final int p_225598_3_,
-      final int p_225598_4_,
-      final int p_350308_)
-    {
-        head.render(stack, iVertexBuilder, p_225598_3_, p_225598_4_);
-        post.render(stack, iVertexBuilder, p_225598_3_, p_225598_4_);
-        leftArmPeg.render(stack, iVertexBuilder, p_225598_3_, p_225598_4_);
-        rightArmPeg.render(stack, iVertexBuilder, p_225598_3_, p_225598_4_);
-        torso.render(stack, iVertexBuilder, p_225598_3_, p_225598_4_);
-        rightLegPeg.render(stack, iVertexBuilder, p_225598_3_, p_225598_4_);
-        leftLegPeg.render(stack, iVertexBuilder, p_225598_3_, p_225598_4_);
-        leftArm.render(stack, iVertexBuilder, p_225598_3_, p_225598_4_);
-        rightArm.render(stack, iVertexBuilder, p_225598_3_, p_225598_4_);
-        rightLeg.render(stack, iVertexBuilder, p_225598_3_, p_225598_4_);
-        leftLeg.render(stack, iVertexBuilder, p_225598_3_, p_225598_4_);
-    }
 }

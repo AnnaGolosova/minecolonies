@@ -110,6 +110,6 @@ public class ModelAmazon extends AmazonModel<AbstractEntityMinecoloniesMonster>
             .texOffs(43, 33).addBox(-7.5F, -18.0F, -2.5F, 4.0F, 1.0F, 5.0F, false),
           PartPose.offset(5.0F, 24.0F, 0.0F));
 
-        return LayerDefinition.create(meshdefinition, 128, 128);
+        return LayerDefinition.create(com.minecolonies.api.client.render.modeltype.CitizenModel.fixHat(meshdefinition), 128, 128);
     }
 }

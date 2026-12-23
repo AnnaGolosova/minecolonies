@@ -87,7 +87,7 @@ public class ModelMummy extends EgyptianModel<AbstractEntityMinecoloniesMonster>
           CubeListBuilder.create().texOffs(40, 32).addBox(-2.0F, 0.0F, -2.0F, 4, 12, 4, new CubeDeformation(0.3F))
           , PartPose.offset(0.0F, 0.0F, 0.0F));
 
-        return LayerDefinition.create(meshdefinition,  64,  64 );
+        return LayerDefinition.create(com.minecolonies.api.client.render.modeltype.CitizenModel.fixHat(meshdefinition),  64,  64 );
     }
 
     /**
@@ -106,9 +106,10 @@ public class ModelMummy extends EgyptianModel<AbstractEntityMinecoloniesMonster>
     }
 
     @Override
-    public void setupAnim(AbstractEntityMinecoloniesMonster entityIn, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
+    public void setupAnim(com.minecolonies.api.client.render.modeltype.MonsterRenderState entityIn)
     {
-        super.setupAnim(entityIn, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+        super.setupAnim(entityIn);
+        final float ageInTicks = entityIn.ageInTicks;
         float f = 0.05F * Mth.sin((float) Math.PI * ageInTicks / 30.0F) % 2.0F;
         setRotateAngle(this.stripLeftA,
           -1.1F * this.leftArm.xRot + f,
