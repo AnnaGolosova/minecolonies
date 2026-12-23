@@ -254,7 +254,7 @@ public class EntityAIMournCitizen implements IStateAI
 
         if (closestEntity == null)
         {
-            closestEntity = this.citizen.level().getNearestEntity(EntityCitizen.class,
+            closestEntity = ((net.minecraft.server.level.ServerLevel) this.citizen.level()).getNearestEntity(EntityCitizen.class,
               TargetingConditions.DEFAULT,
               citizen,
               citizen.getX(),

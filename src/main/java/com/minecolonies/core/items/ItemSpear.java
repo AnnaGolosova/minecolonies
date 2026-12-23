@@ -85,7 +85,7 @@ public class ItemSpear extends TridentItem
      * @return true if the action can be performed.
      */
     @Override
-    public boolean canPerformAction(ItemStack stack, ItemAbility itemAbility)
+    public boolean canPerformAction(net.minecraft.world.item.ItemInstance stack, ItemAbility itemAbility)
     {
         return itemAbility == ItemAbilities.SWORD_SWEEP;
     }

@@ -289,7 +289,7 @@ public final class LootTableAnalyzer
         final AdventureData component = AdventureData.readFromItemStack(token);
         if (component != null)
         {
-            return toDrops(provider, component.entityType().getDefaultLootTable());
+            return component.entityType().getDefaultLootTable().map(key -> toDrops(provider, key)).orElse(java.util.List.of());
         }
         return Collections.emptyList();
     }
@@ -352,7 +352,7 @@ public final class LootTableAnalyzer
 
                     case "minecraft:set_potion":        // SetPotionFunction
                         final String id = GsonHelper.getAsString(function, "id");
-                        final Holder<Potion> potion = BuiltInRegistries.POTION.getHolder(Identifier.tryParse(id)).orElse(null);
+                        final Holder<Potion> potion = BuiltInRegistries.POTION.get(Identifier.tryParse(id)).orElse(null);
                         if (potion != null)
                         {
                             stack.update(DataComponents.POTION_CONTENTS, PotionContents.EMPTY, potion, PotionContents::withPotion);

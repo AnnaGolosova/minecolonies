@@ -472,13 +472,13 @@ public abstract class AbstractEntityMinecoloniesRaider extends AbstractEntityMin
                 }
 
                 final float raiderDamageEnchantLevel =
-                    player.getMainHandItem().getEnchantmentLevel(player.level().registryAccess().registry(Registries.ENCHANTMENT).get().getHolder(ModEnchants.raiderDamage).get());
+                    net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(ModEnchants.raiderDamage), player.getMainHandItem());
 
                 // Up to 7 damage are converted to health scaling damage, 7 is the damage of a diamond sword
                 float baseScalingDamage = Math.min(damage, MAX_SCALED_DAMAGE);
                 float totalWithScaled =
                     Math.max(damage, (damage - baseScalingDamage) + baseScalingDamage * HP_PERCENT_PER_DMG * this.getMaxHealth() * (1 + (raiderDamageEnchantLevel / 5)));
-                return super.hurt(damageSource, totalWithScaled);
+                return super.hurtServer(level, damageSource, totalWithScaled);
             }
         }
 

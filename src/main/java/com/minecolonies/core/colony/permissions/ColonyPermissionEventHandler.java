@@ -423,7 +423,7 @@ public class ColonyPermissionEventHandler
                 }
 
                 final ItemStack stack = event.getItemStack();
-                if (ItemStackUtils.isEmpty(stack) || stack.getFoodProperties(event.getEntity()) != null)
+                if (ItemStackUtils.isEmpty(stack) || stack.get(net.minecraft.core.component.DataComponents.FOOD) != null)
                 {
                     return;
                 }

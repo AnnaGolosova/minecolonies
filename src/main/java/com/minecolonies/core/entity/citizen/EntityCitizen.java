@@ -1426,7 +1426,7 @@ public class EntityCitizen extends AbstractEntityCitizen implements IThreatTable
             }
         }
 
-        boolean result = super.hurtServer(level, damageSource, damageInc);
+        boolean result = super.hurtServer((ServerLevel) level(), damageSource, damageInc);
         if (!result)
         {
             // 26.1: vanilla blocking already fired the shield event inside hurtServer, only read the blocked amount here.

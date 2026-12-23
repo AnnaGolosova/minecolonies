@@ -133,7 +133,7 @@ public abstract class AbstractEntityAIRequestSmelter<J extends AbstractJobCrafte
                     {
                         if ((furnace.litTimeRemaining > 0))
                         {
-                            FurnaceBlockEntity.serverTick(furnace.getLevel(), entity.getBlockPos(), entity.getBlockState(), furnace);
+                            FurnaceBlockEntity.serverTick((net.minecraft.server.level.ServerLevel) furnace.getLevel(), entity.getBlockPos(), entity.getBlockState(), furnace);
                         }
                     }
                 }

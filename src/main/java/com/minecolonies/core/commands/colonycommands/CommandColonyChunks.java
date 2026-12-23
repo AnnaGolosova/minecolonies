@@ -36,10 +36,10 @@ public class CommandColonyChunks implements IMCColonyOfficerCommand
 
         for (final Long chunkLong : colony.getLoadedChunks())
         {
-            final SortedArraySet<Ticket<?>> tickets = context.getSource().getLevel().getChunkSource().chunkMap.getDistanceManager().tickets.get((long) chunkLong);
+            final java.util.List<Ticket> tickets = context.getSource().getLevel().getChunkSource().ticketStorage.getTickets(chunkLong);
             if (tickets != null)
             {
-                for (final Ticket<?> ticket : tickets)
+                for (final Ticket ticket : tickets)
                 {
                     types.add(ticket.getType());
                 }

@@ -311,7 +311,7 @@ public class ExpeditionLog
         {
             final CompoundTag mob = mobs.getCompoundOrEmpty(i);
             final Identifier type = Identifier.parse(mob.getStringOr(TAG_TYPE, ""));
-            final EntityType<?> entityType = BuiltInRegistries.ENTITY_TYPE.get(type);
+            final EntityType<?> entityType = BuiltInRegistries.ENTITY_TYPE.getValue(type);
             if (entityType != null)
             {
                 this.mobs.put(entityType, mob.getIntOr(TAG_COUNT, 0));

@@ -768,7 +768,7 @@ public final class StandardRequests
                                                           .getCompatibilityManager()
                                                           .getListOfAllItems()
                                                           .stream()
-                                                          .filter(FurnaceBlockEntity::isFuel)
+                                                          .filter(com.minecolonies.api.util.LegacyCompat::isFuel)
                                                           .collect(Collectors.toList()));
             }
 

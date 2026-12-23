@@ -242,7 +242,7 @@ public class ColonyIdArgument extends MultipleOptionsArgument<Integer>
             final Optional<GameProfile> profile = source.getServer().services().nameToIdCache().get(value).map(nameAndId -> new com.mojang.authlib.GameProfile(nameAndId.id(), nameAndId.name()));
             if (profile.isPresent())
             {
-                return resolveByOwner(source, profile.get().getId());
+                return resolveByOwner(source, profile.get().id());
             }
             throw ERROR_UNKNOWN_PLAYER.create();
         }

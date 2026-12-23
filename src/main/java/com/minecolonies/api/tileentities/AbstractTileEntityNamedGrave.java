@@ -103,17 +103,13 @@ public class AbstractTileEntityNamedGrave extends BlockEntity
     @Override
     public void onDataPacket(final Connection net, final ValueInput input)
     {
-        final CompoundTag packetTag = ValueIOBridge.toCompound(input);
-        final HolderLookup.Provider provider = input.lookup();
-        this.loadAdditional(packetTag, provider);
+        this.loadAdditional(input);
     }
 
     @Override
     public void handleUpdateTag(final ValueInput input)
     {
-        final CompoundTag tag = ValueIOBridge.toCompound(input);
-        final HolderLookup.Provider provider = input.lookup();
-        this.loadAdditional(tag, provider);
+        this.loadAdditional(input);
     }
 
     @Override

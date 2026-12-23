@@ -72,8 +72,7 @@ public class BlockColonyFlagWallBanner extends AbstractColonyFlagBanner<BlockCol
         return CODEC;
     }
 
-    @Override
-    public String getDescriptionId() { return this.asItem().getDescriptionId(); }
+    // TODO 26.1 port: getDescriptionId is final now; give the wall banner the item name through its Properties.
 
     @Override
     public boolean canSurvive(BlockState state, LevelReader worldIn, BlockPos pos)

@@ -86,9 +86,9 @@ public class CombatUtils
         final double zVector = target.getZ() - arrow.getZ();
         final double distance = Mth.sqrt((float) (xVector * xVector + zVector * zVector));
         final double dist3d = Mth.sqrt((float) (yVector * yVector + xVector * xVector + zVector * zVector));
-        final double distanceMultiplier = arrow.shotFromCrossbow() ? 0.05 : AIM_SLIGHTLY_HIGHER_MULTIPLIER;
+        final double distanceMultiplier = isCrossbowArrow(arrow) ? 0.05 : AIM_SLIGHTLY_HIGHER_MULTIPLIER;
         arrow.shoot(xVector, yVector + distance * distanceMultiplier, zVector, (float) (ARROW_SPEED * 1 + (dist3d / SPEED_FOR_DIST)), (float) hitChance);
-        if (arrow.shotFromCrossbow())
+        if (isCrossbowArrow(arrow))
         {
             target.playSound(SoundEvents.CROSSBOW_SHOOT, 1.0F, 1.0F / (target.level().getRandom().nextFloat() * 0.4F + 0.8F));
         }
@@ -124,5 +124,14 @@ public class CombatUtils
                 }
             }
         }
+    }
+
+    /**
+     * AbstractArrow#shotFromCrossbow was removed in 1.21.2; the arrow keeps the weapon it was fired from.
+     */
+    private static boolean isCrossbowArrow(final net.minecraft.world.entity.projectile.arrow.AbstractArrow arrow)
+    {
+        final ItemStack weapon = arrow.getWeaponItem();
+        return weapon != null && weapon.getItem() instanceof net.minecraft.world.item.CrossbowItem;
     }
 }

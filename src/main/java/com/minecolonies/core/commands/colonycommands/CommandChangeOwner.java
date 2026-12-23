@@ -50,7 +50,7 @@ public class CommandChangeOwner implements IMCColonyOfficerCommand
 
         colony.getPermissions().setOwner(player);
 
-        context.getSource().sendSuccess(() -> Component.translatableEscape(CommandTranslationConstants.COMMAND_OWNER_CHANGE_SUCCESS, profile.name(), colony.name()), true);
+        context.getSource().sendSuccess(() -> Component.translatableEscape(CommandTranslationConstants.COMMAND_OWNER_CHANGE_SUCCESS, profile.name(), colony.getName()), true);
         return 1;
     }
 

@@ -246,10 +246,7 @@ public class TileEntityDecorationController extends BlockEntity implements IBlue
     @Override
     public void onDataPacket(final Connection net, final ValueInput input)
     {
-        final CompoundTag packetTag = ValueIOBridge.toCompound(input);
-        final HolderLookup.Provider provider = input.lookup();
-        final CompoundTag compound = packetTag;
-        this.loadAdditional(compound, provider);
+        this.loadAdditional(input);
     }
 
     @Override

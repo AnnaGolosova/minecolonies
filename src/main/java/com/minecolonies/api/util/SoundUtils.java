@@ -204,7 +204,7 @@ public final class SoundUtils
         }
         else
         {
-            player.playNotifySound(SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.NEUTRAL, 1.0f, 1.0f);
+            com.ldtteam.structurize.util.Utils.playNotifySound(player, SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.NEUTRAL, 1.0f, 1.0f);
         }
     }
 
@@ -228,7 +228,7 @@ public final class SoundUtils
         }
         else
         {
-            player.playNotifySound(SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), SoundSource.NEUTRAL, 1.0f, 0.3f);
+            com.ldtteam.structurize.util.Utils.playNotifySound(player, SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), SoundSource.NEUTRAL, 1.0f, 0.3f);
         }
     }
 

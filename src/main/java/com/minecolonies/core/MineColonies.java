@@ -71,7 +71,6 @@ import com.minecolonies.core.placementhandlers.main.SuppliesHandler;
 import com.minecolonies.core.placementhandlers.main.SurvivalHandler;
 import com.minecolonies.core.research.GlobalResearchTreeMessage;
 import com.minecolonies.core.structures.MineColoniesStructures;
-import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.world.entity.animal.equine.Horse;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
@@ -82,7 +81,6 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.fml.javafmlmod.FMLModContainer;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
@@ -116,6 +114,7 @@ public class MineColonies
 
         ModArgumentTypes.ARGUMENT_TYPES.register(modBus);
         TileEntityInitializer.BLOCK_ENTITIES.register(modBus);
+        com.minecolonies.api.util.constant.ColonyConstants.TICKET_TYPES.register(modBus);
         AdvancementTriggers.DEFERRED_REGISTER.register(modBus);
         ModIngredientTypeInitializer.DEFERRED_REGISTER.register(modBus);
         ModContainerInitializers.CONTAINERS.register(modBus);
@@ -186,7 +185,8 @@ public class MineColonies
              }
         }
 
-        modBus.addListener(GatherDataHandler::dataGeneratorSetup);
+        // TODO 26.1 port: data generators are excluded from the build until they are ported.
+        // modBus.addListener(GatherDataHandler::dataGeneratorSetup);
 
         modBus.register(this.getClass());
 
@@ -481,18 +481,19 @@ public class MineColonies
         ItemSettingMessage.TYPE.register(registry);
     }
 
-    @SubscribeEvent
-    static void onRegisterClientExtensions(RegisterClientExtensionsEvent event)
-    {
-        event.registerItem(new IClientItemExtensions() {
-            @NotNull
-            @Override
-            public BlockEntityWithoutLevelRenderer getCustomRenderer()
-            {
-                return new SpearItemTileEntityRenderer();
-            }
-        }, ModItems.spear);
-    }
+    // TODO 26.1 port (client stage): the spear item renderer moves to a special model renderer; BlockEntityWithoutLevelRenderer is gone.
+    // @SubscribeEvent
+    // static void onRegisterClientExtensions(RegisterClientExtensionsEvent event)
+    // {
+    //     event.registerItem(new IClientItemExtensions() {
+    //         @NotNull
+    //         @Override
+    //         public BlockEntityWithoutLevelRenderer getCustomRenderer()
+    //         {
+    //             return new SpearItemTileEntityRenderer();
+    //         }
+    //     }, ModItems.spear);
+    // }
 
     /**
      * Report known incompatibilities to the log.

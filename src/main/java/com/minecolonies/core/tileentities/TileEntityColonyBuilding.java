@@ -285,15 +285,13 @@ public class TileEntityColonyBuilding extends AbstractTileEntityColonyBuilding i
     @Override
     public CompoundTag getUpdateTag(@NotNull final HolderLookup.Provider provider)
     {
-        return saveWithId(provider);
+        return ValueIOBridge.saveWithId(this, provider);
     }
 
     @Override
     public void handleUpdateTag(final ValueInput input)
     {
-        final CompoundTag tag = ValueIOBridge.toCompound(input);
-        final HolderLookup.Provider provider = input.lookup();
-        this.loadAdditional(tag, provider);
+        this.loadAdditional(input);
     }
 
     @Override

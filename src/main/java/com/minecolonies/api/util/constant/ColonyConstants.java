@@ -32,7 +32,11 @@ public final class ColonyConstants
     /**
      * Specific ticket type for minecolonies tickets.
      */
-    public static final TicketType<ChunkPos> KEEP_LOADED_TYPE = TicketType.create(TICKET_ID, Comparator.comparingLong(ChunkPos::toLong));
+    public static final net.neoforged.neoforge.registries.DeferredRegister<TicketType> TICKET_TYPES =
+      net.neoforged.neoforge.registries.DeferredRegister.create(net.minecraft.core.registries.Registries.TICKET_TYPE, Constants.MOD_ID);
+    /** Keeps colony chunks loaded and ticking; not persisted, colonies add it again when they load. */
+    public static final net.neoforged.neoforge.registries.DeferredHolder<TicketType, TicketType> KEEP_LOADED_TYPE =
+      TICKET_TYPES.register("initial_chunkload", () -> new TicketType(TicketType.NO_TIMEOUT, TicketType.FLAG_LOADING | TicketType.FLAG_SIMULATION));
 
     //  Settings
     /**

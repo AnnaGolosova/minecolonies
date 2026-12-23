@@ -272,7 +272,7 @@ public class ColonyBorderMapping
         private JourneymapOptions.BorderStyle loadedStyle = JourneymapOptions.BorderStyle.HIDDEN;
 
         private static final Codec<Set<ChunkPos>> CODEC_SET_CHUNKPOSLONG =
-                Codec.LONG.xmap(ChunkPos::new, ChunkPos::toLong)
+                Codec.LONG.xmap(ChunkPos::unpack, ChunkPos::pack)
                         .listOf().xmap(HashSet::new, ArrayList::new);
         static final Codec<ColonyBorderOverlay> CODEC =
                 RecordCodecBuilder.create(instance -> instance.group(
@@ -415,7 +415,7 @@ public class ColonyBorderMapping
 
             int pure = ARGB.color(a, r == max ? 255 : 0, g == max ? 255 : 0, b == max ? 255 : 0);
 
-            return ARGB.lerp(0.25f, colour, pure);
+            return ARGB.srgbLerp(0.25f, colour, pure);
         }
 
         /** Update the map overlays if needed */

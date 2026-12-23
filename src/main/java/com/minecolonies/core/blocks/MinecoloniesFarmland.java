@@ -172,7 +172,7 @@ public class MinecoloniesFarmland extends AbstractBlockMinecolonies<Minecolonies
     @Override
     public void fallOn(final Level level, final BlockState state, final BlockPos pos, final Entity entity, final double light)
     {
-        if (!level.isClientSide() && CommonHooks.onFarmlandTrample(level, pos, Blocks.DIRT.defaultBlockState(), light, entity))
+        if (!level.isClientSide() && CommonHooks.onFarmlandTrample((net.minecraft.server.level.ServerLevel) level, pos, Blocks.DIRT.defaultBlockState(), light, entity))
         {
             turnToDirt(entity, state, level, pos);
         }

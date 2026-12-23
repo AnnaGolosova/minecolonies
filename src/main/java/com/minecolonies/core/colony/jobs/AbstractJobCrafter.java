@@ -118,7 +118,7 @@ public abstract class AbstractJobCrafter<AI extends AbstractEntityAIBasic<J, ? e
         final ListTag items = new ListTag();
         for (final Map.Entry<ItemStorage, Integer> item : secondaryOutputs.object2IntEntrySet())
         {
-            items.add(item.getKey().getItemStack().copyWithCount(item.getValue()).save(provider));
+            items.add(com.minecolonies.api.util.ItemStackNbt.save(item.getKey().getItemStack().copyWithCount(item.getValue()), provider));
         }
         compound.put(NbtTagConstants.TAG_SECONDARY_OUTPUTS, items);
         return compound;

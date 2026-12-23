@@ -205,7 +205,7 @@ public class ItemAssistantHammer extends AbstractItemMinecolonies
             useOnBlock(player, interactPos);
         }
 
-        return InteractionResultHolder.success(player.getMainHandItem());
+        return InteractionResult.SUCCESS;
     }
 
     /**
@@ -225,7 +225,7 @@ public class ItemAssistantHammer extends AbstractItemMinecolonies
     {
         final BlockPos.MutableBlockPos workPos = new BlockPos.MutableBlockPos();
         boolean areBlocksToBuildNearby = false;
-        player.getCooldowns().addCooldown(this, 5);
+        player.getCooldowns().addCooldown(this.getDefaultInstance(), 5);
 
         for (int currentDistance = 0; currentDistance <= reach; currentDistance++)
         {

@@ -276,7 +276,7 @@ public final class EntityUtils
                 spawnPoint = new BlockPos(x, y, z);
             }
 
-            entity.moveTo(
+            entity.snapTo(
               spawnPoint.getX() + MIDDLE_BLOCK_OFFSET,
               spawnPoint.getY(),
               spawnPoint.getZ() + MIDDLE_BLOCK_OFFSET,
@@ -312,7 +312,7 @@ public final class EntityUtils
      */
     public static boolean isFlying(final LivingEntity target)
     {
-        return target != null && (target.hasImpulse || !target.onGround()) && target.fallDistance <= 0.1f && target.level().isEmptyBlock(target.blockPosition().below(2));
+        return target != null && (target.needsSync || !target.onGround()) && target.fallDistance <= 0.1f && target.level().isEmptyBlock(target.blockPosition().below(2));
     }
 
     /**

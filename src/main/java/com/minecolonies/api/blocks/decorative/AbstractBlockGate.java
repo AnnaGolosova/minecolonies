@@ -349,7 +349,7 @@ public abstract class AbstractBlockGate extends DoorBlock implements LiquidBlock
     }
 
     @Override
-    public VoxelShape getOcclusionShape(BlockState state, BlockGetter worldIn, BlockPos pos)
+    public VoxelShape getOcclusionShape(BlockState state)
     {
         return getShapeForState(state);
     }
@@ -510,7 +510,7 @@ public abstract class AbstractBlockGate extends DoorBlock implements LiquidBlock
 
     @Override
     public boolean canPlaceLiquid(
-        @Nullable Player player,
+        @Nullable net.minecraft.world.entity.LivingEntity player,
         @NotNull final BlockGetter blockGetter,
         @NotNull final BlockPos pos,
         @NotNull final BlockState state,

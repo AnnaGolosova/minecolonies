@@ -143,7 +143,7 @@ public class WorkerBuildingModule extends AbstractAssignedCitizenModule
         else if (compound.contains(getModuleSerializationIdentifier()))
         {
             final CompoundTag jobCompound = compound.getCompoundOrEmpty(jobEntry.getKey().toString());
-            final int[] residentIds = jobCompound.getIntArray(TAG_WORKING_RESIDENTS).orElseGet(() -> new int[0]).orElseGet(() -> new int[0]).orElseGet(() -> new int[0]).orElseGet(() -> new int[0]);
+            final int[] residentIds = jobCompound.getIntArray(TAG_WORKING_RESIDENTS).orElseGet(() -> new int[0]);
             for (final int citizenId : residentIds)
             {
                 final ICitizenData citizen = building.getColony().getCitizenManager().getCivilian(citizenId);
@@ -155,7 +155,7 @@ public class WorkerBuildingModule extends AbstractAssignedCitizenModule
         }
         else
         {
-            final int[] residentIds = compound.getIntArray(TAG_WORKING_RESIDENTS).orElseGet(() -> new int[0]).orElseGet(() -> new int[0]).orElseGet(() -> new int[0]).orElseGet(() -> new int[0]);
+            final int[] residentIds = compound.getIntArray(TAG_WORKING_RESIDENTS).orElseGet(() -> new int[0]);
             for (final int citizenId : residentIds)
             {
                 final ICitizenData citizen = building.getColony().getCitizenManager().getCivilian(citizenId);
