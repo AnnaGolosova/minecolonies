@@ -1,5 +1,6 @@
 package com.minecolonies.core.event;
 
+import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import com.minecolonies.api.blocks.AbstractBlockHut;
 import com.minecolonies.api.blocks.ModBlocks;
 import com.minecolonies.api.blocks.interfaces.IRSComponentBlock;
@@ -434,7 +435,7 @@ public class EventHandler
      * @param event the event.
      */
     @SubscribeEvent
-    public static void onBlockBreak(@NotNull final BlockEvent.BreakEvent event)
+    public static void onBlockBreak(@NotNull final BreakBlockEvent event)
     {
         if (event.getLevel().isClientSide() || !(event.getLevel() instanceof Level))
         {

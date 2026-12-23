@@ -1,5 +1,6 @@
 package com.minecolonies.core.event;
 
+import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import com.minecolonies.api.colony.IColony;
 import com.minecolonies.api.colony.buildings.IBuilding;
 import com.minecolonies.api.colony.buildings.registry.BuildingEntry;
@@ -55,12 +56,12 @@ public class QuestObjectiveEventHandler
     private static final Map<Block, Map<UUID, List<IQuestInstance>>> placeBlockObjectives = new HashMap<>();
 
     /**
-     * BlockEvent.BreakEvent handler.
+     * BreakBlockEvent handler.
      *
-     * @param event BlockEvent.BreakEvent
+     * @param event BreakBlockEvent
      */
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void on(final BlockEvent.BreakEvent event)
+    public static void on(final BreakBlockEvent event)
     {
         final LevelAccessor world = event.getLevel();
         if (world.isClientSide())
@@ -115,7 +116,7 @@ public class QuestObjectiveEventHandler
     /**
      * BlockEvent.Place handler.
      *
-     * @param event BlockEvent.BreakEvent
+     * @param event BreakBlockEvent
      */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void on(final BlockEvent.EntityPlaceEvent event)

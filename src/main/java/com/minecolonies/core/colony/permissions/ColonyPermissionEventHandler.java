@@ -1,5 +1,6 @@
 package com.minecolonies.core.colony.permissions;
 
+import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import com.minecolonies.api.util.IItemHandlerCapProvider;
 import com.ldtteam.structurize.items.ItemScanTool;
 import com.ldtteam.structurize.placement.handlers.placement.PlacementHandlers.ContainerPlacementHandler;
@@ -233,12 +234,12 @@ public class ColonyPermissionEventHandler
 
 
     /**
-     * BlockEvent.BreakEvent handler.
+     * BreakBlockEvent handler.
      *
-     * @param event BlockEvent.BreakEvent
+     * @param event BreakBlockEvent
      */
     @SubscribeEvent
-    public void on(final BlockEvent.BreakEvent event)
+    public void on(final BreakBlockEvent event)
     {
         if (!(event.getPlayer().level() instanceof final ServerLevel world))
         {
