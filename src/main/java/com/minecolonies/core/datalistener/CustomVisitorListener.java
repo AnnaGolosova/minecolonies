@@ -69,6 +69,23 @@ public class CustomVisitorListener extends SimpleJsonResourceReloadListener<Json
     protected void apply(
       final Map<Identifier, JsonElement> jsonElementMap, final ResourceManager resourceManager, final ProfilerFiller profiler)
     {
+        // 26.1: runs after the default item components are bound, see DeferredReload.
+        DeferredReload.defer(() -> applyNow(jsonElementMap, resourceManager, profiler));
+    }
+
+    @Override
+    public void injectContext(final net.neoforged.neoforge.common.conditions.ICondition.IContext context, final net.minecraft.core.HolderLookup.Provider registryLookup)
+    {
+        // Keep the context of the last data load: NeoForge clears it when the reload ends, before applyNow runs.
+        if (context != net.neoforged.neoforge.common.conditions.ICondition.IContext.EMPTY)
+        {
+            super.injectContext(context, registryLookup);
+        }
+    }
+
+    private void applyNow(
+      final Map<Identifier, JsonElement> jsonElementMap, final ResourceManager resourceManager, final ProfilerFiller profiler)
+    {
         visitorDataPack = ImmutableList.of();
         for (final Map.Entry<Identifier, JsonElement> entry : jsonElementMap.entrySet())
         {

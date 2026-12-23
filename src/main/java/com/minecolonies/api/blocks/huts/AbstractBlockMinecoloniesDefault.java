@@ -51,6 +51,7 @@ public abstract class AbstractBlockMinecoloniesDefault<B extends AbstractBlockMi
     @Override
     public B registerBlock(final Registry<Block> registry)
     {
+        com.minecolonies.api.util.BlockIds.fix(this, getRegistryName());
         Registry.register(registry, getRegistryName(), this);
         return (B) this;
     }
@@ -58,6 +59,7 @@ public abstract class AbstractBlockMinecoloniesDefault<B extends AbstractBlockMi
     @Override
     public void registerBlockItem(final Registry<Item> registry, final Item.Properties properties)
     {
+        com.minecolonies.api.util.BlockIds.itemProps(properties, getRegistryName());
         Registry.register(registry, getRegistryName(), new BlockItem(this, properties));
     }
 }

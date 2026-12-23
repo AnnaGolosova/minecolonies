@@ -64,7 +64,7 @@ public class BlockScarecrow extends AbstractBlockMinecoloniesDefault<BlockScarec
      */
     public BlockScarecrow()
     {
-        super(Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(HARDNESS, RESISTANCE));
+        super(com.minecolonies.api.util.BlockIds.placeholder(Properties.of()).mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(HARDNESS, RESISTANCE));
         this.registerDefaultState(this.defaultBlockState().setValue(FACING, Direction.NORTH).setValue(HALF, DoubleBlockHalf.LOWER).setValue(LANTERN, false));
     }
 

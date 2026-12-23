@@ -66,6 +66,8 @@ dependencies {
 }
 
 tasks.named('processResources', ProcessResources) {
+    // src/main/resources and src/datagen/generated overlap (for example models/item/cooked_rice.json); the first copy wins
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     def props = [version: project.version, fml_range: '[4,)', forgeMinVersion: '26.1.2', minecraft_range: '[26.1.2, 27)',
                  blockUI_version: '26.1.2-meadowmark', domumOrnamentumVersion: '26.1.2-meadowmark', structurize_version: '26.1.2-meadowmark',
                  jei_version: '29.2.0.21', jmapVersion: '26.1', dynamicTreesVersion: '0']

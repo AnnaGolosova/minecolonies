@@ -85,14 +85,14 @@ public class DefaultCropsLootProvider implements LootTableSubProvider
                                 .when(ModLootConditions.HAS_GOLDEN_HOE)
                                 .when(LootItemRandomChanceCondition.randomChance(chance * 2.5f)))
                         .otherwise(LootItem.lootTableItem(crop)
-                                .when(ModLootConditions.HAS_HOE
+                                .when(ModLootConditions.hasHoe()
                                         .and(ModLootConditions.HAS_NETHERITE_HOE.invert())
                                         .and(ModLootConditions.HAS_DIAMOND_HOE.invert())
                                         .and(ModLootConditions.HAS_IRON_HOE.invert())
                                         .and(ModLootConditions.HAS_GOLDEN_HOE.invert()))
                                 .when(LootItemRandomChanceCondition.randomChance(chance * 2f)))
                         .otherwise(LootItem.lootTableItem(crop)
-                                .when(ModLootConditions.HAS_HOE.invert())
+                                .when(ModLootConditions.hasHoe().invert())
                                 .when(LootItemRandomChanceCondition.randomChance(chance))));
                 table.withPool(pool);
             }

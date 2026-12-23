@@ -91,7 +91,7 @@ public class MinecoloniesCropBlock extends AbstractBlockMinecolonies<Minecolonie
      */
     public MinecoloniesCropBlock(final String blockName, final Block preferredFarmland, final List<Block> droppedFrom, @Nullable final TagKey<Biome> preferredBiome)
     {
-        super(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY));
+        super(com.minecolonies.api.util.BlockIds.placeholder(BlockBehaviour.Properties.of()).mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY));
         this.registerDefaultState(this.stateDefinition.any().setValue(AGE, 0));
         this.blockId = new Identifier(Constants.MOD_ID, blockName);
         this.preferredFarmland = preferredFarmland;
@@ -227,6 +227,7 @@ public class MinecoloniesCropBlock extends AbstractBlockMinecolonies<Minecolonie
     @Override
     public void registerBlockItem(final Registry<Item> registry, final Item.Properties properties)
     {
+        com.minecolonies.api.util.BlockIds.itemProps(properties, getRegistryName());
         Registry.register(registry, getRegistryName(), new ItemCrop(this, properties, preferredBiome));
     }
 

@@ -74,9 +74,7 @@ public class PlayAudioMessage extends AbstractClientPlayMessage
     @Override
     protected void onExecute(final IPayloadContext ctxIn, final Player player)
     {
-        Minecraft.getInstance().getSoundManager().play(new SimpleSoundInstance(
-          soundEvent, category,
-            1.0F, 1.0F, RandomSource.create(), false, 0, SoundInstance.Attenuation.NONE, player.getX(), player.getY(), player.getZ(), true));
+        com.minecolonies.core.client.ClientMessageHandlers.playAudio(soundEvent, category, player.getX(), player.getY(), player.getZ());
     }
 
     /**

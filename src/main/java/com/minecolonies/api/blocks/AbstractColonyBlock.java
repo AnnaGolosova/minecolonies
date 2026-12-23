@@ -96,7 +96,7 @@ public abstract class AbstractColonyBlock<B extends AbstractColonyBlock<B>> exte
      */
     public AbstractColonyBlock()
     {
-        super(Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(HARDNESS, RESISTANCE).noOcclusion());
+        super(com.minecolonies.api.util.BlockIds.placeholder(Properties.of()).mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(HARDNESS, RESISTANCE).noOcclusion());
         this.registerDefaultState(this.defaultBlockState().setValue(FACING, Direction.NORTH));
         this.name = getHutName();
     }
@@ -284,6 +284,7 @@ public abstract class AbstractColonyBlock<B extends AbstractColonyBlock<B>> exte
     @Override
     public B registerBlock(final Registry<Block> registry)
     {
+        com.minecolonies.api.util.BlockIds.fix(this, getRegistryName());
         Registry.register(registry, getRegistryName(), this);
         return (B) this;
     }

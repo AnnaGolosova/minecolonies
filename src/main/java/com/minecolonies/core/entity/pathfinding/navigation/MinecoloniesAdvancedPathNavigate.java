@@ -577,7 +577,9 @@ public class MinecoloniesAdvancedPathNavigate extends AbstractAdvancedPathNaviga
     @Override
     protected PathFinder createPathFinder(final int p_179679_1_)
     {
-        return null;
+        // 26.1: PathNavigation calls setCaptureDebug on the path finder in its constructor, so it must not be null.
+        // MineColonies does its own pathfinding; this vanilla one is never used to find paths.
+        return new PathFinder(new net.minecraft.world.level.pathfinder.WalkNodeEvaluator(), p_179679_1_);
     }
 
     @Override

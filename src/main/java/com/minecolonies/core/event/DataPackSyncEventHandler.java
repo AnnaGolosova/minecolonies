@@ -49,6 +49,18 @@ public class DataPackSyncEventHandler
         private static boolean loaded = false;
 
         /**
+         * 26.1: item components (durability, tools, armor) are bound when the game data loads, so the equipment tiers
+         * are set up when they are bound instead of in common setup. Runs on both sides; registering a tier is idempotent.
+         *
+         * @param event the components bound event.
+         */
+        @SubscribeEvent
+        public static void onComponentsBound(final net.neoforged.neoforge.event.DefaultDataComponentsBoundEvent event)
+        {
+            com.minecolonies.api.equipment.ModEquipmentTypes.initRegisterEquipmentTiers();
+        }
+
+        /**
          * Updates internal caches of vanilla recipes and tags.
          * This is only called server-side, after JsonReloadListeners have finished.
          *

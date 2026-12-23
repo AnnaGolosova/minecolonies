@@ -50,7 +50,7 @@ public class BlockBarrel extends AbstractBlockBarrel<BlockBarrel> implements Ent
 
     public BlockBarrel()
     {
-        this(Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(BLOCK_HARDNESS, RESISTANCE));
+        this(com.minecolonies.api.util.BlockIds.placeholder(Properties.of()).mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(BLOCK_HARDNESS, RESISTANCE));
     }
 
     public BlockBarrel(final Properties properties)

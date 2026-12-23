@@ -53,7 +53,7 @@ public class BlockColonyFlagWallBanner extends AbstractColonyFlagBanner<BlockCol
     public BlockColonyFlagWallBanner()
     {
         this(DyeColor.WHITE,
-            Properties.of().mapColor(MapColor.WOOD)
+            com.minecolonies.api.util.BlockIds.placeholder(Properties.of()).mapColor(MapColor.WOOD)
               .sound(SoundType.WOOD)
                 .noCollision()
                 .strength(1F)

@@ -132,7 +132,7 @@ public abstract class AbstractBlockHut<B extends AbstractBlockHut<B>> extends Ab
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public List<MutableComponent> getRequirements(final ClientLevel level, final BlockPos pos, final LocalPlayer player)
+    public List<MutableComponent> getRequirements(final net.minecraft.world.level.Level level, final BlockPos pos, final net.minecraft.world.entity.player.Player player)
     {
         final List<MutableComponent> requirements = new ArrayList<>();
         final IColonyView colonyView = IColonyManager.getInstance().getClosestColonyView(level, pos);
@@ -165,7 +165,7 @@ public abstract class AbstractBlockHut<B extends AbstractBlockHut<B>> extends Ab
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public boolean areRequirementsMet(final ClientLevel level, final BlockPos pos, final LocalPlayer player)
+    public boolean areRequirementsMet(final net.minecraft.world.level.Level level, final BlockPos pos, final net.minecraft.world.entity.player.Player player)
     {
         if (player.isCreative())
         {
@@ -354,6 +354,7 @@ public abstract class AbstractBlockHut<B extends AbstractBlockHut<B>> extends Ab
     @Override
     public void registerBlockItem(final Registry<Item> registry, final Item.Properties properties)
     {
+        com.minecolonies.api.util.BlockIds.itemProps(properties, getRegistryName());
         Registry.register(registry, getRegistryName(), new ItemBlockHut(this, properties));
     }
 

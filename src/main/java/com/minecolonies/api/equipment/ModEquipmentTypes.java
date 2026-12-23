@@ -251,8 +251,13 @@ public class ModEquipmentTypes
         catch (Exception e)
         {
             // In case something goes wrong with fetching durability references, we can still continue and just won't have durability based tiers for those items.
-            Log.getLogger().error("Failed to fetch getMaxDamage references for equipment tier registration, durability based tiers for certain items will not be registered.", e);
-            return;
+            // 26.1: item components are bound after registration; fall back to the vanilla 26.1.2 durabilities.
+            Log.getLogger().info("Item components not bound yet, using vanilla durabilities for the equipment tiers.");
+            bowRef = 384;
+            rodRef = 64;
+            shearsRef = 238;
+            shieldRef = 336;
+            flintRef = 64;
         }
         
 

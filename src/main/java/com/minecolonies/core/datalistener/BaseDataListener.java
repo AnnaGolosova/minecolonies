@@ -68,6 +68,25 @@ public abstract class BaseDataListener<T> extends SimpleJsonResourceReloadListen
         @NotNull final ResourceManager resourceManager,
         @NotNull final ProfilerFiller profilerFiller)
     {
+        // 26.1: runs after the default item components are bound, see DeferredReload.
+        DeferredReload.defer(() -> applyNow(jsonElementMap, resourceManager, profilerFiller));
+    }
+
+    @Override
+    public void injectContext(final net.neoforged.neoforge.common.conditions.ICondition.IContext context, final net.minecraft.core.HolderLookup.Provider registryLookup)
+    {
+        // Keep the context of the last data load: NeoForge clears it when the reload ends, before applyNow runs.
+        if (context != net.neoforged.neoforge.common.conditions.ICondition.IContext.EMPTY)
+        {
+            super.injectContext(context, registryLookup);
+        }
+    }
+
+    private void applyNow(
+        @NotNull final Map<Identifier, JsonElement> jsonElementMap,
+        @NotNull final ResourceManager resourceManager,
+        @NotNull final ProfilerFiller profilerFiller)
+    {
         Log.getLogger().info("[{} Loader]: Starting reload...", name);
 
         long start = System.nanoTime();

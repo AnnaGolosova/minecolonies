@@ -82,7 +82,7 @@ public class BlockPlantationField extends AbstractBlockMinecoloniesHorizontal<Bl
      */
     public BlockPlantationField()
     {
-        this(Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(BLOCK_HARDNESS, RESISTANCE));
+        this(com.minecolonies.api.util.BlockIds.placeholder(Properties.of()).mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(BLOCK_HARDNESS, RESISTANCE));
     }
 
     public BlockPlantationField(final Properties properties)

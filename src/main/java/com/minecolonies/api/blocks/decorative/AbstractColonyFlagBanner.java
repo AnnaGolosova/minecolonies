@@ -68,6 +68,7 @@ public abstract class AbstractColonyFlagBanner<B extends AbstractColonyFlagBanne
     @Override
     public AbstractColonyFlagBanner<B> registerBlock(final Registry<Block> registry)
     {
+        com.minecolonies.api.util.BlockIds.fix(this, getRegistryName());
         Registry.register(registry, getRegistryName(), this);
         return this;
     }
@@ -75,6 +76,7 @@ public abstract class AbstractColonyFlagBanner<B extends AbstractColonyFlagBanne
     @Override
     public void registerBlockItem(final Registry<Item> registry, final Item.Properties properties)
     {
+        com.minecolonies.api.util.BlockIds.itemProps(properties, getRegistryName());
         // Occurs in ModItems.
     }
 }

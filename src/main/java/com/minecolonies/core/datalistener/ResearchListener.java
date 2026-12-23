@@ -163,6 +163,22 @@ public class ResearchListener extends SimpleJsonResourceReloadListener<JsonEleme
     @Override
     protected void apply(@NotNull final Map<Identifier, JsonElement> object, @NotNull final ResourceManager resourceManagerIn, @NotNull final ProfilerFiller profilerIn)
     {
+        // 26.1: runs after the default item components are bound, see DeferredReload.
+        DeferredReload.defer(() -> applyNow(object, resourceManagerIn, profilerIn));
+    }
+
+    @Override
+    public void injectContext(final net.neoforged.neoforge.common.conditions.ICondition.IContext context, final net.minecraft.core.HolderLookup.Provider registryLookup)
+    {
+        // Keep the context of the last data load: NeoForge clears it when the reload ends, before applyNow runs.
+        if (context != net.neoforged.neoforge.common.conditions.ICondition.IContext.EMPTY)
+        {
+            super.injectContext(context, registryLookup);
+        }
+    }
+
+    private void applyNow(@NotNull final Map<Identifier, JsonElement> object, @NotNull final ResourceManager resourceManagerIn, @NotNull final ProfilerFiller profilerIn)
+    {
         Log.getLogger().info("Research loading...");
 
         // First, index and map out all research effects.  We need to be able to map them before creating Researches themselves.

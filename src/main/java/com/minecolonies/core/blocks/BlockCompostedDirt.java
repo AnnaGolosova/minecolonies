@@ -35,7 +35,7 @@ public class BlockCompostedDirt extends AbstractBlockMinecolonies<BlockComposted
      */
     public BlockCompostedDirt()
     {
-        super(Properties.of().mapColor(MapColor.DIRT).sound(SoundType.ROOTED_DIRT).strength(BLOCK_HARDNESS, RESISTANCE).sound(SoundType.GRAVEL));
+        super(com.minecolonies.api.util.BlockIds.placeholder(Properties.of()).mapColor(MapColor.DIRT).sound(SoundType.ROOTED_DIRT).strength(BLOCK_HARDNESS, RESISTANCE).sound(SoundType.GRAVEL));
     }
 
     @Override

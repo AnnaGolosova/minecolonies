@@ -73,7 +73,7 @@ public abstract class AbstractBlockGate extends DoorBlock implements LiquidBlock
 
     public AbstractBlockGate(final String name, final float hardness, final int maxWidth, final int maxHeight)
     {
-        super(BlockSetType.SPRUCE, Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(hardness, hardness * 5).noOcclusion());
+        super(BlockSetType.SPRUCE, com.minecolonies.api.util.BlockIds.placeholder(Properties.of()).mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(hardness, hardness * 5).noOcclusion());
         registerDefaultState(defaultBlockState());
         this.name = name;
         this.maxWidth = maxWidth;
@@ -493,7 +493,8 @@ public abstract class AbstractBlockGate extends DoorBlock implements LiquidBlock
      */
     public AbstractBlockGate registerBlock(final Registry<Block> registry)
     {
-        Registry.register(registry, new Identifier(Constants.MOD_ID, this.name), this);
+        com.minecolonies.api.util.BlockIds.fix(this, Identifier.fromNamespaceAndPath(Constants.MOD_ID, this.name));
+        Registry.register(registry, Identifier.fromNamespaceAndPath(Constants.MOD_ID, this.name), this);
         return this;
     }
 
@@ -505,6 +506,7 @@ public abstract class AbstractBlockGate extends DoorBlock implements LiquidBlock
      */
     public void registerBlockItem(final Registry<Item> registry, final Item.Properties properties)
     {
+        com.minecolonies.api.util.BlockIds.itemProps(properties, Identifier.fromNamespaceAndPath(Constants.MOD_ID, this.name));
         Registry.register(registry, new Identifier(Constants.MOD_ID, this.name), new BlockItem(this, properties));
     }
 

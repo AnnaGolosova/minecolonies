@@ -41,7 +41,7 @@ public final class ModLootConditions
     public static final LootItemCondition.Builder HAS_DIAMOND_HOE   = MatchTool.toolMatches(ItemPredicate.Builder.item().of(net.minecraft.core.registries.BuiltInRegistries.ITEM, Items.DIAMOND_HOE));
     public static final LootItemCondition.Builder HAS_IRON_HOE      = MatchTool.toolMatches(ItemPredicate.Builder.item().of(net.minecraft.core.registries.BuiltInRegistries.ITEM, Items.IRON_HOE));
     public static final LootItemCondition.Builder HAS_GOLDEN_HOE    = MatchTool.toolMatches(ItemPredicate.Builder.item().of(net.minecraft.core.registries.BuiltInRegistries.ITEM, Items.GOLDEN_HOE));
-    public static final LootItemCondition.Builder HAS_HOE = MatchTool.toolMatches(ItemPredicate.Builder.item().of(net.minecraft.core.registries.BuiltInRegistries.ITEM, ItemTags.HOES));
+    // 26.1: a tag predicate looks the tag up when it is built, and item tags are not bound while classes load; see hasHoe().
 
     public static LootItemCondition.Builder hasShears()
     {
@@ -50,7 +50,7 @@ public final class ModLootConditions
 
     public static LootItemCondition.Builder hasHoe()
     {
-        return HAS_HOE;
+        return MatchTool.toolMatches(ItemPredicate.Builder.item().of(net.minecraft.core.registries.BuiltInRegistries.ITEM, ItemTags.HOES));
     }
 
     public static LootItemCondition.Builder hasSilkTouch(@NotNull final HolderLookup.RegistryLookup<Enchantment> enchantments)

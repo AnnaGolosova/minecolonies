@@ -151,6 +151,7 @@ public class MineColonies
         forgeBus.register(EventHandler.class);
         forgeBus.register(FMLEventHandler.class);
         forgeBus.register(DataPackSyncEventHandler.ServerEvents.class);
+        forgeBus.register(com.minecolonies.core.datalistener.DeferredReload.class);
         if (dist.isClient())
         {
             forgeBus.register(ClientEventHandler.class);
@@ -222,7 +223,7 @@ public class MineColonies
 
         event.enqueueWork(ModLootConditions::init);
         event.enqueueWork(ModTags::init);
-        event.enqueueWork(ModEquipmentTypes::initRegisterEquipmentTiers);
+        // 26.1: item components are bound when the game data loads, so the tiers are set up in onTagsUpdated.
     }
 
     /**

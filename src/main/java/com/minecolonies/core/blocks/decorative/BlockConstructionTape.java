@@ -51,7 +51,7 @@ public class BlockConstructionTape extends AbstractBlockMinecoloniesConstruction
      */
     public BlockConstructionTape()
     {
-        this(Properties.of()
+        this(com.minecolonies.api.util.BlockIds.placeholder(Properties.of())
                 .mapColor(MapColor.PLANT)
                 .sound(SoundType.WOOD)
                 .replaceable()
