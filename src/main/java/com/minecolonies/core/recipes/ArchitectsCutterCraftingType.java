@@ -60,7 +60,7 @@ public class ArchitectsCutterCraftingType extends RecipeCraftingType<ArchitectsC
                 }
             }
 
-            final ItemStack output = recipe.getResultItem(world.registryAccess()).copy();
+            final ItemStack output = com.minecolonies.api.crafting.RecipeCompat.result(recipe).copy();
             output.setCount(Math.max(recipe.getCount(), inputs.size()));
             MaterialTextureData.EMPTY.writeToItemStack(output);
 

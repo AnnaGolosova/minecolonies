@@ -411,11 +411,11 @@ public class RestaurantMenuModuleWindow extends AbstractModuleWindow<RestaurantM
         {
             if (depth == 0)
             {
-                dish.setAmount(recipe.get().value().getResultItem(level.registryAccess()).getCount());
+                dish.setAmount(com.minecolonies.api.crafting.RecipeCompat.result(recipe.get().value()).getCount());
             }
-            for (final Ingredient ingredient : recipe.get().value().getIngredients())
+            for (final java.util.Optional<Ingredient> ingredient : com.minecolonies.api.crafting.RecipeCompat.ingredients(recipe.get().value()))
             {
-                final ItemStack[] inputs = ingredient.items().map(net.minecraft.world.item.ItemStack::new).toArray(net.minecraft.world.item.ItemStack[]::new);
+                final ItemStack[] inputs = com.minecolonies.api.crafting.RecipeCompat.stacks(ingredient).toArray(new ItemStack[0]);
                 if (inputs.length >= 1)
                 {
                     final ItemStorage input = new ItemStorage(inputs[0]);

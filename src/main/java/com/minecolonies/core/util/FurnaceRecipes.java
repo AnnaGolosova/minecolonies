@@ -1,5 +1,6 @@
 package com.minecolonies.core.util;
 
+import java.util.List;
 import com.google.common.collect.ImmutableList;
 import com.minecolonies.api.compatibility.IFurnaceRecipes;
 import com.minecolonies.api.crafting.ItemStorage;
@@ -36,24 +37,24 @@ public class FurnaceRecipes implements IFurnaceRecipes
         reverseRecipes.clear();
         recipeManager.getAllRecipesFor(RecipeType.SMELTING).forEach(holder -> {
             final SmeltingRecipe recipe = holder.value();
-            final NonNullList<Ingredient> list = recipe.getIngredients();
+            final List<Ingredient> list = List.of(recipe.input());
             if (list.size() == 1)
             {
-                for(final ItemStack smeltable: list.get(0).items().map(net.minecraft.world.item.ItemStack::new).toArray(net.minecraft.world.item.ItemStack[]::new))
+                for(final ItemStack smeltable: com.minecolonies.api.crafting.RecipeCompat.stacks(list.get(0)))
                 {
                     if (!smeltable.isEmpty())
                     {
                         final RecipeStorage storage = RecipeStorage.builder()
                                 .withInputs(ImmutableList.of(new ItemStorage(smeltable)))
-                                .withPrimaryOutput(recipe.getResultItem(level.registryAccess()))
+                                .withPrimaryOutput(com.minecolonies.api.crafting.RecipeCompat.result(recipe))
                                 .withGridSize(1)
                                 .withIntermediate(Blocks.FURNACE)
-                                .withRecipeId(holder.id())
+                                .withRecipeId(holder.id().identifier())
                                 .build();
 
                         recipes.put(storage.getCleanedInput().get(0), storage);
 
-                        final ItemStack output = recipe.getResultItem(level.registryAccess()).copy();
+                        final ItemStack output = com.minecolonies.api.crafting.RecipeCompat.result(recipe).copy();
                         output.setCount(1);
                         reverseRecipes.put(new ItemStorage(output), storage);
                     }

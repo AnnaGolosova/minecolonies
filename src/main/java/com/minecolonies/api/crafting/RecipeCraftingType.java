@@ -58,7 +58,7 @@ public class RecipeCraftingType<C extends RecipeInput, T extends Recipe<C>> exte
                                                @NotNull final Level world)
     {
         final T recipe = holder.value();
-        if (recipe.isSpecial() || recipe.getResultItem(world.registryAccess()).isEmpty()) return;     // invalid or special recipes
+        if (recipe.isSpecial() || RecipeCompat.result(recipe).isEmpty()) return;     // invalid or special recipes
         try
         {
             final IGenericRecipe genericRecipe = GenericRecipe.of(holder, world);

@@ -342,13 +342,13 @@ public class GenericRecipe implements IGenericRecipe
         if (holder == null) return null;
 
         final Recipe<?> recipe = holder.value();
-        final List<List<ItemStack>> inputs = compactInputs(recipe.getIngredients().stream()
-                .map(ingredient -> Arrays.asList(ingredient.getItems()))
+        final List<List<ItemStack>> inputs = compactInputs(RecipeCompat.ingredients(recipe).stream()
+                .map(RecipeCompat::stacks)
                 .toList());
 
         final Builder builder = builder()
-                .withRecipeId(holder.id())
-                .withOutput(recipe.getResultItem(world.registryAccess()))
+                .withRecipeId(holder.id().identifier())
+                .withOutput(RecipeCompat.result(recipe))
                 .withAdditionalOutputs(calculateSecondaryOutputs(recipe, world))
                 .withInputs(inputs);
 
@@ -358,7 +358,7 @@ public class GenericRecipe implements IGenericRecipe
         }
         else
         {
-            builder.withGridSize(recipe.canCraftInDimensions(2, 2) ? 2 : 3);
+            builder.withGridSize(RecipeCompat.fits(recipe, 2, 2) ? 2 : 3);
         }
 
         return builder.build();
@@ -510,7 +510,7 @@ public class GenericRecipe implements IGenericRecipe
     {
         if (recipe instanceof final CraftingRecipe craftingRecipe)
         {
-            final List<Ingredient> inputs = recipe.getIngredients();
+            final List<java.util.Optional<Ingredient>> inputs = RecipeCompat.ingredients(recipe);
             final CraftingContainer inv = new TransientCraftingContainer(new AbstractContainerMenu(MenuType.CRAFTING, 0)
             {
                 @Override
@@ -528,7 +528,7 @@ public class GenericRecipe implements IGenericRecipe
             }, 3, 3);
             for (int slot = 0; slot < inputs.size(); ++slot)
             {
-                final ItemStack[] stacks = inputs.get(slot).items().map(net.minecraft.world.item.ItemStack::new).toArray(net.minecraft.world.item.ItemStack[]::new);
+                final ItemStack[] stacks = RecipeCompat.stacks(inputs.get(slot)).toArray(new ItemStack[0]);
                 if (stacks.length > 0)
                 {
                     inv.setItem(slot, stacks[0].copy());
