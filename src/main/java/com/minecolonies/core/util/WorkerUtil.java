@@ -120,7 +120,7 @@ public final class WorkerUtil
             return false;
         }
 
-        citizen.moveTo(
+        citizen.snapTo(
           spawnPoint.getX() + MIDDLE_BLOCK_OFFSET,
           spawnPoint.getY(),
           spawnPoint.getZ() + MIDDLE_BLOCK_OFFSET,
@@ -169,6 +169,11 @@ public final class WorkerUtil
     }
 
     /**
+     * Vanilla tool materials in the order of the former Tiers enum (ToolMaterial is no longer an enum).
+     */
+    private static final ToolMaterial[] VANILLA_TIERS = {ToolMaterial.WOOD, ToolMaterial.STONE, ToolMaterial.IRON, ToolMaterial.DIAMOND, ToolMaterial.GOLD, ToolMaterial.NETHERITE};
+
+    /**
      * Get the correct havestlevel for a certain block. We need this because minecraft has a lot of blocks which have strange or no required harvestlevel.
      *
      * @param target the target block.
@@ -177,12 +182,12 @@ public final class WorkerUtil
     public static int getCorrectHarvestLevelForBlock(final BlockState target)
     {
         int required = 0;
-        for (final ToolMaterial tier : ToolMaterial.values())
+        for (int level = 0; level < VANILLA_TIERS.length; level++)
         {
-            TagKey<Block> tag = tier.getTag();
+            TagKey<Block> tag = VANILLA_TIERS[level].incorrectBlocksForDrops();
             if (target.is(tag))
             {
-                required = tier.ordinal();
+                required = level;
                 break;
             }
         }
@@ -246,7 +251,7 @@ public final class WorkerUtil
                     {
                         final CompoundTag teData = te.getTileEntityData();
                         final Identifier teId = teData == null ? null : Identifier.tryParse(teData.getStringOr("id", ""));
-                        final BlockEntityType<?> teType = teId == null ? null : BuiltInRegistries.BLOCK_ENTITY_TYPE.get(teId);
+                        final BlockEntityType<?> teType = teId == null ? null : BuiltInRegistries.BLOCK_ENTITY_TYPE.getValue(teId);
                         if (teType == BlockEntityType.SIGN || teType == BlockEntityType.HANGING_SIGN)
                         {
                             if (BlockEntity.loadStatic(te.getPos(), te.getState(), te.getTileEntityData(), level.registryAccess()) instanceof SignBlockEntity sign)

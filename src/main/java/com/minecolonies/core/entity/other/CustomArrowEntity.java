@@ -72,10 +72,20 @@ public class CustomArrowEntity extends Arrow
         this.waterInertia = waterInertia;
     }
 
+    /** Copy of the private vanilla base damage, which has no getter since 1.21.2. */
+    private double trackedBaseDamage = 2.0D;
+
+    @Override
+    public void setBaseDamage(final double baseDamage)
+    {
+        this.trackedBaseDamage = baseDamage;
+        super.setBaseDamage(baseDamage);
+    }
+
     @Override
     protected void onHitEntity(EntityHitResult traceResult)
     {
-        final double prevDamage = getBaseDamage();
+        final double prevDamage = trackedBaseDamage;
 
         // Reduce damage by motion before vanilla increases it by the same factor, so our damage stays.
         float f = (float) this.getDeltaMovement().length();
@@ -99,7 +109,7 @@ public class CustomArrowEntity extends Arrow
                 {
                     source = level().damageSources().arrow(this, shooter);
                 }
-                player.hurt(source, (float) getBaseDamage());
+                player.hurtOrSimulate(source, (float) trackedBaseDamage);
                 setBaseDamage(0);
             }
         }
@@ -133,30 +143,13 @@ public class CustomArrowEntity extends Arrow
     }
 
     @Override
-    public boolean shouldFall()
-    {
-        if (this.inGround)
-        {
-            final AABB aabb = (new AABB(this.position(), this.position())).inflate(0.06D);
-            for(VoxelShape voxelshape : this.level().getBlockCollisions(null, aabb)) {
-                if (!voxelshape.isEmpty())
-                {
-                    return false;
-                }
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public boolean save(@NotNull CompoundTag nbt)
+    public boolean save(@NotNull net.minecraft.world.level.storage.ValueOutput output)
     {
         return false;
     }
 
     @Override
-    public void load(@NotNull CompoundTag nbt)
+    public void load(@NotNull net.minecraft.world.level.storage.ValueInput input)
     {
         discard();
     }

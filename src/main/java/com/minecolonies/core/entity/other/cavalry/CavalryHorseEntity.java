@@ -61,7 +61,7 @@ import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.entity.animal.equine.Donkey;
 import net.minecraft.world.entity.animal.equine.Horse;
 import net.minecraft.world.entity.animal.equine.Mule;
-import net.minecraft.world.entity.animal.horse.Variant;
+import net.minecraft.world.entity.animal.equine.Variant;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -431,18 +431,6 @@ public class CavalryHorseEntity extends Horse implements IManagedAnimal<CavalryH
     }
 
     /**
-     * Drops the leash for this horse, optionally sending a packet to clients and dropping the lead item.
-     * 
-     * @param broadcastPacket whether to send a packet to clients
-     * @param dropLeadItem whether to drop the lead item
-     */
-    @Override
-    public void dropLeash(boolean broadcastPacket, boolean dropLeadItem)
-    {
-        super.dropLeash(broadcastPacket, dropLeadItem);
-    }
-
-    /**
      * Returns the attachment point for the given passenger entity, taking into account the entity dimensions and the partial tick.
      * This method is overridden to lower the attachment point by {@link #SEATING_OFFSET} to line up with the saddle visuals.
      * 
@@ -682,7 +670,7 @@ public class CavalryHorseEntity extends Horse implements IManagedAnimal<CavalryH
 
         // --- Snapshot generic AbstractHorse state ---
         final boolean wasTamed = vanilla.isTamed();
-        final UUID owner = vanilla.getOwnerUUID();
+        final net.minecraft.world.entity.EntityReference<net.minecraft.world.entity.LivingEntity> owner = vanilla.getOwnerReference();
         final int temper = vanilla.getTemper();
         final double health = vanilla.getHealth();
         final String customName = vanilla.hasCustomName() ? vanilla.getName().getString() : null;
@@ -709,7 +697,7 @@ public class CavalryHorseEntity extends Horse implements IManagedAnimal<CavalryH
         Entity leashHolder = vanilla.getLeashHolder();
 
         // Convert to CavalryHorseEntity
-        CavalryHorseEntity cav = vanilla.convertTo(ModEntities.CAVALRY_HORSE, true);
+        CavalryHorseEntity cav = vanilla.convertTo(ModEntities.CAVALRY_HORSE, net.minecraft.world.entity.ConversionParams.single(vanilla, true, true), converted -> {});
         if (cav == null) return null;
 
         // Re-apply attributes & health
@@ -741,7 +729,7 @@ public class CavalryHorseEntity extends Horse implements IManagedAnimal<CavalryH
 
         // Re-apply AbstractHorse state
         cav.setTamed(wasTamed);
-        cav.setOwnerUUID(owner);
+        cav.owner = owner;
         cav.setTemper(temper);
         cav.setPersistenceRequired();
 

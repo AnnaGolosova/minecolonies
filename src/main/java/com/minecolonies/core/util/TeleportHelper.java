@@ -53,7 +53,7 @@ public final class TeleportHelper
 
         citizen.getNavigation().stop();
         citizen.stopRiding();
-        citizen.moveTo(
+        citizen.snapTo(
           spawnPoint.getX() + MIDDLE_BLOCK_OFFSET,
           spawnPoint.getY(),
           spawnPoint.getZ() + MIDDLE_BLOCK_OFFSET,
@@ -86,17 +86,17 @@ public final class TeleportHelper
     {
         BlockPos position = BlockPos.containing(player.getX(), 250, player.getZ()); //start at current position
 
-        position = BlockPosUtil.findLand(position, player.serverLevel());
+        position = BlockPosUtil.findLand(position, player.level());
 
         ChunkPos chunkpos = ChunkPos.containing(position);
-        player.serverLevel().getChunkSource().addRegionTicket(TicketType.POST_TELEPORT, chunkpos, 1, player.getId());
+        player.level().getChunkSource().addTicketWithRadius(TicketType.PLAYER_SPAWN, chunkpos, 1);
         player.stopRiding();
         if (player.isSleeping())
         {
             player.stopSleepInBed(true, true);
         }
 
-        player.teleportTo(player.serverLevel(), position.getX(), position.getY() + 2.0, position.getZ(), player.getYRot(), player.getXRot());
+        player.teleportTo(player.level(), position.getX(), position.getY() + 2.0, position.getZ(), java.util.Set.of(), player.getYRot(), player.getXRot(), true);
     }
 
     /**
@@ -165,14 +165,14 @@ public final class TeleportHelper
         }
 
         ChunkPos chunkpos = ChunkPos.containing(position);
-        world.getChunkSource().addRegionTicket(TicketType.POST_TELEPORT, chunkpos, 1, player.getId());
+        world.getChunkSource().addTicketWithRadius(TicketType.PLAYER_SPAWN, chunkpos, 1);
         player.stopRiding();
         if (player.isSleeping())
         {
             player.stopSleepInBed(true, true);
         }
 
-        player.teleportTo(world, position.getX(), position.getY(), position.getZ(), player.getYRot(), player.getXRot());
+        player.teleportTo(world, position.getX(), position.getY(), position.getZ(), java.util.Set.of(), player.getYRot(), player.getXRot(), true);
         MessageUtils.format(COMMAND_TELEPORT_SUCCESS, colony.getName()).sendTo(player);
     }
 }
