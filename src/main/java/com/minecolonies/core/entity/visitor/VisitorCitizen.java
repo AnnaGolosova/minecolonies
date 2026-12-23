@@ -526,7 +526,7 @@ public class VisitorCitizen extends AbstractEntityCitizen
     {
         super.aiStep();
 
-        if (lastHurtByPlayerTime > 0)
+        if (lastHurtByPlayerMemoryTime > 0)
         {
             markDirty(0);
         }

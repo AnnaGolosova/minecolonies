@@ -183,7 +183,7 @@ public class ClientEventHandler
             event.getToolTip().add(extraItemTooltips.get(stack.getItem()));
         }
 
-        if (stack.is(ItemTags.DYEABLE) && IMinecoloniesAPI.getInstance().getConfig().getClient().showdyetooltips.get())
+        if (stack.is(com.minecolonies.api.util.LegacyCompat.DYEABLE) && IMinecoloniesAPI.getInstance().getConfig().getClient().showdyetooltips.get())
         {
             IMinecoloniesAPI.getInstance().getColonyManager().getCompatibilityManager().getDyeColor(stack).ifPresent(c ->
             {

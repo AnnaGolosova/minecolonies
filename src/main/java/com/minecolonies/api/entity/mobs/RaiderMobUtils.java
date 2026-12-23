@@ -131,7 +131,7 @@ public final class RaiderMobUtils
                         spawnpos = spawnLocation.above();
                     }
 
-                    entity.absMoveTo(spawnpos.getX(), spawnpos.getY(), spawnpos.getZ(), (float) Mth.wrapDegrees(world.getRandom().nextDouble() * WHOLE_CIRCLE), 0.0F);
+                    entity.absSnapTo(spawnpos.getX(), spawnpos.getY(), spawnpos.getZ(), (float) Mth.wrapDegrees(world.getRandom().nextDouble() * WHOLE_CIRCLE), 0.0F);
                     CompatibilityUtils.addEntity(world, entity);
                     entity.setColony(colony);
                     entity.setEventID(eventID);

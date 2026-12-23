@@ -61,7 +61,7 @@ public class ModEquipmentTypes
 
         pickaxe = register("pickaxe",
           builder -> builder.setDisplayName(Component.translatable(ToolTranslationConstants.TOOL_TYPE_PICKAXE))
-                       .setIsEquipment((itemStack, equipmentType) -> canPerformDefaultActions(itemStack, ItemAbilities.DEFAULT_PICKAXE_ACTIONS) || Compatibility.isTinkersTool(
+                       .setIsEquipment((itemStack, equipmentType) -> itemStack.is(net.minecraft.tags.ItemTags.PICKAXES) || Compatibility.isTinkersTool(
                          itemStack,
                          equipmentType))
                        .setEquipmentLevel(ModEquipmentTypes::vanillaToolLevel)
@@ -91,7 +91,7 @@ public class ModEquipmentTypes
 
         sword = register("sword",
           builder -> builder.setDisplayName(Component.translatable(ToolTranslationConstants.TOOL_TYPE_SWORD))
-                       .setIsEquipment((itemStack, equipmentType) -> canPerformDefaultActions(itemStack, ItemAbilities.DEFAULT_SWORD_ACTIONS)
+                       .setIsEquipment((itemStack, equipmentType) -> itemStack.is(net.minecraft.tags.ItemTags.SWORDS)
                                                                      || Compatibility.isTinkersWeapon(itemStack)
                                                                      || Compatibility.isCustomWeapon(itemStack))
                        .setEquipmentLevel(ModEquipmentTypes::vanillaToolLevel)
@@ -123,7 +123,7 @@ public class ModEquipmentTypes
 
         shield = register("shield",
           builder -> builder.setDisplayName(Component.translatable(ToolTranslationConstants.TOOL_TYPE_SHIELD))
-                       .setIsEquipment((itemStack, equipmentType) -> canPerformDefaultActions(itemStack, ItemAbilities.DEFAULT_SHIELD_ACTIONS))
+                       .setIsEquipment((itemStack, equipmentType) -> itemStack.has(net.minecraft.core.component.DataComponents.BLOCKS_ATTACKS))
                        .setEquipmentLevel((itemStack, equipmentType) -> Compatibility.getItemLevel(itemStack))
                   .build());
 
@@ -262,9 +262,13 @@ public class ModEquipmentTypes
             {
                 final ItemStack dummy = new ItemStack(item);
 
-                if (item instanceof final TieredItem tiered)
+                if (dummy.has(net.minecraft.core.component.DataComponents.TOOL) && dummy.isDamageableItem())
                 {
-                    Compatibility.registerItemTierIfAbsent(item, tiered.getTier(), (int) tiered.getTier().getAttackDamageBonus());
+                    // 26.1: TieredItem is gone and tools do not expose their material; the vanilla tool materials
+                    // differ in durability (wood 59, stone 131, iron 250, diamond 1561, netherite 2031)
+                    final int durability = dummy.getMaxDamage();
+                    final int level = durability <= 59 ? 0 : durability <= 131 ? 1 : durability <= 250 ? 2 : durability <= 1561 ? 3 : 4;
+                    Compatibility.registerItemTierIfAbsent(item, level);
                 }
                 else if (ArmorUtil.isArmor(item))
                 {
@@ -286,7 +290,7 @@ public class ModEquipmentTypes
                 {
                     Compatibility.registerItemTierIfAbsent(item, durabilityBasedLevel(dummy, shearsRef));
                 }
-                else if (canPerformDefaultActions(dummy, ItemAbilities.DEFAULT_SHIELD_ACTIONS))
+                else if (dummy.has(net.minecraft.core.component.DataComponents.BLOCKS_ATTACKS))
                 {
                     Compatibility.registerItemTierIfAbsent(item, durabilityBasedLevel(dummy, shieldRef));
                 }

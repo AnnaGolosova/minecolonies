@@ -103,13 +103,13 @@ public abstract class AbstractInteractionResponseHandler implements IInteraction
     public CompoundTag serializeNBT(@NotNull final HolderLookup.Provider provider)
     {
         final CompoundTag tag = new CompoundTag();
-        tag.putString(TAG_INQUIRY, Component.Serializer.toJson(this.inquiry, provider));
+        tag.putString(TAG_INQUIRY, com.minecolonies.api.util.LegacyCompat.componentToJson(this.inquiry, provider));
         final ListTag list = new ListTag();
         for (final Map.Entry<Component, Component> element : responses.entrySet())
         {
             final CompoundTag elementTag = new CompoundTag();
-            elementTag.putString(TAG_RESPONSE, Component.Serializer.toJson(element.getKey(), provider));
-            elementTag.putString(TAG_NEXT_INQUIRY, Component.Serializer.toJson(element.getValue(), provider));
+            elementTag.putString(TAG_RESPONSE, com.minecolonies.api.util.LegacyCompat.componentToJson(element.getKey(), provider));
+            elementTag.putString(TAG_NEXT_INQUIRY, com.minecolonies.api.util.LegacyCompat.componentToJson(element.getValue(), provider));
 
             list.add(elementTag);
         }
@@ -125,12 +125,12 @@ public abstract class AbstractInteractionResponseHandler implements IInteraction
      */
     public void deserializeNBT(@NotNull final HolderLookup.Provider provider, @NotNull final CompoundTag compoundNBT)
     {
-        this.inquiry = Component.Serializer.fromJson(compoundNBT.getStringOr(TAG_INQUIRY, ""), provider);
+        this.inquiry = com.minecolonies.api.util.LegacyCompat.componentFromJson(compoundNBT.getStringOr(TAG_INQUIRY, ""), provider);
         final ListTag list = compoundNBT.getListOrEmpty(TAG_RESPONSES);
         for (int i = 0; i < list.size(); i++)
         {
             final CompoundTag nbt = list.getCompoundOrEmpty(i);
-            this.responses.put(Component.Serializer.fromJson(nbt.getStringOr(TAG_RESPONSE, ""), provider), Component.Serializer.fromJson(nbt.getStringOr(TAG_NEXT_INQUIRY, ""), provider));
+            this.responses.put(com.minecolonies.api.util.LegacyCompat.componentFromJson(nbt.getStringOr(TAG_RESPONSE, ""), provider), com.minecolonies.api.util.LegacyCompat.componentFromJson(nbt.getStringOr(TAG_NEXT_INQUIRY, ""), provider));
         }
         this.primary = compoundNBT.getBooleanOr(TAG_PRIMARY, false);
         this.priority = ChatPriority.values()[compoundNBT.getIntOr(TAG_PRIORITY, 0)];

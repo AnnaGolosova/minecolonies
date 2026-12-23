@@ -117,7 +117,7 @@ public class Burnable implements IDeliverable
     @Override
     public boolean matches(@NotNull final ItemStack stack)
     {
-        return FurnaceBlockEntity.isFuel(stack);
+        return com.minecolonies.api.util.LegacyCompat.isFuel(stack);
     }
 
     @Override

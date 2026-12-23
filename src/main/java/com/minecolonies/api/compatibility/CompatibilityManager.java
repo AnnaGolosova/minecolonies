@@ -789,7 +789,7 @@ public class CompatibilityManager implements ICompatibilityManager
      */
     private void discoverFuel(final ItemStack stack)
     {
-        if (FurnaceBlockEntity.isFuel(stack))
+        if (com.minecolonies.api.util.LegacyCompat.isFuel(stack))
         {
             fuel.add(new ItemStorage(stack));
         }
@@ -857,7 +857,7 @@ public class CompatibilityManager implements ICompatibilityManager
     @Override
     public Optional<DyeColor> getDyeColor(final ItemStack stack)
     {
-        if (stack.is(ItemTags.DYEABLE))
+        if (stack.is(com.minecolonies.api.util.LegacyCompat.DYEABLE))
         {
             final int color = DyedItemColor.getOrDefault(stack, -1);
             if (color != -1)
@@ -870,7 +870,7 @@ public class CompatibilityManager implements ICompatibilityManager
                     final Int2IntMap map = new Int2IntOpenHashMap();
                     for (final DyeColor dye : DyeColor.values())
                     {
-                        final ItemStack dyed = DyedItemColor.applyDyes(undyedStack, List.of(DyeItem.byColor(dye)));
+                        final ItemStack dyed = DyedItemColor.applyDyes(undyedStack, List.of(dye));
                         if (!dyed.isEmpty())
                         {
                             map.put(DyedItemColor.getOrDefault(dyed, -1), dye.getId());
