@@ -46,13 +46,13 @@ public class ItemChiefSword extends Item implements IChiefSwordItem
     }
 
     @Override
-    public boolean hurtEnemy(final ItemStack stack, final LivingEntity target, @NotNull final LivingEntity attacker)
+    public void hurtEnemy(final ItemStack stack, final LivingEntity target, @NotNull final LivingEntity attacker)
     {
         if (attacker instanceof Player && target instanceof AbstractEntityBarbarianRaider)
         {
             target.addEffect(new MobEffectInstance(MobEffects.LEVITATION, LEVITATION_EFFECT_DURATION, LEVITATION_EFFECT_MULTIPLIER));
         }
 
-        return super.hurtEnemy(stack, target, attacker);
+        super.hurtEnemy(stack, target, attacker);
     }
 }

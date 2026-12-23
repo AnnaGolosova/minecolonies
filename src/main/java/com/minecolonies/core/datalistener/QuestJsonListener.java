@@ -133,7 +133,7 @@ public class QuestJsonListener extends SimpleJsonResourceReloadListener<JsonElem
 
             try
             {
-                questTriggers.add(IMinecoloniesAPI.getInstance().getQuestTriggerRegistry().get(Identifier.parse(type)).produce(triggerObj));
+                questTriggers.add(IMinecoloniesAPI.getInstance().getQuestTriggerRegistry().getValue(Identifier.parse(type)).produce(triggerObj));
             }
             catch (final Exception ex)
             {
@@ -148,7 +148,7 @@ public class QuestJsonListener extends SimpleJsonResourceReloadListener<JsonElem
             final String type = objectiveObj.get(TYPE).getAsString();
             try
             {
-                questObjectives.add(IMinecoloniesAPI.getInstance().getQuestObjectiveRegistry().get(Identifier.parse(type)).produce(provider, objectiveObj));
+                questObjectives.add(IMinecoloniesAPI.getInstance().getQuestObjectiveRegistry().getValue(Identifier.parse(type)).produce(provider, objectiveObj));
             }
             catch (final Exception ex)
             {
@@ -191,7 +191,7 @@ public class QuestJsonListener extends SimpleJsonResourceReloadListener<JsonElem
             final String type = objectiveObj.get(TYPE).getAsString();
             try
             {
-                questRewards.add(IMinecoloniesAPI.getInstance().getQuestRewardRegistry().get(Identifier.parse(type)).produce(provider, objectiveObj));
+                questRewards.add(IMinecoloniesAPI.getInstance().getQuestRewardRegistry().getValue(Identifier.parse(type)).produce(provider, objectiveObj));
             }
             catch (final Exception ex)
             {

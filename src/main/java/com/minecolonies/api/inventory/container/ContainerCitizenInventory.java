@@ -276,7 +276,7 @@ public class ContainerCitizenInventory extends AbstractContainerMenu
             }
 
             @Override
-            public Pair<Identifier, Identifier> getNoItemIcon()
+            public Identifier getNoItemIcon()
             {
                 final Identifier icon = switch (equipmentSlot)
                 {
@@ -286,7 +286,7 @@ public class ContainerCitizenInventory extends AbstractContainerMenu
                     case FEET -> InventoryMenu.EMPTY_ARMOR_SLOT_BOOTS;
                     default -> null;
                 };
-                return icon == null ? null : Pair.of(InventoryMenu.BLOCK_ATLAS, icon);
+                return icon;
             }
         });
     }

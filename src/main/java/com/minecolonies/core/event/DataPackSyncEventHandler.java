@@ -16,7 +16,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.client.event.RecipesUpdatedEvent;
+import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import org.jetbrains.annotations.NotNull;
@@ -57,7 +57,7 @@ public class DataPackSyncEventHandler
         private static void discoverCompatLists(@NotNull final MinecraftServer server)
         {
             Log.getLogger().warn("Starting Compat Discovery");
-            IMinecoloniesAPI.getInstance().getColonyManager().getCompatibilityManager().getFurnaceRecipes().loadRecipes(server.getRecipeManager(), server.overworld());
+            IMinecoloniesAPI.getInstance().getColonyManager().getCompatibilityManager().getFurnaceRecipes().loadRecipes(server.getRecipeManager().recipeMap(), server.overworld());
             IMinecoloniesAPI.getInstance().getColonyManager().getCompatibilityManager().discover(server.getRecipeManager(), server.overworld());
             CustomRecipeManager.getInstance().resolveTemplates(server.registryAccess());
             CustomRecipeManager.getInstance().buildLootData(server.overworld());
@@ -92,6 +92,8 @@ public class DataPackSyncEventHandler
         @SubscribeEvent(priority = EventPriority.LOWEST)
         public static void onDataPackSync(final OnDatapackSyncEvent event)
         {
+            // 26.1: clients only receive the recipe types that are asked for; the furnace recipe list needs smelting.
+            event.sendRecipes(net.minecraft.world.item.crafting.RecipeType.SMELTING);
             final CustomRecipeManager recipeManager = CustomRecipeManager.getInstance();
             final MinecraftServer server = event.getPlayerList().getServer();
             final GameProfile owner = server.getSingleplayerProfile();
@@ -134,7 +136,7 @@ public class DataPackSyncEventHandler
         {
             if (!event.getEntity().level().isClientSide() && event.getEntity() instanceof ServerPlayer)
             {
-                final MinecraftServer server = event.getEntity().getServer();
+                final MinecraftServer server = event.getEntity().level().getServer();
                 sendPackets((ServerPlayer) event.getEntity(), new UpdateClientWithCompatibilityMessage(server.registryAccess()));
             }
         }
@@ -170,12 +172,12 @@ public class DataPackSyncEventHandler
         /**
          * Fired when the recipes are synched to client.  This happens after the {@link OnDatapackSyncEvent}.
          *
-         * @param event {@link RecipesUpdatedEvent}
+         * @param event {@link RecipesReceivedEvent}
          */
         @SubscribeEvent
-        public static void onRecipesLoaded(@NotNull final RecipesUpdatedEvent event)
+        public static void onRecipesLoaded(@NotNull final RecipesReceivedEvent event)
         {
-            IColonyManager.getInstance().getCompatibilityManager().getFurnaceRecipes().loadRecipes(event.getRecipeManager(), Minecraft.getInstance().level);
+            IColonyManager.getInstance().getCompatibilityManager().getFurnaceRecipes().loadRecipes(event.getRecipeMap(), Minecraft.getInstance().level);
         }
     }
 }

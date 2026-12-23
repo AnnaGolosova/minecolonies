@@ -72,7 +72,6 @@ public class NewBobberEntity extends Projectile implements IEntityWithComplexSpa
     private NewBobberEntity(EntityType<? extends Projectile> type, Level level, int luck, int lure)
     {
         super(type, level);
-        this.noCulling = true;
         this.luck = Math.max(0, luck);
         this.lureSpeed = Math.max(0, lure);
     }
@@ -95,7 +94,7 @@ public class NewBobberEntity extends Projectile implements IEntityWithComplexSpa
         double d0 = citizen.getX() - (double)f3 * 0.3;
         double d1 = citizen.getEyeY();
         double d2 = citizen.getZ() - (double)f2 * 0.3;
-        this.moveTo(d0, d1, d2, f1, f);
+        this.snapTo(d0, d1, d2, f1, f);
         Vec3 vec3 = new Vec3((double)(-f3), (double)Mth.clamp(-(f5 / f4), -5.0F, 5.0F), (double)(-f2));
         double d3 = vec3.length();
         vec3 = vec3.multiply(
@@ -141,16 +140,6 @@ public class NewBobberEntity extends Projectile implements IEntityWithComplexSpa
     {
         return distance < 4096.0D;
     }
-
-    @OnlyIn(Dist.CLIENT)
-    @Override
-    public void lerpTo(
-      final double x,
-      final double y,
-      final double z,
-      final float yaw,
-      final float pitch,
-      final int posRotationIncrements) { }
 
     @Override
     public void tick() {

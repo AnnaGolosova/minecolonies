@@ -1,6 +1,9 @@
 package com.minecolonies.core.event;
 
-import net.minecraft.client.resources.model.sprite.AtlasManager;
+import net.minecraft.client.resources.model.sprite.AtlasManager.AtlasConfig;
+import net.minecraft.client.resources.metadata.gui.GuiMetadataSection;
+import com.ldtteam.blockui.mod.BlockUI;
+import net.neoforged.neoforge.client.event.RegisterTextureAtlasesEvent;
 import com.minecolonies.api.util.constant.Constants;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
@@ -10,7 +13,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -69,12 +72,20 @@ public class TextureReloadListener extends SimplePreparableReloadListener<Textur
     }
 
     @SubscribeEvent
-    public static void modInitClient(final RegisterClientReloadListenersEvent event)
+    public static void modInitClient(final AddClientReloadListenersEvent event)
     {
-        event.registerReloadListener(new TextureReloadListener());
+        event.addListener(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "texture_packs"), new TextureReloadListener());
+    }
 
-        // registry minecolonies gui atlas
-        AtlasManager.INSTANCE.addAtlas(event::registerReloadListener, Constants.MOD_ID);
+    /**
+     * Registers the minecolonies gui atlas (assets/minecolonies/atlases/minecolonies_gui.json) for BlockUI.
+     */
+    @SubscribeEvent
+    public static void onRegisterTextureAtlases(final RegisterTextureAtlasesEvent event)
+    {
+        final Identifier atlasKey = Identifier.fromNamespaceAndPath(Constants.MOD_ID, "minecolonies_gui");
+        BlockUI.NAMESPACE_TO_ATLAS_MAP.put(Constants.MOD_ID, atlasKey);
+        event.register(new AtlasConfig(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/atlas/minecolonies_gui.png"), atlasKey, false, Set.of(GuiMetadataSection.TYPE)));
     }
 }
 

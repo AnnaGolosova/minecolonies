@@ -533,7 +533,7 @@ public abstract class AbstractResearchProvider implements DataProvider
          */
         public Research addItemCost(final TagKey<Item> tag, final int count, final HolderLookup.Provider provider)
         {
-            return addItemCost(SizedIngredient.of(tag, count), provider);
+            return addItemCost(com.minecolonies.api.crafting.RecipeCompat.sized(tag, count), provider);
         }
 
         /**
@@ -578,11 +578,13 @@ public abstract class AbstractResearchProvider implements DataProvider
             final JsonElement itemJson;
             if (items.size() == 1)
             {
-                itemJson = Utils.serializeCodecMessToJson(SizedIngredient.FLAT_CODEC, provider, items.getFirst());
+                itemJson = com.minecolonies.api.crafting.RecipeCompat.sizedToLegacyJson(items.getFirst());
             }
             else
             {
-                itemJson = Utils.serializeCodecMessToJson(SizedIngredient.FLAT_CODEC.listOf(), provider, items);
+                final com.google.gson.JsonArray array = new com.google.gson.JsonArray();
+                items.forEach(item -> array.add(com.minecolonies.api.crafting.RecipeCompat.sizedToLegacyJson(item)));
+                itemJson = array;
             }
             costArray.add(itemJson);
 

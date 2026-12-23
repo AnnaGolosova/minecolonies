@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-public class SoundsJson implements IJsonSerializable
+public class SoundsJson
 {
     @NotNull
     private Map<String[], List<String>> sounds = new TreeMap<>();
@@ -67,7 +67,6 @@ public class SoundsJson implements IJsonSerializable
     }
 
     @NotNull
-    @Override
     public JsonElement serialize()
     {
         final JsonObject returnValue = new JsonObject();
@@ -93,7 +92,6 @@ public class SoundsJson implements IJsonSerializable
         return returnValue;
     }
 
-    @Override
     public void deserialize(@NotNull final JsonElement jsonElement)
     {
         final JsonObject soundsJson = jsonElement.getAsJsonObject();

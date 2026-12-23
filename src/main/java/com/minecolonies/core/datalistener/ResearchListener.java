@@ -358,7 +358,7 @@ public class ResearchListener extends SimpleJsonResourceReloadListener<JsonEleme
         for (int index = 0; index < jsonCosts.size(); index++)
         {
             final JsonElement jsonCost = jsonCosts.get(index);
-            costs.add(Utils.deserializeCodecMessFromJson(SizedIngredient.FLAT_CODEC, getRegistryLookup(), jsonCost));
+            costs.add(com.minecolonies.api.crafting.RecipeCompat.sizedFromLegacyJson(jsonCost));
         }
 
         // TODO: 1.22 remove the json requirements array as a potential input here, costs should move to a separate list to get them mixed out with requirements
@@ -368,7 +368,7 @@ public class ResearchListener extends SimpleJsonResourceReloadListener<JsonEleme
             if (jsonRequirement.has("items"))
             {
                 Log.getLogger().warn("Research '{}' requirement #{} is deprecated. Cost requirements should be put in the 'costs' array.", researchId, index);
-                costs.add(Utils.deserializeCodecMessFromJson(SizedIngredient.FLAT_CODEC, getRegistryLookup(), jsonRequirement.get("items")));
+                costs.add(com.minecolonies.api.crafting.RecipeCompat.sizedFromLegacyJson(jsonRequirement.get("items")));
             }
         }
 

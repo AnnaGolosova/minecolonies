@@ -64,10 +64,4 @@ public record Disease(Identifier id, Component name, int rarity, List<ItemStorag
         return cureString;
     }
 
-    @Override
-    @NotNull
-    public Weight getWeight()
-    {
-        return Weight.of(rarity);
-    }
 }

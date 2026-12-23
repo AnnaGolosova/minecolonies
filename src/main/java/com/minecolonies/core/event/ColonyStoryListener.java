@@ -20,7 +20,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import org.jetbrains.annotations.NotNull;
 
@@ -68,9 +68,9 @@ public class ColonyStoryListener extends SimpleJsonResourceReloadListener<JsonEl
     public static Set<StoryText> supplyCampStories = new HashSet<>();
 
     @SubscribeEvent
-    public static void modInitClient(final RegisterClientReloadListenersEvent event)
+    public static void modInitClient(final AddClientReloadListenersEvent event)
     {
-        event.registerReloadListener(new ColonyStoryListener());
+        event.addListener(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "colony_stories"), new ColonyStoryListener());
     }
 
     /**
@@ -230,7 +230,7 @@ public class ColonyStoryListener extends SimpleJsonResourceReloadListener<JsonEl
             {
                 final RegistryAccess registryAccess = ServerLifecycleHooks.getCurrentServer().registryAccess();
                 final ResourceKey<Biome> key = ResourceKey.create(Registries.BIOME, Identifier.parse(value));
-                final Holder<Biome> biome = registryAccess.lookupOrThrow(Registries.BIOME).getHolderOrThrow(key);
+                final Holder<Biome> biome = registryAccess.lookupOrThrow(Registries.BIOME).getOrThrow(key);
                 return new BiomeFilter(b -> b.equals(biome));
             }
         }

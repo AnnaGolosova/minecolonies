@@ -31,11 +31,11 @@ public class FurnaceRecipes implements IFurnaceRecipes
      *
      * @param recipeManager  The recipe manager to parse.
      */
-    public void loadRecipes(final RecipeManager recipeManager, final Level level)
+    public void loadRecipes(final net.minecraft.world.item.crafting.RecipeMap recipeMap, final Level level)
     {
         recipes.clear();
         reverseRecipes.clear();
-        recipeManager.getAllRecipesFor(RecipeType.SMELTING).forEach(holder -> {
+        recipeMap.byType(RecipeType.SMELTING).forEach(holder -> {
             final SmeltingRecipe recipe = holder.value();
             final List<Ingredient> list = List.of(recipe.input());
             if (list.size() == 1)
