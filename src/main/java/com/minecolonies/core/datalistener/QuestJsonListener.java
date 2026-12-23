@@ -1,5 +1,7 @@
 package com.minecolonies.core.datalistener;
 
+import net.minecraft.resources.FileToIdConverter;
+import net.minecraft.util.ExtraCodecs;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
@@ -34,7 +36,7 @@ import static com.minecolonies.core.quests.QuestParsingConstants.BRACE_CLOSE;
 /**
  * Loader for Json based quest data.
  */
-public class QuestJsonListener extends SimpleJsonResourceReloadListener
+public class QuestJsonListener extends SimpleJsonResourceReloadListener<JsonElement>
 {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 
@@ -48,7 +50,7 @@ public class QuestJsonListener extends SimpleJsonResourceReloadListener
      */
     public QuestJsonListener()
     {
-        super(GSON, COLONY_QUESTS_DIR);
+        super(ExtraCodecs.JSON, FileToIdConverter.json(COLONY_QUESTS_DIR));
     }
 
     /**

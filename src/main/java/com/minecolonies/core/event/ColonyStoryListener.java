@@ -1,5 +1,8 @@
 package com.minecolonies.core.event;
 
+import com.google.gson.JsonElement;
+import net.minecraft.resources.FileToIdConverter;
+import net.minecraft.util.ExtraCodecs;
 import com.google.gson.*;
 import com.minecolonies.api.util.Log;
 import com.minecolonies.api.util.constant.Constants;
@@ -31,7 +34,7 @@ import static com.minecolonies.core.generation.DataGeneratorConstants.COLONY_STO
  * Loads and listens to colony story changes.
  */
 @EventBusSubscriber(value = Dist.CLIENT, modid = Constants.MOD_ID)
-public class ColonyStoryListener extends SimpleJsonResourceReloadListener
+public class ColonyStoryListener extends SimpleJsonResourceReloadListener<JsonElement>
 {
     /**
      * Gson instance
@@ -75,7 +78,7 @@ public class ColonyStoryListener extends SimpleJsonResourceReloadListener
      */
     public ColonyStoryListener()
     {
-        super(GSON, COLONY_STORIES_DIR);
+        super(ExtraCodecs.JSON, FileToIdConverter.json(COLONY_STORIES_DIR));
     }
 
     /**

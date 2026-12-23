@@ -1,5 +1,7 @@
 package com.minecolonies.core.datalistener;
 
+import net.minecraft.resources.FileToIdConverter;
+import net.minecraft.util.ExtraCodecs;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
@@ -21,7 +23,7 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.minecraft.util.random.WeightedRandomList;
+import net.minecraft.util.random.WeightedList;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -32,7 +34,7 @@ import java.util.Map;
 /**
  * Loads and listens to diseases data.
  */
-public class DiseasesListener extends SimpleJsonResourceReloadListener
+public class DiseasesListener extends SimpleJsonResourceReloadListener<JsonElement>
 {
     /**
      * Gson instance
@@ -49,14 +51,26 @@ public class DiseasesListener extends SimpleJsonResourceReloadListener
     /**
      * The map of diseases.
      */
-    private static WeightedRandomList<Disease> DISEASES = WeightedRandomList.create();
+    private static List<Disease>         DISEASE_LIST = List.of();
+    private static WeightedList<Disease> DISEASES     = WeightedList.of();
+
+    /**
+     * 26.1: WeightedRandomList is gone; the list of diseases is kept next to a WeightedList weighted by rarity.
+     */
+    private static void setDiseases(final List<Disease> diseases)
+    {
+        DISEASE_LIST = List.copyOf(diseases);
+        final WeightedList.Builder<Disease> builder = WeightedList.builder();
+        DISEASE_LIST.forEach(disease -> builder.add(disease, disease.rarity()));
+        DISEASES = builder.build();
+    }
 
     /**
      * Default constructor.
      */
     public DiseasesListener()
     {
-        super(GSON, "colony/diseases");
+        super(ExtraCodecs.JSON, FileToIdConverter.json("colony/diseases"));
     }
 
     /**
@@ -67,8 +81,8 @@ public class DiseasesListener extends SimpleJsonResourceReloadListener
     public static void sendGlobalDiseasesPackets(final ServerPlayer player)
     {
         final RegistryFriendlyByteBuf byteBuf = new RegistryFriendlyByteBuf(new FriendlyByteBuf(Unpooled.buffer()), player.level().registryAccess());
-        byteBuf.writeInt(DISEASES.unwrap().size());
-        for (final Disease disease : DISEASES.unwrap())
+        byteBuf.writeInt(DISEASE_LIST.size());
+        for (final Disease disease : DISEASE_LIST)
         {
             byteBuf.writeIdentifier(disease.id());
             Utils.serializeCodecMess(ComponentSerialization.STREAM_CODEC, byteBuf, disease.name());
@@ -106,7 +120,7 @@ public class DiseasesListener extends SimpleJsonResourceReloadListener
 
             newDiseases.add(new Disease(id, name, rarity, cureItems));
         }
-        DISEASES = WeightedRandomList.create(newDiseases);
+        setDiseases(newDiseases);
     }
 
     /**
@@ -117,7 +131,7 @@ public class DiseasesListener extends SimpleJsonResourceReloadListener
     @NotNull
     public static List<Disease> getDiseases()
     {
-        return DISEASES.unwrap();
+        return DISEASE_LIST;
     }
 
     /**
@@ -129,7 +143,7 @@ public class DiseasesListener extends SimpleJsonResourceReloadListener
     @Nullable
     public static Disease getDisease(final Identifier id)
     {
-        for (final Disease disease : DISEASES.unwrap())
+        for (final Disease disease : DISEASE_LIST)
         {
             if (disease.id().equals(id))
             {
@@ -185,6 +199,6 @@ public class DiseasesListener extends SimpleJsonResourceReloadListener
 
             diseases.add(new Disease(entry.getKey(), name, rarity, cureItems));
         }
-        DISEASES = WeightedRandomList.create(diseases);
+        setDiseases(diseases);
     }
 }

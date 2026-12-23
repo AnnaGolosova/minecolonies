@@ -24,7 +24,15 @@ sourceSets {
             // TODO(meadowmark 26.1): data generators are left out until they are ported (recipe, loot and tag
             // providers changed in 1.21.2-26.1); the committed output in src/datagen/generated is used meanwhile and
             // must be regenerated on 26.1 because recipe and loot table formats changed
-            exclude 'com/minecolonies/core/generation/**'
+            // DataGeneratorConstants and SoundsJson stay: the reload listeners and sound registration use them at runtime
+            exclude 'com/minecolonies/core/generation/defaults/**'
+            exclude 'com/minecolonies/core/generation/CompostRecipeBuilder.java'
+            exclude 'com/minecolonies/core/generation/CustomRecipeAndLootTableProvider.java'
+            exclude 'com/minecolonies/core/generation/CustomRecipeProvider.java'
+            exclude 'com/minecolonies/core/generation/DatagenLootTableManager.java'
+            exclude 'com/minecolonies/core/generation/IJsonSerializable.java'
+            exclude 'com/minecolonies/core/generation/ItemNbtCalculator.java'
+            exclude 'com/minecolonies/core/generation/SimpleLootTableProvider.java'
             exclude 'com/minecolonies/core/event/GatherDataHandler.java'
         }
         resources { srcDir 'src/datagen/generated/minecolonies' }
