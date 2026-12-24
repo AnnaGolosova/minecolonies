@@ -68,6 +68,29 @@ public class ServerColonySaveData extends SavedData implements IServerColonySave
     }
 
     /**
+     * 1.21.1 kept the data of the overworld in world/data, of the nether in world/DIM-1/data and of the end in
+     * world/DIM1/data; 26.1 moves every dimension to world/dimensions/<namespace>/<path>/data and only moves
+     * vanilla's own files there. Mod files stay at the old place, so they are looked up there.
+     */
+    private static java.nio.file.Path legacyDataFolder(final net.minecraft.server.level.ServerLevel level)
+    {
+        final java.nio.file.Path root = level.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT);
+        if (level.dimension() == net.minecraft.world.level.Level.OVERWORLD)
+        {
+            return root.resolve("data");
+        }
+        if (level.dimension() == net.minecraft.world.level.Level.NETHER)
+        {
+            return root.resolve("DIM-1").resolve("data");
+        }
+        if (level.dimension() == net.minecraft.world.level.Level.END)
+        {
+            return root.resolve("DIM1").resolve("data");
+        }
+        return level.getDataStorage().dataFolder;
+    }
+
+    /**
      * Creates the save data of a level that has no file at the 26.1 location; reads the 1.21.1 file if there is one.
      */
     private static ServerColonySaveData createOrMigrate(@Nullable final ServerLevel level)
@@ -77,7 +100,7 @@ public class ServerColonySaveData extends SavedData implements IServerColonySave
         {
             return data;
         }
-        final Path legacy = level.getDataStorage().dataFolder.resolve(LEGACY_FILE);
+        final Path legacy = legacyDataFolder(level).resolve(LEGACY_FILE);
         if (Files.isRegularFile(legacy))
         {
             try
