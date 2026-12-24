@@ -234,16 +234,16 @@ public class MineColonies
     {
         // only register LivingEntities that have our own capability provider
         // barbs (pirates, etc.) have cap registered automatically by forge
-        // TODO(meadowmark 26.1): needs an IItemHandler -> ResourceHandler adapter for hoppers and other mods: event.registerEntity(ItemHandler.ENTITY, ModEntities.CITIZEN, IItemHandlerCapProvider::getItemHandlerCap);
-        // TODO(meadowmark 26.1): needs an IItemHandler -> ResourceHandler adapter for hoppers and other mods: event.registerEntity(ItemHandler.ENTITY, ModEntities.VISITOR, IItemHandlerCapProvider::getItemHandlerCap);
+        event.registerEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.ENTITY, ModEntities.CITIZEN, (entity, ctx) -> com.minecolonies.api.inventory.LegacyItemHandlerResource.of(entity.getItemHandlerCap()));
+        event.registerEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.ENTITY, ModEntities.VISITOR, (entity, ctx) -> com.minecolonies.api.inventory.LegacyItemHandlerResource.of(entity.getItemHandlerCap()));
 
         // BUILDING includes types: WAREHOUSE, ENCHANTER, STASH
-        // TODO(meadowmark 26.1): needs an IItemHandler -> ResourceHandler adapter for hoppers and other mods: event.registerBlockEntity(ItemHandler.BLOCK, MinecoloniesTileEntities.BUILDING.get(), IItemHandlerCapProvider::getItemHandlerCap);
-        // TODO(meadowmark 26.1): needs an IItemHandler -> ResourceHandler adapter for hoppers and other mods: event.registerBlockEntity(ItemHandler.BLOCK, MinecoloniesTileEntities.ENCHANTER.get(), IItemHandlerCapProvider::getItemHandlerCap);
-        // TODO(meadowmark 26.1): needs an IItemHandler -> ResourceHandler adapter for hoppers and other mods: event.registerBlockEntity(ItemHandler.BLOCK, MinecoloniesTileEntities.RACK.get(), IItemHandlerCapProvider::getItemHandlerCap);
-        // TODO(meadowmark 26.1): needs an IItemHandler -> ResourceHandler adapter for hoppers and other mods: event.registerBlockEntity(ItemHandler.BLOCK, MinecoloniesTileEntities.GRAVE.get(), IItemHandlerCapProvider::getItemHandlerCap);
-        // TODO(meadowmark 26.1): needs an IItemHandler -> ResourceHandler adapter for hoppers and other mods: event.registerBlockEntity(ItemHandler.BLOCK, MinecoloniesTileEntities.WAREHOUSE.get(), IItemHandlerCapProvider::getItemHandlerCap);
-        // TODO(meadowmark 26.1): needs an IItemHandler -> ResourceHandler adapter for hoppers and other mods: event.registerBlockEntity(ItemHandler.BLOCK, MinecoloniesTileEntities.STASH.get(), IItemHandlerCapProvider::getItemHandlerCap);
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, MinecoloniesTileEntities.BUILDING.get(), (be, side) -> com.minecolonies.api.inventory.LegacyItemHandlerResource.of(be.getItemHandlerCap(side)));
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, MinecoloniesTileEntities.ENCHANTER.get(), (be, side) -> com.minecolonies.api.inventory.LegacyItemHandlerResource.of(be.getItemHandlerCap(side)));
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, MinecoloniesTileEntities.RACK.get(), (be, side) -> com.minecolonies.api.inventory.LegacyItemHandlerResource.of(be.getItemHandlerCap(side)));
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, MinecoloniesTileEntities.GRAVE.get(), (be, side) -> com.minecolonies.api.inventory.LegacyItemHandlerResource.of(be.getItemHandlerCap(side)));
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, MinecoloniesTileEntities.WAREHOUSE.get(), (be, side) -> com.minecolonies.api.inventory.LegacyItemHandlerResource.of(be.getItemHandlerCap(side)));
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, MinecoloniesTileEntities.STASH.get(), (be, side) -> com.minecolonies.api.inventory.LegacyItemHandlerResource.of(be.getItemHandlerCap(side)));
     }
 
     @SubscribeEvent
