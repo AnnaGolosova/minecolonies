@@ -44,7 +44,8 @@ public class WorldEventContext extends WorldRenderMacros
             HighlightManager.render(this);
 
         }
-        else if (stage == Stage.AFTER_TRIPWIRE_BLOCKS)
+        // 26.1 has no tripwire stage: translucent blocks are the last block layer now
+        else if (stage == Stage.AFTER_TRANSLUCENT_BLOCKS)
         {
             TileEntityColonySignRenderer.renderSignHover(this);
         }

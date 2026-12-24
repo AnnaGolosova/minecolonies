@@ -1,6 +1,6 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "minecolonies:item/blockrackempty"
+    "type": "domum_ornamentum:materially_textured_item",
+    "parent": "minecolonies:item/blockrackempty"
   }
 }
