@@ -68,7 +68,7 @@ public class BuildingResearchRequirement implements IResearchRequirement
     {
         building = parseFallbackBuildingKey(nbt.getStringOr(TAG_BUILDING_NAME, ""));
         buildingLevel = nbt.getIntOr(TAG_BUILDING_LVL, 0);
-        singleBuilding = nbt.getString(TAG_REQ_TYPE).equals(BUILDING_SINGLE_RESEARCH_REQ_ID.toString());
+        singleBuilding = nbt.getStringOr(TAG_REQ_TYPE, "").equals(BUILDING_SINGLE_RESEARCH_REQ_ID.toString());
     }
 
     /**

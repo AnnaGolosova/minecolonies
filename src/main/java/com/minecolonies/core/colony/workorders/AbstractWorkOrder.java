@@ -258,7 +258,7 @@ public abstract class AbstractWorkOrder implements IBuilderWorkOrder
 
         if (order == null)
         {
-            Log.getLogger().warn(String.format("Unknown WorkOrder type '%s' or missing constructor of proper format.", compound.getString(TAG_TYPE)));
+            Log.getLogger().warn(String.format("Unknown WorkOrder type '%s' or missing constructor of proper format.", compound.getStringOr(TAG_TYPE, "")));
             return null;
         }
 
@@ -271,7 +271,7 @@ public abstract class AbstractWorkOrder implements IBuilderWorkOrder
         catch (final RuntimeException ex)
         {
             Log.getLogger().error(String.format("A WorkOrder %s(%s) has thrown an exception during loading, its state cannot be restored. Report this to the mod author",
-                compound.getString(TAG_TYPE), oclass.getName()), ex);
+                compound.getStringOr(TAG_TYPE, ""), oclass.getName()), ex);
             return null;
         }
 

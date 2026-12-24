@@ -354,7 +354,7 @@ public class Permissions implements IPermissions
             {
                 final CompoundTag permissionsCompound = permissionsTagList.getCompoundOrEmpty(i);
 
-                final Rank rank = ranks.get(permissionsCompound.getInt(TAG_RANK));
+                final Rank rank = ranks.get(permissionsCompound.getIntOr(TAG_RANK, -1));
                 if (rank == null)
                 {
                     continue;
@@ -396,7 +396,7 @@ public class Permissions implements IPermissions
             Rank rank;
             if (version >= 3)
             {
-                rank = ranks.get(ownerCompound.getInt(TAG_RANK));
+                rank = ranks.get(ownerCompound.getIntOr(TAG_RANK, -1));
             }
             else
             {

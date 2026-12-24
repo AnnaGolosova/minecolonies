@@ -193,10 +193,7 @@ public class ColonyPermissionEventHandler
 
         if (entity == null)
         {
-            if (colony.getServerBuildingManager().hasTownHall())
-            {
-                colony.getServerBuildingManager().getTownHall().addPermissionEvent(new PermissionEvent(entity.getUUID(), entity.getName().getString(), action, pos));
-            }
+            // nothing to record: the event log needs the entity's id and name
             return;
         }
 
