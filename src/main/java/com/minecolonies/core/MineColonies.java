@@ -481,19 +481,7 @@ public class MineColonies
         ItemSettingMessage.TYPE.register(registry);
     }
 
-    // TODO 26.1 port (client stage): the spear item renderer moves to a special model renderer; BlockEntityWithoutLevelRenderer is gone.
-    // @SubscribeEvent
-    // static void onRegisterClientExtensions(RegisterClientExtensionsEvent event)
-    // {
-    //     event.registerItem(new IClientItemExtensions() {
-    //         @NotNull
-    //         @Override
-    //         public BlockEntityWithoutLevelRenderer getCustomRenderer()
-    //         {
-    //             return new SpearItemTileEntityRenderer();
-    //         }
-    //     }, ModItems.spear);
-    // }
+    // 26.1: the spear in hand is drawn by SpearSpecialRenderer (items/spear.json, ClientRegistryHandler).
 
     /**
      * Report known incompatibilities to the log.

@@ -45,7 +45,7 @@ sourceSets {
 neoForge {
     version = '26.1.2.130'
     // TODO(meadowmark 26.1): turn back on once the access transformer is ported (25 targets are gone in 26.1)
-    validateAccessTransformers = false
+    validateAccessTransformers = true
     mods {
         minecolonies { sourceSet sourceSets.main }
     }

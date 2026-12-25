@@ -53,7 +53,10 @@ public class BlockColonyFlagWallBanner extends AbstractColonyFlagBanner<BlockCol
     public BlockColonyFlagWallBanner()
     {
         this(DyeColor.WHITE,
-            com.minecolonies.api.util.BlockIds.placeholder(Properties.of()).mapColor(MapColor.WOOD)
+            com.minecolonies.api.util.BlockIds.placeholder(Properties.of())
+              // the wall banner has the floor banner's name (1.21.1: getDescriptionId returned the item's)
+              .overrideDescription("block." + com.minecolonies.api.util.constant.Constants.MOD_ID + "." + REGISTRY_NAME)
+              .mapColor(MapColor.WOOD)
               .sound(SoundType.WOOD)
                 .noCollision()
                 .strength(1F)
@@ -71,8 +74,6 @@ public class BlockColonyFlagWallBanner extends AbstractColonyFlagBanner<BlockCol
     {
         return CODEC;
     }
-
-    // TODO 26.1 port: getDescriptionId is final now; give the wall banner the item name through its Properties.
 
     @Override
     public boolean canSurvive(BlockState state, LevelReader worldIn, BlockPos pos)

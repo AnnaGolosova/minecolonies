@@ -349,7 +349,7 @@ public abstract class AbstractBlockHut<B extends AbstractBlockHut<B>> extends Ab
         return getBuildingEntry().getRegistryName().getPath();
     }
 
-    // TODO 26.1 port: blocks lost appendHoverText; show HUT_COMPONENT and COLONY_ID_COMPONENT through the item tooltip instead.
+    // 26.1 port: the tooltip (HUT_COMPONENT, COLONY_ID_COMPONENT) moved to ItemBlockHut#appendHoverText.
 
     @Override
     public void registerBlockItem(final Registry<Item> registry, final Item.Properties properties)
