@@ -37,12 +37,7 @@ public class DefaultSoundProvider implements DataProvider
     public CompletableFuture<?> run(@NotNull final CachedOutput cache)
     {
         sounds = new JsonObject();
-        final File soundFolder = this.packOutput.getOutputFolder()
-                                   .getParent()
-                                   .getParent()
-                                   .getParent()
-                                   .resolve("main")
-                                   .resolve("resources")
+        final File soundFolder = com.minecolonies.core.generation.DatagenPaths.mainResources()
                                    .resolve("assets")
                                    .resolve("minecolonies")
                                    .resolve("sounds")

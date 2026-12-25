@@ -1292,7 +1292,7 @@ public class DefaultResearchProvider extends AbstractResearchProvider
             .setTranslatedName("Taunt")
             .setTranslatedSubtitle("Your mother was a hamster and your father smelt of elderberries!")
             .setSortOrder(5)
-            .setIcon(Items.CHAIN)
+            .setIcon(Items.IRON_CHAIN)
             .addBuildingRequirement(new Identifier(Constants.MOD_ID, ModBuildings.GUARD_TOWER_ID), 1)
             .addItemCost(Items.ROTTEN_FLESH, 8, provider)
             .addItemCost(Items.BONE, 8, provider)

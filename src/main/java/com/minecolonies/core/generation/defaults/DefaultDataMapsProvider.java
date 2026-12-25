@@ -27,7 +27,7 @@ public class DefaultDataMapsProvider extends DataMapProvider
     }
 
     @Override
-    protected void gather()
+    protected void gather(@NotNull final HolderLookup.Provider provider)
     {
         generateCompostables();
     }
@@ -62,7 +62,7 @@ public class DefaultDataMapsProvider extends DataMapProvider
 
     private static void registerCompostItemFromNutrition(final Builder<Compostable, Item> builder, final Item item, final float factor)
     {
-        final FoodProperties food = item.getFoodProperties(new ItemStack(item), null);
+        final FoodProperties food = new ItemStack(item).get(net.minecraft.core.component.DataComponents.FOOD);
         if (food != null)
         {
             final float strength = Math.min(1.0f, food.nutrition() / factor);

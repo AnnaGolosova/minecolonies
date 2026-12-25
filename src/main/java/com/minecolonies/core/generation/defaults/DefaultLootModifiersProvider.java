@@ -15,6 +15,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
 import net.neoforged.neoforge.common.loot.AddTableLootModifier;
+import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootTableIdCondition;
 import org.jetbrains.annotations.NotNull;
 
@@ -57,7 +58,7 @@ public class DefaultLootModifiersProvider extends GlobalLootModifierProvider
         {
             for (final Block source : crop.getDroppedFrom())
             {
-                cropSources.add(source.getLootTable());
+                cropSources.add(source.getLootTable().orElseThrow());
             }
         }
 
@@ -65,12 +66,12 @@ public class DefaultLootModifiersProvider extends GlobalLootModifierProvider
         {
             final ResourceKey<LootTable> cropTable = DefaultCropsLootProvider.getCropSourceLootTable(source.identifier());
             add(cropTable.identifier().getPath(),
-                    new AddTableLootModifier(new LootItemCondition[] { forLootTable(source).build() }, cropTable),
+                    new AddTableLootModifier(new LootItemCondition[] { forLootTable(source).build() }, IGlobalLootModifier.DEFAULT_PRIORITY, cropTable),
                     new ModLoadedCondition(MOD_ID));
         }
 
         add(DUNGEON_CROPS.identifier().getPath(),
-                new AddTableLootModifier(new LootItemCondition[] { forLootTable(BuiltInLootTables.SIMPLE_DUNGEON).build() }, DUNGEON_CROPS));
+                new AddTableLootModifier(new LootItemCondition[] { forLootTable(BuiltInLootTables.SIMPLE_DUNGEON).build() }, IGlobalLootModifier.DEFAULT_PRIORITY, DUNGEON_CROPS));
     }
 
     /**
@@ -113,11 +114,11 @@ public class DefaultLootModifiersProvider extends GlobalLootModifierProvider
 
         add("supplycamp_loot",
                 new AddTableLootModifier(new LootItemCondition[] { GenerateSupplyLoot.when().build(), forLootTables(campTables).build() },
-                ResourceKey.create(Registries.LOOT_TABLE, SUPPLY_CAMP_LT)));
+                IGlobalLootModifier.DEFAULT_PRIORITY, ResourceKey.create(Registries.LOOT_TABLE, SUPPLY_CAMP_LT)));
 
         add("supplyship_loot",
                 new AddTableLootModifier(new LootItemCondition[] { GenerateSupplyLoot.when().build(), forLootTables(shipTables).build() },
-                ResourceKey.create(Registries.LOOT_TABLE, SUPPLY_SHIP_LT)));
+                IGlobalLootModifier.DEFAULT_PRIORITY, ResourceKey.create(Registries.LOOT_TABLE, SUPPLY_SHIP_LT)));
     }
 
     private static LootItemCondition.Builder forLootTable(@NotNull final ResourceKey<LootTable> table)

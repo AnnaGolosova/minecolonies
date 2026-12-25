@@ -185,8 +185,8 @@ public class MineColonies
              }
         }
 
-        // TODO 26.1 port: data generators are excluded from the build until they are ported.
-        // modBus.addListener(GatherDataHandler::dataGeneratorSetup);
+        modBus.addListener(GatherDataHandler::clientDataGeneratorSetup);
+        modBus.addListener(GatherDataHandler::serverDataGeneratorSetup);
 
         modBus.register(this.getClass());
 

@@ -25,15 +25,6 @@ sourceSets {
             // providers changed in 1.21.2-26.1); the committed output in src/datagen/generated is used meanwhile and
             // must be regenerated on 26.1 because recipe and loot table formats changed
             // DataGeneratorConstants and SoundsJson stay: the reload listeners and sound registration use them at runtime
-            exclude 'com/minecolonies/core/generation/defaults/**'
-            exclude 'com/minecolonies/core/generation/CompostRecipeBuilder.java'
-            exclude 'com/minecolonies/core/generation/CustomRecipeAndLootTableProvider.java'
-            exclude 'com/minecolonies/core/generation/CustomRecipeProvider.java'
-            exclude 'com/minecolonies/core/generation/DatagenLootTableManager.java'
-            exclude 'com/minecolonies/core/generation/IJsonSerializable.java'
-            exclude 'com/minecolonies/core/generation/ItemNbtCalculator.java'
-            exclude 'com/minecolonies/core/generation/SimpleLootTableProvider.java'
-            exclude 'com/minecolonies/core/event/GatherDataHandler.java'
         }
         // TODO(meadowmark 26.1): src/meadowmark/resources holds the language files: en_us.json merged from the 1.21.1
         // release jar and default/quests/tag.item/manual_en_us (ldtteam builds it with data generators), the other
@@ -53,6 +44,19 @@ neoForge {
         server {
             server()
             programArgument '--nogui'
+        }
+        // Meadowmark 26.1: data generators write to build/datagen/client and build/datagen/server (one folder each: a run
+        // deletes the files of the other from a shared folder); compare with src/datagen/generated/minecolonies and copy
+        // over what changed (they used to write straight into src/datagen/generated)
+        clientData {
+            clientData()
+            programArguments.addAll '--mod', 'minecolonies', '--all', '--output', file('build/datagen/client').absolutePath,
+                '--existing', file('src/main/resources').absolutePath, '--existing', file('src/datagen/generated/minecolonies').absolutePath
+        }
+        serverData {
+            serverData()
+            programArguments.addAll '--mod', 'minecolonies', '--all', '--output', file('build/datagen/server').absolutePath,
+                '--existing', file('src/main/resources').absolutePath, '--existing', file('src/datagen/generated/minecolonies').absolutePath
         }
     }
 }

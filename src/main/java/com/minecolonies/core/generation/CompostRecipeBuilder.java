@@ -37,6 +37,6 @@ public class CompostRecipeBuilder
     public void save(@NotNull final RecipeOutput consumer,
                      @NotNull final Identifier id)
     {
-        consumer.accept(id, new CompostRecipe(CompoundIngredient.of(inputs.toArray(Ingredient[]::new)), strength), null);
+        consumer.accept(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, id), new CompostRecipe(CompoundIngredient.of(inputs.toArray(Ingredient[]::new)), strength), null);
     }
 }

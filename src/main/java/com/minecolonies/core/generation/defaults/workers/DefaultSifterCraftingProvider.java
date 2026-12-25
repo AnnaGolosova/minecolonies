@@ -282,7 +282,7 @@ public class DefaultSifterCraftingProvider extends CustomRecipeAndLootTableProvi
 
                 final List<LootTableAnalyzer.LootDrop> drops = LootTableAnalyzer.toDrops(provider, Holder.direct(mesh.getLootTable().build()));
                 final Stream<Item> loot = drops.stream().flatMap(drop -> drop.getItemStacks().stream()
-                        .sorted(Comparator.comparing(ItemStack::getCount).reversed().thenComparing(ItemStack::getDescriptionId))
+                        .sorted(Comparator.comparing(ItemStack::getCount).reversed().thenComparing(stack -> stack.getItem().getDescriptionId()))
                         .map(ItemStack::getItem));
 
                 recipe(SIFTER, MODULE_CUSTOM, name)

@@ -43,19 +43,24 @@ public class DefaultNetherWorkerLootProvider extends CustomRecipeAndLootTablePro
     public static final String NETHERWORKER = ModJobs.NETHERWORKER_ID.getPath();
     private static final int MAX_BUILDING_LEVEL = 5;
 
-    private final List<LootTable.Builder> levels;
+    private final List<LootTable.Builder> levels = new ArrayList<>();
 
     public DefaultNetherWorkerLootProvider(@NotNull final PackOutput packOutput,
                                            @NotNull final CompletableFuture<HolderLookup.Provider> providerFuture)
     {
         super(packOutput, providerFuture);
+    }
 
-        levels = new ArrayList<>();
-
+    @Override
+    protected CompletableFuture<?> generate(@NotNull final HolderLookup.Provider provider)
+    {
+        // Meadowmark 26.1: built here instead of the constructor, item components are bound only once the registries are loaded
+        levels.clear();
         for (int buildingLevel = 1; buildingLevel <= MAX_BUILDING_LEVEL; ++buildingLevel)
         {
             levels.add(createTripLoot(buildingLevel));
         }
+        return CompletableFuture.completedFuture(null);
     }
 
     private LootTable.Builder createTripLoot(final int buildingLevel)
@@ -230,7 +235,7 @@ public class DefaultNetherWorkerLootProvider extends CustomRecipeAndLootTablePro
 
             final List<LootTableAnalyzer.LootDrop> drops = LootTableAnalyzer.toDrops(provider, Holder.direct(levels.get(i).build()));
             final Stream<Item> loot = drops.stream().flatMap(drop -> drop.getItemStacks().stream()
-                    .sorted(Comparator.comparing(ItemStack::getCount).reversed().thenComparing(ItemStack::getDescriptionId))
+                    .sorted(Comparator.comparing(ItemStack::getCount).reversed().thenComparing(stack -> stack.getItem().getDescriptionId()))
                     .map(ItemStack::getItem));
 
             recipe(NETHERWORKER, MODULE_CUSTOM, "trip" + buildingLevel)

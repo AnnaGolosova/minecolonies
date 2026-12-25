@@ -92,7 +92,7 @@ public class DefaultBlockLootTableProvider extends BlockLootSubProvider
         final LootPoolSingletonContainer.Builder<?> item = LootItem.lootTableItem(block);
         if (block instanceof AbstractBlockHut || block instanceof BlockMinecoloniesRack)
         {
-            item.apply(CopyNameFunction.copyName(CopyNameFunction.NameSource.BLOCK_ENTITY));
+            item.apply(CopyNameFunction.copyName(net.minecraft.world.level.storage.loot.LootContext.BlockEntityTarget.BLOCK_ENTITY));
         }
 
         this.saveBlock(block, lootPool -> lootPool.add(item).when(ExplosionCondition.survivesExplosion()));
@@ -110,7 +110,7 @@ public class DefaultBlockLootTableProvider extends BlockLootSubProvider
             add(block,
               LootTable.lootTable().withPool(LootPool.lootPool()
                                                .add(LootItem.lootTableItem(block))
-                                               .apply(CopyNameFunction.copyName(CopyNameFunction.NameSource.BLOCK_ENTITY))
+                                               .apply(CopyNameFunction.copyName(net.minecraft.world.level.storage.loot.LootContext.BlockEntityTarget.BLOCK_ENTITY))
                                                .apply(SetBannerPatternFunction.setBannerPattern(false))
                                                .when(ExplosionCondition.survivesExplosion())
               ));

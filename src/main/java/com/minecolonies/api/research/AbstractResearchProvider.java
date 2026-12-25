@@ -533,7 +533,9 @@ public abstract class AbstractResearchProvider implements DataProvider
          */
         public Research addItemCost(final TagKey<Item> tag, final int count, final HolderLookup.Provider provider)
         {
-            return addItemCost(com.minecolonies.api.crafting.RecipeCompat.sized(tag, count), provider);
+            // Meadowmark 26.1: resolve the tag through the datagen lookup, the built-in registry has no tags bound during datagen
+            return addItemCost(new net.neoforged.neoforge.common.crafting.SizedIngredient(
+              net.minecraft.world.item.crafting.Ingredient.of(provider.lookupOrThrow(net.minecraft.core.registries.Registries.ITEM).getOrThrow(tag)), count), provider);
         }
 
         /**

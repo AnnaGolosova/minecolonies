@@ -36,7 +36,6 @@ import net.minecraft.server.packs.resources.MultiPackResourceManager;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.tags.TagKey;
 import net.minecraft.tags.TagLoader;
-import net.minecraft.tags.TagManager;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.*;
 import net.neoforged.fml.ModList;
@@ -80,8 +79,7 @@ public class ItemNbtCalculator implements DataProvider
 
         // Force loading some tags, since the creative tabs don't enumerate properly without them
         return lookupProvider
-            // Tag TagKey[minecraft:instrument / minecraft:goat_horns] can't be dereferenced during construction
-            .thenApply(p -> loadRegistryTags(p, serverResources, BuiltInRegistries.INSTRUMENT))
+            // Meadowmark 26.1: instruments are a datapack registry now; the creative tab skips the goat horn tag when it is absent.
             // Missing tag: 'minecraft:enchantable/fishing' in 'minecraft:item'
             .thenApply(p -> loadRegistryTags(p, serverResources, BuiltInRegistries.ITEM))
             // Missing tag: 'minecraft:blocks_wind_charge_explosions' in 'minecraft:block'
@@ -91,7 +89,7 @@ public class ItemNbtCalculator implements DataProvider
         {
             final List<ItemStack> allStacks;
             final ImmutableList.Builder<ItemStack> listBuilder = new ImmutableList.Builder<>();
-            final CreativeModeTab.ItemDisplayParameters tempDisplayParams = new CreativeModeTab.ItemDisplayParameters(FeatureFlags.REGISTRY.allFlags(), false, provider);
+            final CreativeModeTab.ItemDisplayParameters tempDisplayParams = new CreativeModeTab.ItemDisplayParameters(FeatureFlags.REGISTRY.allFlags(), false, withoutTaggedDatapackRegistries(provider));
 
             CraftingUtils.forEachCreativeTabItems(tempDisplayParams, (tab, stacks) ->
             {
@@ -116,6 +114,10 @@ public class ItemNbtCalculator implements DataProvider
             });
 
             listBuilder.add(Items.FILLED_MAP.getDefaultInstance());
+            // Meadowmark 26.1: the creative tabs skip these (see withoutTaggedDatapackRegistries), add them by hand
+            listBuilder.add(Items.PAINTING.getDefaultInstance());
+            provider.lookupOrThrow(Registries.INSTRUMENT).listElements().findFirst()
+                .ifPresent(instrument -> listBuilder.add(InstrumentItem.create(Items.GOAT_HORN, instrument)));
             allStacks = listBuilder.build();
 
             final TreeMap<String, Set<String>> keyMapping = new TreeMap<>();
@@ -129,12 +131,19 @@ public class ItemNbtCalculator implements DataProvider
             typesToRemove.add(DataComponents.MAX_STACK_SIZE);
             typesToRemove.add(DataComponents.RARITY);
             typesToRemove.add(DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
+            // Meadowmark 26.1: default components every item has since 1.21.2; they say nothing about the stack
+            typesToRemove.add(DataComponents.ITEM_MODEL);
+            typesToRemove.add(DataComponents.ITEM_NAME);
+            typesToRemove.add(DataComponents.BREAK_SOUND);
+            typesToRemove.add(DataComponents.SWING_ANIMATION);
+            typesToRemove.add(DataComponents.TOOLTIP_DISPLAY);
+            typesToRemove.add(DataComponents.USE_EFFECTS);
             ModDataComponents.REGISTRY.getEntries().forEach(t -> typesToRemove.add(t.get()));
             com.ldtteam.structurize.component.ModDataComponents.REGISTRY.getEntries().forEach(t -> typesToRemove.add(t.get()));
 
             for (final ItemStack stack : allStacks)
             {
-                final Identifier resourceLocation = stack.getItemHolder().unwrapKey().get().location();
+                final Identifier resourceLocation = stack.typeHolder().unwrapKey().get().identifier();
                 final Set<DataComponentType<?>> keys = new ReferenceArraySet<>(stack.getComponents().keySet());
 
                 if (ArmorUtil.isArmor(stack))
@@ -149,7 +158,7 @@ public class ItemNbtCalculator implements DataProvider
                 {
                     keys.remove(DataComponents.ENCHANTMENTS);
                 }
-                if (!stack.isRepairable())
+                if (!stack.isDamageableItem())
                 {
                     keys.remove(DataComponents.REPAIR_COST);
                 }
@@ -175,7 +184,7 @@ public class ItemNbtCalculator implements DataProvider
                 });
             }
 
-            final Path path = packOutput.createPathProvider(PackOutput.Target.DATA_PACK, "compatibility").file(new Identifier(MOD_ID, "itemnbtmatching"), "json");
+            final Path path = packOutput.createPathProvider(PackOutput.Target.DATA_PACK, "compatibility").file(Identifier.fromNamespaceAndPath(MOD_ID, "itemnbtmatching"), "json");
             final JsonArray jsonArray = new JsonArray();
             for (final Map.Entry<String, Set<String>> entry : keyMapping.entrySet())
             {
@@ -194,6 +203,41 @@ public class ItemNbtCalculator implements DataProvider
 
             return DataProvider.saveStable(cache, jsonArray, path);
         });
+    }
+
+    /**
+     * Meadowmark 26.1: in datagen the tags of datapack registries are unbound placeholders, and the creative tabs filter
+     * paintings and goat horns by such tags; hide those two registries so the tabs skip them instead of failing.
+     */
+    private static HolderLookup.Provider withoutTaggedDatapackRegistries(@NotNull final HolderLookup.Provider provider)
+    {
+        return new HolderLookup.Provider()
+        {
+            @NotNull
+            @Override
+            public Stream<ResourceKey<? extends Registry<?>>> listRegistryKeys()
+            {
+                return provider.listRegistryKeys();
+            }
+
+            @NotNull
+            @Override
+            public <U> Optional<? extends HolderLookup.RegistryLookup<U>> lookup(@NotNull final ResourceKey<? extends Registry<? extends U>> id)
+            {
+                if (id.equals(Registries.PAINTING_VARIANT) || id.equals(Registries.INSTRUMENT))
+                {
+                    return Optional.empty();
+                }
+                return provider.lookup(id);
+            }
+
+            @NotNull
+            @Override
+            public <V> RegistryOps<V> createSerializationContext(@NotNull final DynamicOps<V> ops)
+            {
+                return provider.createSerializationContext(ops);
+            }
+        };
     }
 
     private static ResourceManager loadServerData()
@@ -215,32 +259,31 @@ public class ItemNbtCalculator implements DataProvider
     {
         final ResourceKey<? extends Registry<T>> registryId = registry.key();
 
-        // from TagManager.createLoader
-        final TagLoader<Holder<T>> tagLoader = new TagLoader<>(registry::getHolder, Registries.tagsDirPath(registryId));
-        final TagManager.LoadResult<T> loadResult = new TagManager.LoadResult<>(registryId, tagLoader.loadAndBuild(resources));
-
-        final Map<TagKey<T>, List<Holder<T>>> map = loadResult.tags()
+        final TagLoader<Holder<T>> tagLoader = new TagLoader<>((TagLoader.ElementLookup<Holder<T>>) TagLoader.ElementLookup.fromFrozenRegistry(registry), Registries.tagsDirPath(registryId));
+        final Map<TagKey<T>, List<Holder<T>>> map = tagLoader.build(tagLoader.load(resources))
                 .entrySet()
                 .stream()
                 .collect(Collectors.toUnmodifiableMap(entry -> TagKey.create(registryId, entry.getKey()), values -> List.copyOf(values.getValue())));
-        registry.bindTags(map);
+        final Registry.PendingTags<T> pendingTags = registry.prepareTagReload(new TagLoader.LoadResult<>(registryId, map));
+        pendingTags.apply();
+        final HolderLookup.RegistryLookup<T> taggedLookup = pendingTags.lookup();
 
         return new HolderLookup.Provider()
         {
             @NotNull
             @Override
-            public Stream<ResourceKey<? extends Registry<?>>> listRegistries()
+            public Stream<ResourceKey<? extends Registry<?>>> listRegistryKeys()
             {
-                return provider.listRegistries();
+                return provider.listRegistryKeys();
             }
 
             @NotNull
             @Override
-            public <U> Optional<HolderLookup.RegistryLookup<U>> lookup(@NotNull final ResourceKey<? extends Registry<? extends U>> id)
+            public <U> Optional<? extends HolderLookup.RegistryLookup<U>> lookup(@NotNull final ResourceKey<? extends Registry<? extends U>> id)
             {
                 if (id.equals(registryId))
                 {
-                    return Optional.of((HolderLookup.RegistryLookup<U>) registry.asLookup());
+                    return Optional.of((HolderLookup.RegistryLookup<U>) (HolderLookup.RegistryLookup<?>) taggedLookup);
                 }
 
                 return provider.lookup(id);

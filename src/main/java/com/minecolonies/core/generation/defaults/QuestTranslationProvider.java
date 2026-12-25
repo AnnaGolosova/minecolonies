@@ -61,7 +61,7 @@ public class QuestTranslationProvider implements DataProvider
         final PackOutput.PathProvider questProvider = packOutput.createPathProvider(PackOutput.Target.DATA_PACK, COLONY_QUESTS_DIR);
         final List<CompletableFuture<?>> quests = new ArrayList<>();
 
-        try (final PackResources pack = new PathPackResources(new PackLocationInfo("mod/" + MOD_ID + "/src", Component.empty(), PackSource.BUILT_IN, Optional.empty()), Path.of("..", "..", "src", "main", "resources")))
+        try (final PackResources pack = new PathPackResources(new PackLocationInfo("mod/" + MOD_ID + "/src", Component.empty(), PackSource.BUILT_IN, Optional.empty()), com.minecolonies.core.generation.DatagenPaths.mainResources()))
         {
             pack.listResources(PackType.SERVER_DATA, MOD_ID, COLONY_QUESTS_DIR, (questId, stream) ->
             {

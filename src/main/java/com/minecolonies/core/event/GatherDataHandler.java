@@ -6,84 +6,134 @@ import com.minecolonies.core.generation.ItemNbtCalculator;
 import com.minecolonies.core.generation.defaults.*;
 import com.minecolonies.core.generation.defaults.workers.*;
 import com.minecolonies.core.util.SchemFixerUtil;
+import net.minecraft.SharedConstants;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.Registry;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagLoader;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.WritableRegistry;
+import net.minecraft.core.component.DataComponentInitializers;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.DataGenerator;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.ValidationContext;
+import net.minecraft.world.level.storage.loot.ValidationContextSource;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 import java.util.List;
+import java.util.Optional;
+import java.util.stream.Stream;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 public class GatherDataHandler
 {
     /**
-     * This method is for adding datagenerators. this does not run during normal client operations, only during building.
+     * Client side data generators (assets). Runs with the "clientData" gradle task.
      *
-     * @param event event sent when you run the "runData" gradle task
+     * @param event event sent when you run the "clientData" gradle task
      */
-    public static void dataGeneratorSetup(final GatherDataEvent event)
+    public static void clientDataGeneratorSetup(final GatherDataEvent.Client event)
     {
-        final DataGenerator generator = event.getGenerator();
-        RegistrySetBuilder enchRegBuilder = new RegistrySetBuilder().add(Registries.ENCHANTMENT, DefaultEnchantmentProvider::bootstrap);
-        DatapackBuiltinEntriesProvider enchRegProvider = new DatapackBuiltinEntriesProvider(event.getGenerator().getPackOutput(), event.getLookupProvider(), enchRegBuilder, Set.of(Constants.MOD_ID, "minecraft"));
-        generator.addProvider(true, enchRegProvider);
-        final CompletableFuture<HolderLookup.Provider> provider = enchRegProvider.getRegistryProvider().thenApply(p -> new DatagenLootTableManager(p, event.getExistingFileHelper()));
+        event.createProvider(DefaultSoundProvider::new);
+        event.createProvider(DefaultItemModelProvider::new);
+        event.addProvider(new DefaultEntityIconProvider(event.getGenerator()));
+        event.createProvider(DefaultStoriesProvider::new);
+        event.createProvider(QuestTranslationProvider::new);
+    }
 
-        final BlockTagsProvider blockTagsProvider = new DefaultBlockTagsProvider(generator.getPackOutput(), provider, event.getExistingFileHelper());
+    /**
+     * Server side data generators (data). This does not run during normal operations, only during building.
+     *
+     * @param event event sent when you run the "serverData" gradle task
+     */
+    public static void serverDataGeneratorSetup(final GatherDataEvent.Server event)
+    {
+        event.createDatapackRegistryObjects(new RegistrySetBuilder()
+            .add(Registries.ENCHANTMENT, DefaultEnchantmentProvider::bootstrap)
+            .add(Registries.DAMAGE_TYPE, DefaultDamageTypeProvider::bootstrap), Set.of(Constants.MOD_ID, "minecraft"));
+        final ResourceManager serverResources = event.getResourceManager(PackType.SERVER_DATA);
+        final CompletableFuture<HolderLookup.Provider> provider = event.getLookupProvider().thenApply(p -> {
+            // Meadowmark 26.1: default item components are bound only when a server loads its registries; datagen
+            // never does that, and the providers build ItemStacks, so bind them here once the registries are known
+            // (the datagen lookup answers every tag with an empty placeholder, which item components may not hold, so the
+            // built-in registries get their real tags from the server resources first)
+            TagLoader.loadTagsForExistingRegistries(serverResources, RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY))
+                .forEach(Registry.PendingTags::apply);
+            final HolderLookup.Provider withTags = new HolderLookup.Provider()
+            {
+                @Override
+                public Stream<ResourceKey<? extends Registry<?>>> listRegistryKeys()
+                {
+                    return p.listRegistryKeys();
+                }
 
-        generator.addProvider(event.includeClient(), new DefaultSoundProvider(generator.getPackOutput()));
-        generator.addProvider(event.includeClient(), new DefaultItemModelProvider(generator.getPackOutput(), event.getExistingFileHelper()));
-        generator.addProvider(event.includeClient(), new DefaultEntityIconProvider(generator));
-        generator.addProvider(event.includeClient(), new DefaultStoriesProvider(generator.getPackOutput()));
-        generator.addProvider(event.includeClient() && event.includeServer(), new QuestTranslationProvider(generator.getPackOutput()));
+                @Override
+                @SuppressWarnings("unchecked")
+                public <T> Optional<? extends HolderLookup.RegistryLookup<T>> lookup(final ResourceKey<? extends Registry<? extends T>> key)
+                {
+                    final Optional<? extends HolderLookup.RegistryLookup<T>> builtIn = BuiltInRegistries.REGISTRY.getOptional((ResourceKey) key)
+                        .map(r -> (HolderLookup.RegistryLookup<T>) r);
+                    return builtIn.isPresent() ? builtIn : p.lookup(key);
+                }
+            };
+            // datapack registry tags (banner patterns) stay empty placeholders, which the dev-only component check rejects
+            final boolean inIde = SharedConstants.IS_RUNNING_IN_IDE;
+            SharedConstants.IS_RUNNING_IN_IDE = false;
+            try
+            {
+                BuiltInRegistries.DATA_COMPONENT_INITIALIZERS.build(withTags).forEach(DataComponentInitializers.PendingComponents::apply);
+            }
+            finally
+            {
+                SharedConstants.IS_RUNNING_IN_IDE = inIde;
+            }
+            return new DatagenLootTableManager(p, serverResources);
+        });
+        final PackOutput output = event.getGenerator().getPackOutput();
 
-        generator.addProvider(event.includeServer(), new DefaultDamageTypeProvider(generator.getPackOutput(), event.getExistingFileHelper(), provider));
-        generator.addProvider(event.includeServer(), new DefaultAdvancementsProvider(generator.getPackOutput(), provider, event.getExistingFileHelper()));
-        generator.addProvider(event.includeServer(), blockTagsProvider);
-        generator.addProvider(event.includeServer(), new DefaultItemTagsProvider(generator.getPackOutput(), provider, blockTagsProvider, event.getExistingFileHelper()));
-        generator.addProvider(event.includeServer(), new DefaultEntityTypeTagsProvider(generator.getPackOutput(), provider, event.getExistingFileHelper()));
-        generator.addProvider(event.includeServer(), new DefaultDamageTagsProvider(generator.getPackOutput(), provider, event.getExistingFileHelper()));
-        generator.addProvider(event.includeServer(), new DefaultResearchProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultRecipeProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultBiomeTagsProvider(generator.getPackOutput(), provider, event.getExistingFileHelper()));
-        generator.addProvider(event.includeServer(), new DefaultLootModifiersProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultDataMapsProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultRecruitmentItemsProvider(generator.getPackOutput()));
+        event.addProvider(new DefaultAdvancementsProvider(output, provider));
+        final DefaultBlockTagsProvider blockTagsProvider = event.addProvider(new DefaultBlockTagsProvider(output, provider));
+        event.addProvider(new DefaultItemTagsProvider(output, provider, blockTagsProvider.contentsGetter()));
+        event.addProvider(new DefaultEntityTypeTagsProvider(output, provider));
+        event.addProvider(new DefaultDamageTagsProvider(output, provider));
+        event.addProvider(new DefaultResearchProvider(output, provider));
+        event.addProvider(new DefaultRecipeProvider.Runner(output, provider));
+        event.addProvider(new DefaultBiomeTagsProvider(output, provider));
+        event.addProvider(new DefaultLootModifiersProvider(output, provider));
+        event.addProvider(new DefaultDataMapsProvider(output, provider));
+        event.addProvider(new DefaultRecruitmentItemsProvider(output));
 
         // workers
-        generator.addProvider(event.includeServer(), new DefaultAlchemistCraftingProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultBakerCraftingProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultBlacksmithCraftingProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultConcreteMixerCraftingProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultChefCraftingProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultCrusherCraftingProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultDyerCraftingProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultEnchanterCraftingProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultFarmerCraftingProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new LootTableProviders(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultFletcherCraftingProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultGlassblowerCraftingProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultLumberjackCraftingProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultMechanicCraftingProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultNetherWorkerLootProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultPlanterCraftingProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultSawmillCraftingProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultSifterCraftingProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultStonemasonCraftingProvider(generator.getPackOutput(), provider));
-        generator.addProvider(event.includeServer(), new DefaultStoneSmelteryCraftingProvider(generator.getPackOutput(), provider));
+        event.addProvider(new DefaultAlchemistCraftingProvider(output, provider));
+        event.addProvider(new DefaultBakerCraftingProvider(output, provider));
+        event.addProvider(new DefaultBlacksmithCraftingProvider(output, provider));
+        event.addProvider(new DefaultConcreteMixerCraftingProvider(output, provider));
+        event.addProvider(new DefaultChefCraftingProvider(output, provider));
+        event.addProvider(new DefaultCrusherCraftingProvider(output, provider));
+        event.addProvider(new DefaultDyerCraftingProvider(output, provider));
+        event.addProvider(new DefaultEnchanterCraftingProvider(output, provider));
+        event.addProvider(new DefaultFarmerCraftingProvider(output, provider));
+        event.addProvider(new LootTableProviders(output, provider));
+        event.addProvider(new DefaultFletcherCraftingProvider(output, provider));
+        event.addProvider(new DefaultGlassblowerCraftingProvider(output, provider));
+        event.addProvider(new DefaultLumberjackCraftingProvider(output, provider));
+        event.addProvider(new DefaultMechanicCraftingProvider(output, provider));
+        event.addProvider(new DefaultNetherWorkerLootProvider(output, provider));
+        event.addProvider(new DefaultPlanterCraftingProvider(output, provider));
+        event.addProvider(new DefaultSawmillCraftingProvider(output, provider));
+        event.addProvider(new DefaultSifterCraftingProvider(output, provider));
+        event.addProvider(new DefaultStonemasonCraftingProvider(output, provider));
+        event.addProvider(new DefaultStoneSmelteryCraftingProvider(output, provider));
 
-        generator.addProvider(event.includeServer(), new ItemNbtCalculator(generator.getPackOutput(), provider));
+        event.addProvider(new ItemNbtCalculator(output, provider));
 
         SchemFixerUtil.fixSchematics(provider);
     }
@@ -107,7 +157,7 @@ public class GatherDataHandler
         @Override
         protected void validate(
           final WritableRegistry<LootTable> writableregistry,
-          final ValidationContext validationcontext,
+          final ValidationContextSource validationcontext,
           final ProblemReporter.Collector problemreporter$collector)
         {
             // todo this might be a bit aggressive, someone should adjust this.

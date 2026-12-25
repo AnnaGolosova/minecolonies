@@ -33,13 +33,18 @@ import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 import static com.minecolonies.api.util.constant.Constants.MOD_ID;
-import static net.minecraft.client.gui.components.PlayerFaceRenderer.*;
 
 /**
  * Datagen for entity_icon
  */
 public class DefaultEntityIconProvider implements DataProvider
 {
+    // Meadowmark 26.1: these constants were dropped from PlayerFaceRenderer; the head sits at 8,8 (8x8) in a skin.
+    private static final int SKIN_HEAD_U      = 8;
+    private static final int SKIN_HEAD_V      = 8;
+    private static final int SKIN_HEAD_WIDTH  = 8;
+    private static final int SKIN_HEAD_HEIGHT = 8;
+
     private final DataGenerator generator;
 
     public DefaultEntityIconProvider(@NotNull final DataGenerator generator)
@@ -118,17 +123,39 @@ public class DefaultEntityIconProvider implements DataProvider
 
         for (int i = 0; i < 16; ++i)
         {
-            icon.blendPixel(0, i, 0x80000000);
-            icon.blendPixel(15, i, 0x80000000);
+            blendPixel(icon, 0, i, 0x80000000);
+            blendPixel(icon, 15, i, 0x80000000);
 
             if (i > 0 && i < 15)
             {
-                icon.blendPixel(i, 0, 0x80000000);
-                icon.blendPixel(i, 15, 0x80000000);
+                blendPixel(icon, i, 0, 0x80000000);
+                blendPixel(icon, i, 15, 0x80000000);
             }
         }
 
         return icon;
+    }
+
+    /**
+     * The 1.21.1 NativeImage.blendPixel (removed in 26.1), on ARGB colours.
+     */
+    private static void blendPixel(@NotNull final NativeImage image, final int x, final int y, final int argb)
+    {
+        final int dst = image.getPixel(x, y);
+        final float srcA = (argb >>> 24 & 0xFF) / 255.0F;
+        final float srcR = (argb >> 16 & 0xFF) / 255.0F;
+        final float srcG = (argb >> 8 & 0xFF) / 255.0F;
+        final float srcB = (argb & 0xFF) / 255.0F;
+        final float dstA = (dst >>> 24 & 0xFF) / 255.0F;
+        final float dstR = (dst >> 16 & 0xFF) / 255.0F;
+        final float dstG = (dst >> 8 & 0xFF) / 255.0F;
+        final float dstB = (dst & 0xFF) / 255.0F;
+        final float inv = 1.0F - srcA;
+        final int a = (int) (Math.min(1.0F, srcA * srcA + dstA * inv) * 255.0F);
+        final int r = (int) (Math.min(1.0F, srcR * srcA + dstR * inv) * 255.0F);
+        final int g = (int) (Math.min(1.0F, srcG * srcA + dstG * inv) * 255.0F);
+        final int b = (int) (Math.min(1.0F, srcB * srcA + dstB * inv) * 255.0F);
+        image.setPixel(x, y, a << 24 | r << 16 | g << 8 | b);
     }
 
     private static void saveIcon(@NotNull final PackOutput.PathProvider outputProvider,
@@ -136,10 +163,14 @@ public class DefaultEntityIconProvider implements DataProvider
                                  @NotNull final NativeImage icon,
                                  @NotNull final CachedOutput cache) throws IOException
     {
-        final BufferedImage image;
-        try (final ByteArrayInputStream stream = new ByteArrayInputStream(icon.asByteArray()))
+        // Meadowmark 26.1: NativeImage.asByteArray is gone; copy the pixels (ARGB) into an image directly
+        final BufferedImage image = new BufferedImage(icon.getWidth(), icon.getHeight(), BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < icon.getHeight(); ++y)
         {
-            image = ImageIO.read(stream);
+            for (int x = 0; x < icon.getWidth(); ++x)
+            {
+                image.setRGB(x, y, icon.getPixel(x, y));
+            }
         }
 
         // convert to 24-bit, to reduce file size a bit

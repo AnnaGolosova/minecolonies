@@ -11,7 +11,10 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.common.data.ItemTagsProvider;
+import net.neoforged.neoforge.common.data.BlockTagCopyingItemTagProvider;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.tags.TagAppender;
+import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -19,8 +22,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -32,7 +33,7 @@ import java.util.concurrent.CompletableFuture;
 import static com.minecolonies.api.util.constant.Constants.MOD_ID;
 
 @SuppressWarnings("unchecked")
-public class DefaultItemTagsProvider extends ItemTagsProvider
+public class DefaultItemTagsProvider extends BlockTagCopyingItemTagProvider
 {
     private final PackOutput.PathProvider langPath;
     private JsonObject langJson;
@@ -40,10 +41,9 @@ public class DefaultItemTagsProvider extends ItemTagsProvider
     public DefaultItemTagsProvider(
       @NotNull final PackOutput output,
       final CompletableFuture<HolderLookup.Provider> lookupProvider,
-      @NotNull final BlockTagsProvider blockTagsProvider,
-      @Nullable final ExistingFileHelper existingFileHelper)
+      @NotNull final CompletableFuture<TagsProvider.TagLookup<Block>> blockTags)
     {
-        super(output, lookupProvider, blockTagsProvider.contentsGetter(), MOD_ID, existingFileHelper);
+        super(output, lookupProvider, blockTags, MOD_ID);
         langPath = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "lang");
     }
 
@@ -53,7 +53,7 @@ public class DefaultItemTagsProvider extends ItemTagsProvider
     {
         langJson = new JsonObject();
         return super.run(output).thenCompose(r ->
-                DataProvider.saveStable(output, langJson, langPath.json(new Identifier(Constants.MOD_ID, "tag.item"))));
+                DataProvider.saveStable(output, langJson, langPath.json(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "tag.item"))));
     }
 
     /**
@@ -62,13 +62,13 @@ public class DefaultItemTagsProvider extends ItemTagsProvider
     @Deprecated
     @NotNull
     @Override
-    protected IntrinsicTagAppender<Item> tag(@NotNull final TagKey<Item> tagKey)
+    protected TagAppender<Item, Item> tag(@NotNull final TagKey<Item> tagKey)
     {
         return super.tag(tagKey);
     }
 
     @NotNull
-    protected IntrinsicTagAppender<Item> tag(@NotNull final TagKey<Item> tagKey, @NotNull final String description)
+    protected TagAppender<Item, Item> tag(@NotNull final TagKey<Item> tagKey, @NotNull final String description)
     {
         translate(tagKey, description);
         return super.tag(tagKey);
@@ -535,7 +535,7 @@ public class DefaultItemTagsProvider extends ItemTagsProvider
           .addTag(ModTags.crafterProduct.get(TagConstants.CRAFTING_MECHANIC))
           .addTag(ModTags.crafterProduct.get(TagConstants.CRAFTING_DYER))
           .addTag(ModTags.crafterProduct.get(TagConstants.CRAFTING_SAWMILL))
-          .addTag(ItemTags.TRIM_TEMPLATES)
+          .addOptionalTag(TagKey.create(Registries.ITEM, Identifier.withDefaultNamespace("trim_templates")))
           .add(Items.LECTERN, Items.PISTON, Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE)
           .add(Items.PRISMARINE, Items.PRISMARINE_BRICKS)
           .add(paperExtras);
