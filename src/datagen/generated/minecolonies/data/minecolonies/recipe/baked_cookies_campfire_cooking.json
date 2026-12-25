@@ -5,7 +5,6 @@
   "experience": 0.0475,
   "ingredient": "minecolonies:cookie_dough",
   "result": {
-    "count": 1,
     "id": "minecraft:cookie"
   }
 }

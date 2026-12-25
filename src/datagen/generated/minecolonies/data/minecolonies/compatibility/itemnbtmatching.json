@@ -414,17 +414,35 @@
     "item": "domum_ornamentum:yellow_floating_carpet"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecolonies:amazonchiefegg"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecolonies:amazonegg"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecolonies:amazonspearmanegg"
+  },
+  {
     "item": "minecolonies:ancienttome"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:apple_pie"
   },
   {
     "checkednbtkeys": [
-      "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost"
     ],
@@ -432,7 +450,6 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost"
     ],
@@ -440,7 +457,6 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost"
     ],
@@ -448,23 +464,42 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:baked_salmon"
   },
   {
     "checkednbtkeys": [
-      "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost"
     ],
     "item": "minecolonies:banner_rally_guards"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecolonies:barbarcheregg"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecolonies:barbarianegg"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecolonies:barbchiefegg"
+  },
+  {
     "item": "minecolonies:barrel_block"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:bell_pepper"
@@ -651,6 +686,7 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:borscht"
@@ -660,8 +696,7 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:attribute_modifiers",
-      "minecraft:dyed_color"
+      "minecraft:equippable"
     ],
     "item": "minecolonies:build_goggles"
   },
@@ -670,19 +705,23 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:butternut_squash"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:cabbage"
   },
   {
     "checkednbtkeys": [
-      "minecraft:food"
+      "minecraft:consumable",
+      "minecraft:food",
+      "minecraft:use_remainder"
     ],
     "item": "minecolonies:cabochis"
   },
@@ -691,30 +730,35 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:cheddar_cheese"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:cheese_pizza"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:cheese_ravioli"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:chicken_broth"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:chickpea"
@@ -722,15 +766,19 @@
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecolonies:chiefsword"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:chorus_bread"
@@ -755,13 +803,17 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:food"
+      "minecraft:consumable",
+      "minecraft:food",
+      "minecraft:use_remainder"
     ],
     "item": "minecolonies:congee"
   },
   {
     "checkednbtkeys": [
-      "minecraft:food"
+      "minecraft:consumable",
+      "minecraft:food",
+      "minecraft:use_remainder"
     ],
     "item": "minecolonies:cooked_rice"
   },
@@ -770,12 +822,14 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:corn"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:corn_chowder"
@@ -791,24 +845,46 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecolonies:drownedpiratearcheregg"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecolonies:drownedpiratecaptainegg"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecolonies:drownedpirateegg"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:durum"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:eggdrop_soup"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:eggplant"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:eggplant_dolma"
@@ -818,6 +894,7 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:feta_cheese"
@@ -827,18 +904,21 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:fish_dinner"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:fish_n_chips"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:flatbread"
@@ -848,12 +928,14 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:fried_rice"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:garlic"
@@ -866,12 +948,14 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:golden_bread"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:hand_pie"
@@ -879,28 +963,35 @@
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecolonies:iron_scimitar"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:kebab"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:kimchi"
   },
   {
     "checkednbtkeys": [
-      "minecraft:food"
+      "minecraft:consumable",
+      "minecraft:food",
+      "minecraft:use_remainder"
     ],
     "item": "minecolonies:lamb_stew"
   },
@@ -918,6 +1009,7 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:lembas_scone"
@@ -927,6 +1019,7 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:manchet_bread"
@@ -936,6 +1029,7 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:meat_ravioli"
@@ -945,30 +1039,35 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:milky_bread"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:mint"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:mint_jelly"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:mint_tea"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:mintchoco_cheesecake"
@@ -978,6 +1077,7 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:muffin"
@@ -987,61 +1087,101 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecolonies:mummyarcheregg"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecolonies:mummyegg"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:mushroom_pizza"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:mutton_dinner"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:nether_pepper"
   },
   {
     "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecolonies:norsemenarcheregg"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecolonies:norsemenchiefegg"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:onion"
   },
   {
     "checkednbtkeys": [
-      "minecraft:food"
+      "minecraft:consumable",
+      "minecraft:food",
+      "minecraft:use_remainder"
     ],
     "item": "minecolonies:pasta_plain"
   },
   {
     "checkednbtkeys": [
-      "minecraft:food"
+      "minecraft:consumable",
+      "minecraft:food",
+      "minecraft:use_remainder"
     ],
     "item": "minecolonies:pasta_tomato"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:pea_soup"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:peas"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:pepper_hummus"
   },
   {
     "checkednbtkeys": [
-      "minecraft:enchantments",
+      "minecraft:entity_data"
+    ],
+    "item": "minecolonies:pharaoegg"
+  },
+  {
+    "checkednbtkeys": [
       "minecraft:max_damage",
       "minecraft:repair_cost"
     ],
@@ -1049,6 +1189,7 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:pierogi"
@@ -1057,9 +1198,12 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecolonies:pirate_boots"
   },
@@ -1067,9 +1211,12 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecolonies:pirate_cap"
   },
@@ -1077,9 +1224,12 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecolonies:pirate_chest"
   },
@@ -1087,9 +1237,12 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecolonies:pirate_hat"
   },
@@ -1097,9 +1250,12 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecolonies:pirate_leggins"
   },
@@ -1107,9 +1263,12 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecolonies:pirate_legs"
   },
@@ -1117,9 +1276,12 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecolonies:pirate_shoes"
   },
@@ -1127,20 +1289,43 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecolonies:pirate_top"
   },
   {
     "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecolonies:piratearcheregg"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecolonies:piratecaptainegg"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecolonies:pirateegg"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:pita_hummus"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:plain_cheesecake"
@@ -1149,9 +1334,12 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecolonies:plate_armor_boots"
   },
@@ -1159,9 +1347,12 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecolonies:plate_armor_chest"
   },
@@ -1169,9 +1360,12 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecolonies:plate_armor_helmet"
   },
@@ -1179,27 +1373,34 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecolonies:plate_armor_legs"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:polenta"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:potato_soup"
   },
   {
     "checkednbtkeys": [
-      "minecraft:food"
+      "minecraft:consumable",
+      "minecraft:food",
+      "minecraft:use_remainder"
     ],
     "item": "minecolonies:pottage"
   },
@@ -1208,6 +1409,7 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:ramen"
@@ -1223,27 +1425,28 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:rice"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:rice_ball"
   },
   {
     "checkednbtkeys": [
-      "minecraft:attribute_modifiers",
-      "minecraft:dyed_color"
+      "minecraft:equippable"
     ],
     "item": "minecolonies:santa_hat"
   },
   {
     "checkednbtkeys": [
-      "minecraft:enchantments",
-      "minecraft:max_damage"
+      "minecraft:max_damage",
+      "minecraft:repair_cost"
     ],
     "item": "minecolonies:scan_analyzer"
   },
@@ -1252,7 +1455,6 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost"
     ],
@@ -1263,7 +1465,6 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost"
     ],
@@ -1271,6 +1472,7 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:schnitzel"
@@ -1292,29 +1494,35 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:enchantments",
-      "minecraft:max_damage"
+      "minecraft:entity_data"
+    ],
+    "item": "minecolonies:shieldmaidenegg"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:max_damage",
+      "minecraft:repair_cost"
     ],
     "item": "minecolonies:sifter_mesh_diamond"
   },
   {
     "checkednbtkeys": [
-      "minecraft:enchantments",
-      "minecraft:max_damage"
+      "minecraft:max_damage",
+      "minecraft:repair_cost"
     ],
     "item": "minecolonies:sifter_mesh_flint"
   },
   {
     "checkednbtkeys": [
-      "minecraft:enchantments",
-      "minecraft:max_damage"
+      "minecraft:max_damage",
+      "minecraft:repair_cost"
     ],
     "item": "minecolonies:sifter_mesh_iron"
   },
   {
     "checkednbtkeys": [
-      "minecraft:enchantments",
-      "minecraft:max_damage"
+      "minecraft:max_damage",
+      "minecraft:repair_cost"
     ],
     "item": "minecolonies:sifter_mesh_string"
   },
@@ -1323,6 +1531,7 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:soybean"
@@ -1332,7 +1541,6 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost"
     ],
@@ -1340,48 +1548,56 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:spicy_eggplant"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:spicy_grilled_chicken"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:squash_soup"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:steak_dinner"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:stew_trencher"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:stuffed_pepper"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:stuffed_pita"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:sugary_bread"
@@ -1394,61 +1610,72 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:sushi_roll"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:tacos"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:tofu"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:tomato"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:tortillas"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:veggie_quiche"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:veggie_ravioli"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:veggie_soup"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecolonies:yogurt"
   },
   {
     "checkednbtkeys": [
-      "minecraft:food"
+      "minecraft:consumable",
+      "minecraft:food",
+      "minecraft:use_remainder"
     ],
     "item": "minecolonies:yogurt_with_berries"
   },
@@ -1489,6 +1716,12 @@
     "item": "minecraft:acacia_sapling"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:container"
+    ],
+    "item": "minecraft:acacia_shelf"
+  },
+  {
     "item": "minecraft:acacia_sign"
   },
   {
@@ -1507,6 +1740,9 @@
     "item": "minecraft:activator_rail"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:allay_spawn_egg"
   },
   {
@@ -1519,6 +1755,9 @@
     "item": "minecraft:amethyst_cluster"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:provides_trim_material"
+    ],
     "item": "minecraft:amethyst_shard"
   },
   {
@@ -1547,6 +1786,7 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:apple"
@@ -1558,6 +1798,9 @@
     "item": "minecraft:armadillo_scute"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:armadillo_spawn_egg"
   },
   {
@@ -1576,6 +1819,9 @@
     "item": "minecraft:axolotl_bucket"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:axolotl_spawn_egg"
   },
   {
@@ -1589,6 +1835,7 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:baked_potato"
@@ -1636,6 +1883,12 @@
     "item": "minecraft:bamboo_raft"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:container"
+    ],
+    "item": "minecraft:bamboo_shelf"
+  },
+  {
     "item": "minecraft:bamboo_sign"
   },
   {
@@ -1657,6 +1910,9 @@
     "item": "minecraft:basalt"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:bat_spawn_egg"
   },
   {
@@ -1667,27 +1923,34 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:bees"
+      "minecraft:bees",
+      "minecraft:block_state"
     ],
     "item": "minecraft:bee_nest"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:bee_spawn_egg"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:beef"
   },
   {
     "checkednbtkeys": [
-      "minecraft:bees"
+      "minecraft:bees",
+      "minecraft:block_state"
     ],
     "item": "minecraft:beehive"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:beetroot"
@@ -1697,7 +1960,9 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:food"
+      "minecraft:consumable",
+      "minecraft:food",
+      "minecraft:use_remainder"
     ],
     "item": "minecraft:beetroot_soup"
   },
@@ -1744,6 +2009,12 @@
     "item": "minecraft:birch_sapling"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:container"
+    ],
+    "item": "minecraft:birch_shelf"
+  },
+  {
     "item": "minecraft:birch_sign"
   },
   {
@@ -1768,9 +2039,18 @@
     "item": "minecraft:black_bed"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:bundle_contents"
+    ],
+    "item": "minecraft:black_bundle"
+  },
+  {
     "item": "minecraft:black_candle"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
     "item": "minecraft:black_carpet"
   },
   {
@@ -1780,10 +2060,19 @@
     "item": "minecraft:black_concrete_powder"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:dye"
+    ],
     "item": "minecraft:black_dye"
   },
   {
     "item": "minecraft:black_glazed_terracotta"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:black_harness"
   },
   {
     "checkednbtkeys": [
@@ -1831,6 +2120,9 @@
     "item": "minecraft:blaze_rod"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:blaze_spawn_egg"
   },
   {
@@ -1843,9 +2135,18 @@
     "item": "minecraft:blue_bed"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:bundle_contents"
+    ],
+    "item": "minecraft:blue_bundle"
+  },
+  {
     "item": "minecraft:blue_candle"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
     "item": "minecraft:blue_carpet"
   },
   {
@@ -1855,10 +2156,25 @@
     "item": "minecraft:blue_concrete_powder"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:dye"
+    ],
     "item": "minecraft:blue_dye"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:chicken/variant"
+    ],
+    "item": "minecraft:blue_egg"
+  },
+  {
     "item": "minecraft:blue_glazed_terracotta"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:blue_harness"
   },
   {
     "item": "minecraft:blue_ice"
@@ -1885,6 +2201,9 @@
     "item": "minecraft:blue_wool"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:bogged_spawn_egg"
   },
   {
@@ -1901,6 +2220,7 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:enchantable",
       "minecraft:enchantments"
     ],
     "item": "minecraft:book"
@@ -1910,6 +2230,13 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:provides_banner_patterns"
+    ],
+    "item": "minecraft:bordure_indented_banner_pattern"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost"
@@ -1930,6 +2257,7 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:bread"
@@ -1938,6 +2266,9 @@
     "item": "minecraft:breeze_rod"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:breeze_spawn_egg"
   },
   {
@@ -1974,9 +2305,18 @@
     "item": "minecraft:brown_bed"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:bundle_contents"
+    ],
+    "item": "minecraft:brown_bundle"
+  },
+  {
     "item": "minecraft:brown_candle"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
     "item": "minecraft:brown_carpet"
   },
   {
@@ -1986,10 +2326,25 @@
     "item": "minecraft:brown_concrete_powder"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:dye"
+    ],
     "item": "minecraft:brown_dye"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:chicken/variant"
+    ],
+    "item": "minecraft:brown_egg"
+  },
+  {
     "item": "minecraft:brown_glazed_terracotta"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:brown_harness"
   },
   {
     "item": "minecraft:brown_mushroom"
@@ -2017,7 +2372,6 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost"
     ],
@@ -2048,7 +2402,13 @@
     "item": "minecraft:burn_pottery_sherd"
   },
   {
+    "item": "minecraft:bush"
+  },
+  {
     "item": "minecraft:cactus"
+  },
+  {
+    "item": "minecraft:cactus_flower"
   },
   {
     "item": "minecraft:cake"
@@ -2060,6 +2420,15 @@
     "item": "minecraft:calibrated_sculk_sensor"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecraft:camel_husk_spawn_egg"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:camel_spawn_egg"
   },
   {
@@ -2073,13 +2442,13 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:carrot"
   },
   {
     "checkednbtkeys": [
-      "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost"
     ],
@@ -2089,27 +2458,37 @@
     "item": "minecraft:cartography_table"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:equippable"
+    ],
     "item": "minecraft:carved_pumpkin"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:cat_spawn_egg"
   },
   {
     "item": "minecraft:cauldron"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:cave_spider_spawn_egg"
-  },
-  {
-    "item": "minecraft:iron_chain"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:chainmail_boots"
   },
@@ -2117,9 +2496,12 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:chainmail_chestplate"
   },
@@ -2127,9 +2509,12 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:chainmail_helmet"
   },
@@ -2137,9 +2522,12 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:chainmail_leggings"
   },
@@ -2183,6 +2571,12 @@
     "item": "minecraft:cherry_sapling"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:container"
+    ],
+    "item": "minecraft:cherry_shelf"
+  },
+  {
     "item": "minecraft:cherry_sign"
   },
   {
@@ -2208,11 +2602,15 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:chicken"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:chicken_spawn_egg"
   },
   {
@@ -2243,6 +2641,9 @@
     "item": "minecraft:chiseled_red_sandstone"
   },
   {
+    "item": "minecraft:chiseled_resin_bricks"
+  },
+  {
     "item": "minecraft:chiseled_sandstone"
   },
   {
@@ -2259,7 +2660,9 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:food"
+      "minecraft:consumable",
+      "minecraft:food",
+      "minecraft:use_cooldown"
     ],
     "item": "minecraft:chorus_fruit"
   },
@@ -2274,6 +2677,9 @@
   },
   {
     "item": "minecraft:clock"
+  },
+  {
+    "item": "minecraft:closed_eyeblossom"
   },
   {
     "item": "minecraft:coal"
@@ -2322,17 +2728,22 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:cod"
   },
   {
     "checkednbtkeys": [
-      "minecraft:bucket_entity_data"
+      "minecraft:bucket_entity_data",
+      "minecraft:food"
     ],
     "item": "minecraft:cod_bucket"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:cod_spawn_egg"
   },
   {
@@ -2349,69 +2760,258 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:cooked_beef"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:cooked_chicken"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:cooked_cod"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:cooked_mutton"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:cooked_porkchop"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:cooked_rabbit"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:cooked_salmon"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:cookie"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:max_damage",
+      "minecraft:repair_cost",
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
+    ],
+    "item": "minecraft:copper_axe"
+  },
+  {
+    "item": "minecraft:copper_bars"
+  },
+  {
     "item": "minecraft:copper_block"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:dyed_color",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:equippable",
+      "minecraft:max_damage",
+      "minecraft:repair_cost",
+      "minecraft:repairable"
+    ],
+    "item": "minecraft:copper_boots"
   },
   {
     "item": "minecraft:copper_bulb"
   },
   {
+    "item": "minecraft:copper_chain"
+  },
+  {
+    "item": "minecraft:copper_chest"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:dyed_color",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:equippable",
+      "minecraft:max_damage",
+      "minecraft:repair_cost",
+      "minecraft:repairable"
+    ],
+    "item": "minecraft:copper_chestplate"
+  },
+  {
     "item": "minecraft:copper_door"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecraft:copper_golem_spawn_egg"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:block_state"
+    ],
+    "item": "minecraft:copper_golem_statue"
   },
   {
     "item": "minecraft:copper_grate"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:dyed_color",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:equippable",
+      "minecraft:max_damage",
+      "minecraft:repair_cost",
+      "minecraft:repairable"
+    ],
+    "item": "minecraft:copper_helmet"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:max_damage",
+      "minecraft:repair_cost",
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
+    ],
+    "item": "minecraft:copper_hoe"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:copper_horse_armor"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:provides_trim_material"
+    ],
     "item": "minecraft:copper_ingot"
   },
   {
+    "item": "minecraft:copper_lantern"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:dyed_color",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:equippable",
+      "minecraft:max_damage",
+      "minecraft:repair_cost",
+      "minecraft:repairable"
+    ],
+    "item": "minecraft:copper_leggings"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:copper_nautilus_armor"
+  },
+  {
+    "item": "minecraft:copper_nugget"
+  },
+  {
     "item": "minecraft:copper_ore"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:max_damage",
+      "minecraft:repair_cost",
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
+    ],
+    "item": "minecraft:copper_pickaxe"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:max_damage",
+      "minecraft:repair_cost",
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
+    ],
+    "item": "minecraft:copper_shovel"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:attack_range",
+      "minecraft:attribute_modifiers",
+      "minecraft:damage_type",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:kinetic_weapon",
+      "minecraft:max_damage",
+      "minecraft:minimum_attack_charge",
+      "minecraft:piercing_weapon",
+      "minecraft:repair_cost",
+      "minecraft:repairable",
+      "minecraft:weapon"
+    ],
+    "item": "minecraft:copper_spear"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:max_damage",
+      "minecraft:repair_cost",
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
+    ],
+    "item": "minecraft:copper_sword"
+  },
+  {
+    "item": "minecraft:copper_torch"
   },
   {
     "item": "minecraft:copper_trapdoor"
@@ -2420,6 +3020,9 @@
     "item": "minecraft:cornflower"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:cow_spawn_egg"
   },
   {
@@ -2447,12 +3050,31 @@
     "item": "minecraft:crafting_table"
   },
   {
+    "item": "minecraft:creaking_heart"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecraft:creaking_spawn_egg"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:provides_banner_patterns"
+    ],
     "item": "minecraft:creeper_banner_pattern"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:equippable"
+    ],
     "item": "minecraft:creeper_head"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:creeper_spawn_egg"
   },
   {
@@ -2489,6 +3111,12 @@
     "item": "minecraft:crimson_roots"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:container"
+    ],
+    "item": "minecraft:crimson_shelf"
+  },
+  {
     "item": "minecraft:crimson_sign"
   },
   {
@@ -2506,6 +3134,7 @@
   {
     "checkednbtkeys": [
       "minecraft:charged_projectiles",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost"
@@ -2546,9 +3175,18 @@
     "item": "minecraft:cyan_bed"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:bundle_contents"
+    ],
+    "item": "minecraft:cyan_bundle"
+  },
+  {
     "item": "minecraft:cyan_candle"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
     "item": "minecraft:cyan_carpet"
   },
   {
@@ -2558,10 +3196,19 @@
     "item": "minecraft:cyan_concrete_powder"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:dye"
+    ],
     "item": "minecraft:cyan_dye"
   },
   {
     "item": "minecraft:cyan_glazed_terracotta"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:cyan_harness"
   },
   {
     "checkednbtkeys": [
@@ -2625,6 +3272,12 @@
   },
   {
     "item": "minecraft:dark_oak_sapling"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:container"
+    ],
+    "item": "minecraft:dark_oak_shelf"
   },
   {
     "item": "minecraft:dark_oak_sign"
@@ -2703,6 +3356,7 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:container",
       "minecraft:pot_decorations"
     ],
     "item": "minecraft:decorated_pot"
@@ -2762,15 +3416,21 @@
     "item": "minecraft:detector_rail"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:provides_trim_material"
+    ],
     "item": "minecraft:diamond"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:diamond_axe"
   },
@@ -2781,9 +3441,12 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:diamond_boots"
   },
@@ -2791,9 +3454,12 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:diamond_chestplate"
   },
@@ -2801,26 +3467,32 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:diamond_helmet"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:diamond_hoe"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
-      "minecraft:dyed_color"
+      "minecraft:equippable"
     ],
     "item": "minecraft:diamond_horse_armor"
   },
@@ -2828,11 +3500,21 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:diamond_leggings"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:diamond_nautilus_armor"
   },
   {
     "item": "minecraft:diamond_ore"
@@ -2840,30 +3522,56 @@
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:diamond_pickaxe"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:diamond_shovel"
   },
   {
     "checkednbtkeys": [
+      "minecraft:attack_range",
       "minecraft:attribute_modifiers",
+      "minecraft:damage_type",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:kinetic_weapon",
+      "minecraft:max_damage",
+      "minecraft:minimum_attack_charge",
+      "minecraft:piercing_weapon",
+      "minecraft:repair_cost",
+      "minecraft:repairable",
+      "minecraft:weapon"
+    ],
+    "item": "minecraft:diamond_spear"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:diamond_sword"
   },
@@ -2895,9 +3603,15 @@
     "item": "minecraft:dispenser"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:dolphin_spawn_egg"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:donkey_spawn_egg"
   },
   {
@@ -2907,10 +3621,18 @@
     "item": "minecraft:dragon_egg"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:equippable"
+    ],
     "item": "minecraft:dragon_head"
   },
   {
+    "item": "minecraft:dried_ghast"
+  },
+  {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:dried_kelp"
@@ -2928,6 +3650,9 @@
     "item": "minecraft:dropper"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:drowned_spawn_egg"
   },
   {
@@ -2937,20 +3662,31 @@
     "item": "minecraft:echo_shard"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:chicken/variant"
+    ],
     "item": "minecraft:egg"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:elder_guardian_spawn_egg"
   },
   {
     "checkednbtkeys": [
-      "minecraft:enchantments",
+      "minecraft:equippable",
+      "minecraft:glider",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:elytra"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:provides_trim_material"
+    ],
     "item": "minecraft:emerald"
   },
   {
@@ -2967,6 +3703,7 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:enchanted_golden_apple"
@@ -2999,24 +3736,33 @@
     "item": "minecraft:end_stone_bricks"
   },
   {
-    "checkednbtkeys": [
-      "minecraft:container"
-    ],
     "item": "minecraft:ender_chest"
   },
   {
     "item": "minecraft:ender_eye"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:use_cooldown"
+    ],
     "item": "minecraft:ender_pearl"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:enderman_spawn_egg"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:endermite_spawn_egg"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:evoker_spawn_egg"
   },
   {
@@ -3032,13 +3778,31 @@
     "item": "minecraft:exposed_copper"
   },
   {
+    "item": "minecraft:exposed_copper_bars"
+  },
+  {
     "item": "minecraft:exposed_copper_bulb"
+  },
+  {
+    "item": "minecraft:exposed_copper_chain"
+  },
+  {
+    "item": "minecraft:exposed_copper_chest"
   },
   {
     "item": "minecraft:exposed_copper_door"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:block_state"
+    ],
+    "item": "minecraft:exposed_copper_golem_statue"
+  },
+  {
     "item": "minecraft:exposed_copper_grate"
+  },
+  {
+    "item": "minecraft:exposed_copper_lantern"
   },
   {
     "item": "minecraft:exposed_copper_trapdoor"
@@ -3051,6 +3815,9 @@
   },
   {
     "item": "minecraft:exposed_cut_copper_stairs"
+  },
+  {
+    "item": "minecraft:exposed_lightning_rod"
   },
   {
     "item": "minecraft:eye_armor_trim_smithing_template"
@@ -3066,6 +3833,12 @@
   },
   {
     "item": "minecraft:fern"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:provides_banner_patterns"
+    ],
+    "item": "minecraft:field_masoned_banner_pattern"
   },
   {
     "checkednbtkeys": [
@@ -3088,6 +3861,9 @@
     "item": "minecraft:fire_coral_fan"
   },
   {
+    "item": "minecraft:firefly_bush"
+  },
+  {
     "checkednbtkeys": [
       "minecraft:fireworks"
     ],
@@ -3098,6 +3874,7 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost"
@@ -3112,7 +3889,6 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost"
     ],
@@ -3122,12 +3898,18 @@
     "item": "minecraft:flow_armor_trim_smithing_template"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:provides_banner_patterns"
+    ],
     "item": "minecraft:flow_banner_pattern"
   },
   {
     "item": "minecraft:flow_pottery_sherd"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:provides_banner_patterns"
+    ],
     "item": "minecraft:flower_banner_pattern"
   },
   {
@@ -3140,12 +3922,18 @@
     "item": "minecraft:flowering_azalea_leaves"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:fox_spawn_egg"
   },
   {
     "item": "minecraft:friend_pottery_sherd"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:frog_spawn_egg"
   },
   {
@@ -3161,6 +3949,9 @@
     "item": "minecraft:furnace_minecart"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:ghast_spawn_egg"
   },
   {
@@ -3182,10 +3973,14 @@
     "item": "minecraft:glistering_melon_slice"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:provides_banner_patterns"
+    ],
     "item": "minecraft:globe_banner_pattern"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:glow_berries"
@@ -3200,6 +3995,9 @@
     "item": "minecraft:glow_lichen"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:glow_squid_spawn_egg"
   },
   {
@@ -3215,12 +4013,18 @@
     "item": "minecraft:goat_horn"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:goat_spawn_egg"
   },
   {
     "item": "minecraft:gold_block"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:provides_trim_material"
+    ],
     "item": "minecraft:gold_ingot"
   },
   {
@@ -3231,6 +4035,7 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:golden_apple"
@@ -3238,10 +4043,13 @@
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:golden_axe"
   },
@@ -3249,14 +4057,18 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:golden_boots"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:golden_carrot"
@@ -3265,36 +4077,48 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:golden_chestplate"
+  },
+  {
+    "item": "minecraft:golden_dandelion"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:golden_helmet"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:golden_hoe"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
-      "minecraft:dyed_color"
+      "minecraft:equippable"
     ],
     "item": "minecraft:golden_horse_armor"
   },
@@ -3302,39 +4126,75 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:golden_leggings"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:golden_nautilus_armor"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:golden_pickaxe"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:golden_shovel"
   },
   {
     "checkednbtkeys": [
+      "minecraft:attack_range",
       "minecraft:attribute_modifiers",
+      "minecraft:damage_type",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:kinetic_weapon",
+      "minecraft:max_damage",
+      "minecraft:minimum_attack_charge",
+      "minecraft:piercing_weapon",
+      "minecraft:repair_cost",
+      "minecraft:repairable",
+      "minecraft:weapon"
+    ],
+    "item": "minecraft:golden_spear"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:golden_sword"
   },
@@ -3366,9 +4226,18 @@
     "item": "minecraft:gray_bed"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:bundle_contents"
+    ],
+    "item": "minecraft:gray_bundle"
+  },
+  {
     "item": "minecraft:gray_candle"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
     "item": "minecraft:gray_carpet"
   },
   {
@@ -3378,10 +4247,19 @@
     "item": "minecraft:gray_concrete_powder"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:dye"
+    ],
     "item": "minecraft:gray_dye"
   },
   {
     "item": "minecraft:gray_glazed_terracotta"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:gray_harness"
   },
   {
     "checkednbtkeys": [
@@ -3411,9 +4289,18 @@
     "item": "minecraft:green_bed"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:bundle_contents"
+    ],
+    "item": "minecraft:green_bundle"
+  },
+  {
     "item": "minecraft:green_candle"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
     "item": "minecraft:green_carpet"
   },
   {
@@ -3423,10 +4310,19 @@
     "item": "minecraft:green_concrete_powder"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:dye"
+    ],
     "item": "minecraft:green_dye"
   },
   {
     "item": "minecraft:green_glazed_terracotta"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:green_harness"
   },
   {
     "checkednbtkeys": [
@@ -3450,12 +4346,18 @@
     "item": "minecraft:grindstone"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:guardian_spawn_egg"
   },
   {
     "item": "minecraft:gunpowder"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:provides_banner_patterns"
+    ],
     "item": "minecraft:guster_banner_pattern"
   },
   {
@@ -3463,6 +4365,12 @@
   },
   {
     "item": "minecraft:hanging_roots"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecraft:happy_ghast_spawn_egg"
   },
   {
     "item": "minecraft:hay_block"
@@ -3483,6 +4391,9 @@
     "item": "minecraft:heavy_weighted_pressure_plate"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:hoglin_spawn_egg"
   },
   {
@@ -3490,7 +4401,9 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:food"
+      "minecraft:consumable",
+      "minecraft:food",
+      "minecraft:use_remainder"
     ],
     "item": "minecraft:honey_bottle"
   },
@@ -3519,6 +4432,9 @@
     "item": "minecraft:horn_coral_fan"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:horse_spawn_egg"
   },
   {
@@ -3528,6 +4444,9 @@
     "item": "minecraft:howl_pottery_sherd"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:husk_spawn_egg"
   },
   {
@@ -3560,10 +4479,13 @@
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:iron_axe"
   },
@@ -3577,19 +4499,28 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:iron_boots"
+  },
+  {
+    "item": "minecraft:iron_chain"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:iron_chestplate"
   },
@@ -3597,47 +4528,69 @@
     "item": "minecraft:iron_door"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:iron_golem_spawn_egg"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:iron_helmet"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:iron_hoe"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
-      "minecraft:dyed_color"
+      "minecraft:equippable"
     ],
     "item": "minecraft:iron_horse_armor"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:provides_trim_material"
+    ],
     "item": "minecraft:iron_ingot"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:iron_leggings"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:iron_nautilus_armor"
   },
   {
     "item": "minecraft:iron_nugget"
@@ -3648,30 +4601,56 @@
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:iron_pickaxe"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:iron_shovel"
   },
   {
     "checkednbtkeys": [
+      "minecraft:attack_range",
       "minecraft:attribute_modifiers",
+      "minecraft:damage_type",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:kinetic_weapon",
+      "minecraft:max_damage",
+      "minecraft:minimum_attack_charge",
+      "minecraft:piercing_weapon",
+      "minecraft:repair_cost",
+      "minecraft:repairable",
+      "minecraft:weapon"
+    ],
+    "item": "minecraft:iron_spear"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:iron_sword"
   },
@@ -3724,6 +4703,12 @@
     "item": "minecraft:jungle_sapling"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:container"
+    ],
+    "item": "minecraft:jungle_shelf"
+  },
+  {
     "item": "minecraft:jungle_sign"
   },
   {
@@ -3751,6 +4736,9 @@
     "item": "minecraft:lapis_block"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:provides_trim_material"
+    ],
     "item": "minecraft:lapis_lazuli"
   },
   {
@@ -3769,15 +4757,21 @@
     "item": "minecraft:lead"
   },
   {
+    "item": "minecraft:leaf_litter"
+  },
+  {
     "item": "minecraft:leather"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:leather_boots"
   },
@@ -3785,9 +4779,12 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:leather_chestplate"
   },
@@ -3795,16 +4792,19 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:leather_helmet"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
-      "minecraft:dyed_color"
+      "minecraft:equippable"
     ],
     "item": "minecraft:leather_horse_armor"
   },
@@ -3812,9 +4812,12 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:leather_leggings"
   },
@@ -3834,9 +4837,18 @@
     "item": "minecraft:light_blue_bed"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:bundle_contents"
+    ],
+    "item": "minecraft:light_blue_bundle"
+  },
+  {
     "item": "minecraft:light_blue_candle"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
     "item": "minecraft:light_blue_carpet"
   },
   {
@@ -3846,10 +4858,19 @@
     "item": "minecraft:light_blue_concrete_powder"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:dye"
+    ],
     "item": "minecraft:light_blue_dye"
   },
   {
     "item": "minecraft:light_blue_glazed_terracotta"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:light_blue_harness"
   },
   {
     "checkednbtkeys": [
@@ -3879,9 +4900,18 @@
     "item": "minecraft:light_gray_bed"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:bundle_contents"
+    ],
+    "item": "minecraft:light_gray_bundle"
+  },
+  {
     "item": "minecraft:light_gray_candle"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
     "item": "minecraft:light_gray_carpet"
   },
   {
@@ -3891,10 +4921,19 @@
     "item": "minecraft:light_gray_concrete_powder"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:dye"
+    ],
     "item": "minecraft:light_gray_dye"
   },
   {
     "item": "minecraft:light_gray_glazed_terracotta"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:light_gray_harness"
   },
   {
     "checkednbtkeys": [
@@ -3939,9 +4978,18 @@
     "item": "minecraft:lime_bed"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:bundle_contents"
+    ],
+    "item": "minecraft:lime_bundle"
+  },
+  {
     "item": "minecraft:lime_candle"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
     "item": "minecraft:lime_carpet"
   },
   {
@@ -3951,10 +4999,19 @@
     "item": "minecraft:lime_concrete_powder"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:dye"
+    ],
     "item": "minecraft:lime_dye"
   },
   {
     "item": "minecraft:lime_glazed_terracotta"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:lime_harness"
   },
   {
     "checkednbtkeys": [
@@ -3976,11 +5033,15 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:potion_contents"
+      "minecraft:potion_contents",
+      "minecraft:potion_duration_scale"
     ],
     "item": "minecraft:lingering_potion"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:llama_spawn_egg"
   },
   {
@@ -3992,10 +5053,13 @@
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:mace"
   },
@@ -4009,9 +5073,18 @@
     "item": "minecraft:magenta_bed"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:bundle_contents"
+    ],
+    "item": "minecraft:magenta_bundle"
+  },
+  {
     "item": "minecraft:magenta_candle"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
     "item": "minecraft:magenta_carpet"
   },
   {
@@ -4021,10 +5094,19 @@
     "item": "minecraft:magenta_concrete_powder"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:dye"
+    ],
     "item": "minecraft:magenta_dye"
   },
   {
     "item": "minecraft:magenta_glazed_terracotta"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:magenta_harness"
   },
   {
     "checkednbtkeys": [
@@ -4051,6 +5133,9 @@
     "item": "minecraft:magma_cream"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:magma_cube_spawn_egg"
   },
   {
@@ -4093,6 +5178,12 @@
     "item": "minecraft:mangrove_roots"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:container"
+    ],
+    "item": "minecraft:mangrove_shelf"
+  },
+  {
     "item": "minecraft:mangrove_sign"
   },
   {
@@ -4121,11 +5212,16 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:melon_slice"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:consumable",
+      "minecraft:use_remainder"
+    ],
     "item": "minecraft:milk_bucket"
   },
   {
@@ -4135,9 +5231,15 @@
     "item": "minecraft:miner_pottery_sherd"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:provides_banner_patterns"
+    ],
     "item": "minecraft:mojang_banner_pattern"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:mooshroom_spawn_egg"
   },
   {
@@ -4192,6 +5294,9 @@
     "item": "minecraft:muddy_mangrove_roots"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:mule_spawn_egg"
   },
   {
@@ -4199,7 +5304,9 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:food"
+      "minecraft:consumable",
+      "minecraft:food",
+      "minecraft:use_remainder"
     ],
     "item": "minecraft:mushroom_stew"
   },
@@ -4261,6 +5368,12 @@
     "checkednbtkeys": [
       "minecraft:jukebox_playable"
     ],
+    "item": "minecraft:music_disc_lava_chicken"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:jukebox_playable"
+    ],
     "item": "minecraft:music_disc_mall"
   },
   {
@@ -4309,6 +5422,12 @@
     "checkednbtkeys": [
       "minecraft:jukebox_playable"
     ],
+    "item": "minecraft:music_disc_tears"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:jukebox_playable"
+    ],
     "item": "minecraft:music_disc_wait"
   },
   {
@@ -4319,6 +5438,7 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:mutton"
@@ -4331,6 +5451,12 @@
   },
   {
     "item": "minecraft:nautilus_shell"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecraft:nautilus_spawn_egg"
   },
   {
     "item": "minecraft:nether_brick"
@@ -4360,6 +5486,9 @@
     "item": "minecraft:nether_sprouts"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:damage_resistant"
+    ],
     "item": "minecraft:nether_star"
   },
   {
@@ -4371,11 +5500,14 @@
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
-      "minecraft:enchantments",
       "minecraft:damage_resistant",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:netherite_axe"
   },
@@ -4388,72 +5520,107 @@
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
-      "minecraft:dyed_color",
-      "minecraft:enchantments",
       "minecraft:damage_resistant",
+      "minecraft:dyed_color",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:netherite_boots"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
-      "minecraft:dyed_color",
-      "minecraft:enchantments",
       "minecraft:damage_resistant",
+      "minecraft:dyed_color",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:netherite_chestplate"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
-      "minecraft:dyed_color",
-      "minecraft:enchantments",
       "minecraft:damage_resistant",
+      "minecraft:dyed_color",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:netherite_helmet"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
-      "minecraft:enchantments",
       "minecraft:damage_resistant",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:netherite_hoe"
   },
   {
     "checkednbtkeys": [
-      "minecraft:damage_resistant"
+      "minecraft:attribute_modifiers",
+      "minecraft:damage_resistant",
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:netherite_horse_armor"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:damage_resistant",
+      "minecraft:provides_trim_material"
     ],
     "item": "minecraft:netherite_ingot"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
-      "minecraft:dyed_color",
-      "minecraft:enchantments",
       "minecraft:damage_resistant",
+      "minecraft:dyed_color",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:netherite_leggings"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
-      "minecraft:enchantments",
       "minecraft:damage_resistant",
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:netherite_nautilus_armor"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:damage_resistant",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:netherite_pickaxe"
   },
@@ -4466,22 +5633,46 @@
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
-      "minecraft:enchantments",
       "minecraft:damage_resistant",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:netherite_shovel"
   },
   {
     "checkednbtkeys": [
+      "minecraft:attack_range",
       "minecraft:attribute_modifiers",
-      "minecraft:enchantments",
       "minecraft:damage_resistant",
+      "minecraft:damage_type",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:kinetic_weapon",
+      "minecraft:max_damage",
+      "minecraft:minimum_attack_charge",
+      "minecraft:piercing_weapon",
+      "minecraft:repair_cost",
+      "minecraft:repairable",
+      "minecraft:weapon"
+    ],
+    "item": "minecraft:netherite_spear"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:damage_resistant",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:netherite_sword"
   },
@@ -4531,6 +5722,12 @@
     "item": "minecraft:oak_sapling"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:container"
+    ],
+    "item": "minecraft:oak_shelf"
+  },
+  {
     "item": "minecraft:oak_sign"
   },
   {
@@ -4552,6 +5749,9 @@
     "item": "minecraft:obsidian"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:ocelot_spawn_egg"
   },
   {
@@ -4559,13 +5759,16 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:food",
+      "minecraft:consumable",
       "minecraft:ominous_bottle_amplifier"
     ],
     "item": "minecraft:ominous_bottle"
   },
   {
     "item": "minecraft:ominous_trial_key"
+  },
+  {
+    "item": "minecraft:open_eyeblossom"
   },
   {
     "checkednbtkeys": [
@@ -4577,9 +5780,18 @@
     "item": "minecraft:orange_bed"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:bundle_contents"
+    ],
+    "item": "minecraft:orange_bundle"
+  },
+  {
     "item": "minecraft:orange_candle"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
     "item": "minecraft:orange_carpet"
   },
   {
@@ -4589,10 +5801,19 @@
     "item": "minecraft:orange_concrete_powder"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:dye"
+    ],
     "item": "minecraft:orange_dye"
   },
   {
     "item": "minecraft:orange_glazed_terracotta"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:orange_harness"
   },
   {
     "checkednbtkeys": [
@@ -4625,13 +5846,31 @@
     "item": "minecraft:oxidized_copper"
   },
   {
+    "item": "minecraft:oxidized_copper_bars"
+  },
+  {
     "item": "minecraft:oxidized_copper_bulb"
+  },
+  {
+    "item": "minecraft:oxidized_copper_chain"
+  },
+  {
+    "item": "minecraft:oxidized_copper_chest"
   },
   {
     "item": "minecraft:oxidized_copper_door"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:block_state"
+    ],
+    "item": "minecraft:oxidized_copper_golem_statue"
+  },
+  {
     "item": "minecraft:oxidized_copper_grate"
+  },
+  {
+    "item": "minecraft:oxidized_copper_lantern"
   },
   {
     "item": "minecraft:oxidized_copper_trapdoor"
@@ -4646,6 +5885,9 @@
     "item": "minecraft:oxidized_cut_copper_stairs"
   },
   {
+    "item": "minecraft:oxidized_lightning_rod"
+  },
+  {
     "item": "minecraft:packed_ice"
   },
   {
@@ -4655,12 +5897,90 @@
     "item": "minecraft:painting"
   },
   {
+    "item": "minecraft:pale_hanging_moss"
+  },
+  {
+    "item": "minecraft:pale_moss_block"
+  },
+  {
+    "item": "minecraft:pale_moss_carpet"
+  },
+  {
+    "item": "minecraft:pale_oak_boat"
+  },
+  {
+    "item": "minecraft:pale_oak_button"
+  },
+  {
+    "item": "minecraft:pale_oak_chest_boat"
+  },
+  {
+    "item": "minecraft:pale_oak_door"
+  },
+  {
+    "item": "minecraft:pale_oak_fence"
+  },
+  {
+    "item": "minecraft:pale_oak_fence_gate"
+  },
+  {
+    "item": "minecraft:pale_oak_hanging_sign"
+  },
+  {
+    "item": "minecraft:pale_oak_leaves"
+  },
+  {
+    "item": "minecraft:pale_oak_log"
+  },
+  {
+    "item": "minecraft:pale_oak_planks"
+  },
+  {
+    "item": "minecraft:pale_oak_pressure_plate"
+  },
+  {
+    "item": "minecraft:pale_oak_sapling"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:container"
+    ],
+    "item": "minecraft:pale_oak_shelf"
+  },
+  {
+    "item": "minecraft:pale_oak_sign"
+  },
+  {
+    "item": "minecraft:pale_oak_slab"
+  },
+  {
+    "item": "minecraft:pale_oak_stairs"
+  },
+  {
+    "item": "minecraft:pale_oak_trapdoor"
+  },
+  {
+    "item": "minecraft:pale_oak_wood"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:panda_spawn_egg"
   },
   {
     "item": "minecraft:paper"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecraft:parched_spawn_egg"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:parrot_spawn_egg"
   },
   {
@@ -4673,24 +5993,46 @@
     "item": "minecraft:phantom_membrane"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:phantom_spawn_egg"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:pig_spawn_egg"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:provides_banner_patterns"
+    ],
     "item": "minecraft:piglin_banner_pattern"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:piglin_brute_spawn_egg"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:equippable"
+    ],
     "item": "minecraft:piglin_head"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:piglin_spawn_egg"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:pillager_spawn_egg"
   },
   {
@@ -4703,9 +6045,18 @@
     "item": "minecraft:pink_bed"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:bundle_contents"
+    ],
+    "item": "minecraft:pink_bundle"
+  },
+  {
     "item": "minecraft:pink_candle"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
     "item": "minecraft:pink_carpet"
   },
   {
@@ -4715,10 +6066,19 @@
     "item": "minecraft:pink_concrete_powder"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:dye"
+    ],
     "item": "minecraft:pink_dye"
   },
   {
     "item": "minecraft:pink_glazed_terracotta"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:pink_harness"
   },
   {
     "item": "minecraft:pink_petals"
@@ -4754,6 +6114,10 @@
     "item": "minecraft:pitcher_pod"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:equippable"
+    ],
     "item": "minecraft:player_head"
   },
   {
@@ -4767,11 +6131,15 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:poisonous_potato"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:polar_bear_spawn_egg"
   },
   {
@@ -4866,19 +6234,23 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:porkchop"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:potato"
   },
   {
     "checkednbtkeys": [
-      "minecraft:potion_contents"
+      "minecraft:consumable",
+      "minecraft:potion_contents",
+      "minecraft:use_remainder"
     ],
     "item": "minecraft:potion"
   },
@@ -4920,17 +6292,22 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:pufferfish"
   },
   {
     "checkednbtkeys": [
-      "minecraft:bucket_entity_data"
+      "minecraft:bucket_entity_data",
+      "minecraft:food"
     ],
     "item": "minecraft:pufferfish_bucket"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:pufferfish_spawn_egg"
   },
   {
@@ -4938,6 +6315,7 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:pumpkin_pie"
@@ -4955,9 +6333,18 @@
     "item": "minecraft:purple_bed"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:bundle_contents"
+    ],
+    "item": "minecraft:purple_bundle"
+  },
+  {
     "item": "minecraft:purple_candle"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
     "item": "minecraft:purple_carpet"
   },
   {
@@ -4967,10 +6354,19 @@
     "item": "minecraft:purple_concrete_powder"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:dye"
+    ],
     "item": "minecraft:purple_dye"
   },
   {
     "item": "minecraft:purple_glazed_terracotta"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:purple_harness"
   },
   {
     "checkednbtkeys": [
@@ -5003,6 +6399,9 @@
     "item": "minecraft:purpur_stairs"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:provides_trim_material"
+    ],
     "item": "minecraft:quartz"
   },
   {
@@ -5022,6 +6421,7 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:rabbit"
@@ -5033,11 +6433,16 @@
     "item": "minecraft:rabbit_hide"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:rabbit_spawn_egg"
   },
   {
     "checkednbtkeys": [
-      "minecraft:food"
+      "minecraft:consumable",
+      "minecraft:food",
+      "minecraft:use_remainder"
     ],
     "item": "minecraft:rabbit_stew"
   },
@@ -5048,6 +6453,9 @@
     "item": "minecraft:raiser_armor_trim_smithing_template"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:ravager_spawn_egg"
   },
   {
@@ -5081,9 +6489,18 @@
     "item": "minecraft:red_bed"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:bundle_contents"
+    ],
+    "item": "minecraft:red_bundle"
+  },
+  {
     "item": "minecraft:red_candle"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
     "item": "minecraft:red_carpet"
   },
   {
@@ -5093,10 +6510,19 @@
     "item": "minecraft:red_concrete_powder"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:dye"
+    ],
     "item": "minecraft:red_dye"
   },
   {
     "item": "minecraft:red_glazed_terracotta"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:red_harness"
   },
   {
     "item": "minecraft:red_mushroom"
@@ -5153,6 +6579,9 @@
     "item": "minecraft:red_wool"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:provides_trim_material"
+    ],
     "item": "minecraft:redstone"
   },
   {
@@ -5174,6 +6603,30 @@
     "item": "minecraft:repeater"
   },
   {
+    "item": "minecraft:resin_block"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:provides_trim_material"
+    ],
+    "item": "minecraft:resin_brick"
+  },
+  {
+    "item": "minecraft:resin_brick_slab"
+  },
+  {
+    "item": "minecraft:resin_brick_stairs"
+  },
+  {
+    "item": "minecraft:resin_brick_wall"
+  },
+  {
+    "item": "minecraft:resin_bricks"
+  },
+  {
+    "item": "minecraft:resin_clump"
+  },
+  {
     "item": "minecraft:respawn_anchor"
   },
   {
@@ -5187,26 +6640,35 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:rotten_flesh"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
     "item": "minecraft:saddle"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:salmon"
   },
   {
     "checkednbtkeys": [
-      "minecraft:bucket_entity_data"
+      "minecraft:bucket_entity_data",
+      "minecraft:food"
     ],
     "item": "minecraft:salmon_bucket"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:salmon_spawn_egg"
   },
   {
@@ -5265,7 +6727,6 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
       "minecraft:tool"
@@ -5273,6 +6734,9 @@
     "item": "minecraft:shears"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:sheep_spawn_egg"
   },
   {
@@ -5281,11 +6745,16 @@
   {
     "checkednbtkeys": [
       "minecraft:banner_patterns",
-      "minecraft:enchantments",
+      "minecraft:blocks_attacks",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:shield"
+  },
+  {
+    "item": "minecraft:short_dry_grass"
   },
   {
     "item": "minecraft:short_grass"
@@ -5303,24 +6772,43 @@
     "item": "minecraft:shulker_shell"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:shulker_spawn_egg"
   },
   {
     "item": "minecraft:silence_armor_trim_smithing_template"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:silverfish_spawn_egg"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:skeleton_horse_spawn_egg"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:equippable"
+    ],
     "item": "minecraft:skeleton_skull"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:skeleton_spawn_egg"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:provides_banner_patterns"
+    ],
     "item": "minecraft:skull_banner_pattern"
   },
   {
@@ -5333,6 +6821,9 @@
     "item": "minecraft:slime_block"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:slime_spawn_egg"
   },
   {
@@ -5390,6 +6881,9 @@
     "item": "minecraft:sniffer_egg"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:sniffer_spawn_egg"
   },
   {
@@ -5405,6 +6899,9 @@
     "item": "minecraft:snow_block"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:snow_golem_spawn_egg"
   },
   {
@@ -5436,11 +6933,15 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:spider_eye"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:spider_spawn_egg"
   },
   {
@@ -5495,6 +6996,12 @@
     "item": "minecraft:spruce_sapling"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:container"
+    ],
+    "item": "minecraft:spruce_shelf"
+  },
+  {
     "item": "minecraft:spruce_sign"
   },
   {
@@ -5513,6 +7020,9 @@
     "item": "minecraft:spyglass"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:squid_spawn_egg"
   },
   {
@@ -5527,10 +7037,13 @@
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:stone_axe"
   },
@@ -5552,20 +7065,26 @@
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:stone_hoe"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:stone_pickaxe"
   },
@@ -5575,10 +7094,13 @@
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:stone_shovel"
   },
@@ -5586,15 +7108,35 @@
     "item": "minecraft:stone_slab"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:attack_range",
+      "minecraft:attribute_modifiers",
+      "minecraft:damage_type",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:kinetic_weapon",
+      "minecraft:max_damage",
+      "minecraft:minimum_attack_charge",
+      "minecraft:piercing_weapon",
+      "minecraft:repair_cost",
+      "minecraft:repairable",
+      "minecraft:weapon"
+    ],
+    "item": "minecraft:stone_spear"
+  },
+  {
     "item": "minecraft:stone_stairs"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:stone_sword"
   },
@@ -5602,9 +7144,15 @@
     "item": "minecraft:stonecutter"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:stray_spawn_egg"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:strider_spawn_egg"
   },
   {
@@ -5662,6 +7210,12 @@
     "item": "minecraft:stripped_oak_wood"
   },
   {
+    "item": "minecraft:stripped_pale_oak_log"
+  },
+  {
+    "item": "minecraft:stripped_pale_oak_wood"
+  },
+  {
     "item": "minecraft:stripped_spruce_log"
   },
   {
@@ -5690,13 +7244,16 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food",
-      "minecraft:suspicious_stew_effects"
+      "minecraft:suspicious_stew_effects",
+      "minecraft:use_remainder"
     ],
     "item": "minecraft:suspicious_stew"
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:sweet_berries"
@@ -5708,7 +7265,13 @@
     "item": "minecraft:tadpole_bucket"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:tadpole_spawn_egg"
+  },
+  {
+    "item": "minecraft:tall_dry_grass"
   },
   {
     "item": "minecraft:tall_grass"
@@ -5727,7 +7290,8 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:potion_contents"
+      "minecraft:potion_contents",
+      "minecraft:potion_duration_scale"
     ],
     "item": "minecraft:tipped_arrow"
   },
@@ -5747,9 +7311,15 @@
     "item": "minecraft:torchflower_seeds"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:death_protection"
+    ],
     "item": "minecraft:totem_of_undying"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:trader_llama_spawn_egg"
   },
   {
@@ -5767,10 +7337,12 @@
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:trident"
   },
@@ -5779,17 +7351,22 @@
   },
   {
     "checkednbtkeys": [
+      "minecraft:consumable",
       "minecraft:food"
     ],
     "item": "minecraft:tropical_fish"
   },
   {
     "checkednbtkeys": [
-      "minecraft:bucket_entity_data"
+      "minecraft:bucket_entity_data",
+      "minecraft:food"
     ],
     "item": "minecraft:tropical_fish_bucket"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:tropical_fish_spawn_egg"
   },
   {
@@ -5832,9 +7409,12 @@
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
       "minecraft:dyed_color",
+      "minecraft:enchantable",
       "minecraft:enchantments",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:turtle_helmet"
   },
@@ -5842,6 +7422,9 @@
     "item": "minecraft:turtle_scute"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:turtle_spawn_egg"
   },
   {
@@ -5857,24 +7440,39 @@
     "item": "minecraft:vex_armor_trim_smithing_template"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:vex_spawn_egg"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:villager_spawn_egg"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:vindicator_spawn_egg"
   },
   {
     "item": "minecraft:vine"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:wandering_trader_spawn_egg"
   },
   {
     "item": "minecraft:ward_armor_trim_smithing_template"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:warden_spawn_egg"
   },
   {
@@ -5894,7 +7492,6 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost"
     ],
@@ -5917,6 +7514,12 @@
   },
   {
     "item": "minecraft:warped_roots"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:container"
+    ],
+    "item": "minecraft:warped_shelf"
   },
   {
     "item": "minecraft:warped_sign"
@@ -5943,16 +7546,34 @@
     "item": "minecraft:waxed_chiseled_copper"
   },
   {
+    "item": "minecraft:waxed_copper_bars"
+  },
+  {
     "item": "minecraft:waxed_copper_block"
   },
   {
     "item": "minecraft:waxed_copper_bulb"
   },
   {
+    "item": "minecraft:waxed_copper_chain"
+  },
+  {
+    "item": "minecraft:waxed_copper_chest"
+  },
+  {
     "item": "minecraft:waxed_copper_door"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:block_state"
+    ],
+    "item": "minecraft:waxed_copper_golem_statue"
+  },
+  {
     "item": "minecraft:waxed_copper_grate"
+  },
+  {
+    "item": "minecraft:waxed_copper_lantern"
   },
   {
     "item": "minecraft:waxed_copper_trapdoor"
@@ -5973,13 +7594,31 @@
     "item": "minecraft:waxed_exposed_copper"
   },
   {
+    "item": "minecraft:waxed_exposed_copper_bars"
+  },
+  {
     "item": "minecraft:waxed_exposed_copper_bulb"
+  },
+  {
+    "item": "minecraft:waxed_exposed_copper_chain"
+  },
+  {
+    "item": "minecraft:waxed_exposed_copper_chest"
   },
   {
     "item": "minecraft:waxed_exposed_copper_door"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:block_state"
+    ],
+    "item": "minecraft:waxed_exposed_copper_golem_statue"
+  },
+  {
     "item": "minecraft:waxed_exposed_copper_grate"
+  },
+  {
+    "item": "minecraft:waxed_exposed_copper_lantern"
   },
   {
     "item": "minecraft:waxed_exposed_copper_trapdoor"
@@ -5994,19 +7633,43 @@
     "item": "minecraft:waxed_exposed_cut_copper_stairs"
   },
   {
+    "item": "minecraft:waxed_exposed_lightning_rod"
+  },
+  {
+    "item": "minecraft:waxed_lightning_rod"
+  },
+  {
     "item": "minecraft:waxed_oxidized_chiseled_copper"
   },
   {
     "item": "minecraft:waxed_oxidized_copper"
   },
   {
+    "item": "minecraft:waxed_oxidized_copper_bars"
+  },
+  {
     "item": "minecraft:waxed_oxidized_copper_bulb"
+  },
+  {
+    "item": "minecraft:waxed_oxidized_copper_chain"
+  },
+  {
+    "item": "minecraft:waxed_oxidized_copper_chest"
   },
   {
     "item": "minecraft:waxed_oxidized_copper_door"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:block_state"
+    ],
+    "item": "minecraft:waxed_oxidized_copper_golem_statue"
+  },
+  {
     "item": "minecraft:waxed_oxidized_copper_grate"
+  },
+  {
+    "item": "minecraft:waxed_oxidized_copper_lantern"
   },
   {
     "item": "minecraft:waxed_oxidized_copper_trapdoor"
@@ -6021,19 +7684,40 @@
     "item": "minecraft:waxed_oxidized_cut_copper_stairs"
   },
   {
+    "item": "minecraft:waxed_oxidized_lightning_rod"
+  },
+  {
     "item": "minecraft:waxed_weathered_chiseled_copper"
   },
   {
     "item": "minecraft:waxed_weathered_copper"
   },
   {
+    "item": "minecraft:waxed_weathered_copper_bars"
+  },
+  {
     "item": "minecraft:waxed_weathered_copper_bulb"
+  },
+  {
+    "item": "minecraft:waxed_weathered_copper_chain"
+  },
+  {
+    "item": "minecraft:waxed_weathered_copper_chest"
   },
   {
     "item": "minecraft:waxed_weathered_copper_door"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:block_state"
+    ],
+    "item": "minecraft:waxed_weathered_copper_golem_statue"
+  },
+  {
     "item": "minecraft:waxed_weathered_copper_grate"
+  },
+  {
+    "item": "minecraft:waxed_weathered_copper_lantern"
   },
   {
     "item": "minecraft:waxed_weathered_copper_trapdoor"
@@ -6048,6 +7732,9 @@
     "item": "minecraft:waxed_weathered_cut_copper_stairs"
   },
   {
+    "item": "minecraft:waxed_weathered_lightning_rod"
+  },
+  {
     "item": "minecraft:wayfinder_armor_trim_smithing_template"
   },
   {
@@ -6057,13 +7744,31 @@
     "item": "minecraft:weathered_copper"
   },
   {
+    "item": "minecraft:weathered_copper_bars"
+  },
+  {
     "item": "minecraft:weathered_copper_bulb"
+  },
+  {
+    "item": "minecraft:weathered_copper_chain"
+  },
+  {
+    "item": "minecraft:weathered_copper_chest"
   },
   {
     "item": "minecraft:weathered_copper_door"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:block_state"
+    ],
+    "item": "minecraft:weathered_copper_golem_statue"
+  },
+  {
     "item": "minecraft:weathered_copper_grate"
+  },
+  {
+    "item": "minecraft:weathered_copper_lantern"
   },
   {
     "item": "minecraft:weathered_copper_trapdoor"
@@ -6076,6 +7781,9 @@
   },
   {
     "item": "minecraft:weathered_cut_copper_stairs"
+  },
+  {
+    "item": "minecraft:weathered_lightning_rod"
   },
   {
     "item": "minecraft:weeping_vines"
@@ -6091,9 +7799,7 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:banner_patterns",
-      "minecraft:tooltip_display",
-      "minecraft:item_name"
+      "minecraft:banner_patterns"
     ],
     "item": "minecraft:white_banner"
   },
@@ -6101,9 +7807,18 @@
     "item": "minecraft:white_bed"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:bundle_contents"
+    ],
+    "item": "minecraft:white_bundle"
+  },
+  {
     "item": "minecraft:white_candle"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
     "item": "minecraft:white_carpet"
   },
   {
@@ -6113,10 +7828,19 @@
     "item": "minecraft:white_concrete_powder"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:dye"
+    ],
     "item": "minecraft:white_dye"
   },
   {
     "item": "minecraft:white_glazed_terracotta"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:white_harness"
   },
   {
     "checkednbtkeys": [
@@ -6143,79 +7867,131 @@
     "item": "minecraft:wild_armor_trim_smithing_template"
   },
   {
+    "item": "minecraft:wildflowers"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:use_cooldown"
+    ],
     "item": "minecraft:wind_charge"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:witch_spawn_egg"
   },
   {
     "item": "minecraft:wither_rose"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:equippable"
+    ],
     "item": "minecraft:wither_skeleton_skull"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:wither_skeleton_spawn_egg"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
-      "minecraft:dyed_color",
+      "minecraft:equippable",
       "minecraft:max_damage",
-      "minecraft:repair_cost"
+      "minecraft:repair_cost",
+      "minecraft:repairable"
     ],
     "item": "minecraft:wolf_armor"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:wolf_spawn_egg"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:wooden_axe"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:wooden_hoe"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:wooden_pickaxe"
   },
   {
     "checkednbtkeys": [
       "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:wooden_shovel"
   },
   {
     "checkednbtkeys": [
+      "minecraft:attack_range",
       "minecraft:attribute_modifiers",
+      "minecraft:damage_type",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:kinetic_weapon",
+      "minecraft:max_damage",
+      "minecraft:minimum_attack_charge",
+      "minecraft:piercing_weapon",
+      "minecraft:repair_cost",
+      "minecraft:repairable",
+      "minecraft:weapon"
+    ],
+    "item": "minecraft:wooden_spear"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:enchantable",
       "minecraft:enchantments",
       "minecraft:max_damage",
       "minecraft:repair_cost",
-      "minecraft:tool"
+      "minecraft:repairable",
+      "minecraft:tool",
+      "minecraft:weapon"
     ],
     "item": "minecraft:wooden_sword"
   },
@@ -6235,9 +8011,18 @@
     "item": "minecraft:yellow_bed"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:bundle_contents"
+    ],
+    "item": "minecraft:yellow_bundle"
+  },
+  {
     "item": "minecraft:yellow_candle"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
     "item": "minecraft:yellow_carpet"
   },
   {
@@ -6247,10 +8032,19 @@
     "item": "minecraft:yellow_concrete_powder"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:dye"
+    ],
     "item": "minecraft:yellow_dye"
   },
   {
     "item": "minecraft:yellow_glazed_terracotta"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:equippable"
+    ],
+    "item": "minecraft:yellow_harness"
   },
   {
     "checkednbtkeys": [
@@ -6271,21 +8065,46 @@
     "item": "minecraft:yellow_wool"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:zoglin_spawn_egg"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:attribute_modifiers",
+      "minecraft:equippable"
+    ],
     "item": "minecraft:zombie_head"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:zombie_horse_spawn_egg"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
+    "item": "minecraft:zombie_nautilus_spawn_egg"
+  },
+  {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:zombie_spawn_egg"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:zombie_villager_spawn_egg"
   },
   {
+    "checkednbtkeys": [
+      "minecraft:entity_data"
+    ],
     "item": "minecraft:zombified_piglin_spawn_egg"
   },
   {
@@ -6311,15 +8130,15 @@
   },
   {
     "checkednbtkeys": [
-      "minecraft:enchantments",
-      "minecraft:max_damage"
+      "minecraft:max_damage",
+      "minecraft:repair_cost"
     ],
     "item": "structurize:sceptersteel"
   },
   {
     "checkednbtkeys": [
-      "minecraft:enchantments",
-      "minecraft:max_damage"
+      "minecraft:max_damage",
+      "minecraft:repair_cost"
     ],
     "item": "structurize:sceptertag"
   },
