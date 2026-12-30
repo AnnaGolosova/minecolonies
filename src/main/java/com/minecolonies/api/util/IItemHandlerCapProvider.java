@@ -66,7 +66,8 @@ public interface IItemHandlerCapProvider
 
     public static IItemHandlerCapProvider wrap(final ItemStack itemStack)
     {
-        return direction -> legacy(Capabilities.Item.ITEM.getCapability(itemStack, ItemAccess.forStack(itemStack)));
+        // 26.1: ItemAccess.forStack refuses an empty stack; an empty stack has no item handler anyway
+        return direction -> itemStack.isEmpty() ? null : legacy(Capabilities.Item.ITEM.getCapability(itemStack, ItemAccess.forStack(itemStack)));
     }
 
     /**
